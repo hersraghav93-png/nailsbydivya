@@ -623,6 +623,11 @@ body { background: var(--bg); }
 .footer-grid { gap: 1.6rem clamp(1rem, 4vw, 3rem); margin-bottom: 1.7rem; }
 .footer-bottom { padding-top: 1.2rem; }
 .footer-col-title { margin-bottom: .75rem; }
+
+/* Crawlable product headings retain the catalogue typography. */
+.product-title-link { color: inherit; text-decoration: none; }
+.product-title-link:hover { color: inherit; text-decoration: underline; text-underline-offset: .15em; }
+.services-section .service-base-price { opacity: 1; }
 .footer-nav-list { gap: .35rem; }
 .footer-bottom-links { flex-wrap: wrap; }
 

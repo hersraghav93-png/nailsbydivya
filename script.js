@@ -1060,8 +1060,8 @@ function initModals() {
       const track = card.closest(".luxury-carousel-track");
       if (track && track.dataset.hasDragged === "true") return;
 
-      // Check if button was clicked directly
-      if (e.target.closest("button[data-action='order']")) return;
+      // Product title links keep their normal, crawlable page navigation.
+      if (e.target.closest("a[href], button[data-action='order']")) return;
 
       openProductModalFromCard(card);
     });
@@ -1124,12 +1124,19 @@ function initProductPage() {
   const card = [...document.querySelectorAll("#shop article[data-product-sku]")]
     .find((item) => item.dataset.productSku === sku);
   if (!card) {
+    window.NailsSeo?.markUnavailable();
     location.replace("./#shop");
     return;
   }
 
   const modal = document.getElementById("product-modal");
   productPageSku = sku;
+  window.NailsSeo?.updateProduct({
+    sku,
+    name: card.querySelector("h3, h4").textContent.trim(),
+    description: card.querySelector(".product-description")?.textContent || "",
+    primaryImageUrl: card.querySelector("img").getAttribute("src"),
+  });
   modal.classList.replace("modal-overlay", "studio-product-page");
   modal.removeAttribute("role");
   modal.removeAttribute("aria-modal");
@@ -1393,7 +1400,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
       applyPrice(product);
       titleEl.textContent = product.name;
       descEl.textContent = shortProductDescription(product.description || description || "");
-      if (isPage) document.title = `${product.name} | Nails by Divya`;
+      if (isPage) window.NailsSeo?.updateProduct(product, true);
       if (product.images?.length) renderGallery(product.images);
       variants = (product.variants || []).filter(({ shape, length }) =>
         shapePills.some((button) => button.dataset.shape === shape) &&
@@ -1401,7 +1408,10 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
       syncFit();
     }).catch((error) => {
       if (priceView !== productPricingView) return;
-      if (error.status === 404) applyPrice(null, "This set is currently unavailable");
+      if (error.status === 404) {
+        applyPrice(null, "This set is currently unavailable");
+        if (isPage) window.NailsSeo?.markUnavailable();
+      }
       else if (!effectivePrice) {
         initProductPrices().then(() => {
           if (priceView === productPricingView) applyPrice(catalogPrices.get(sku));
@@ -1534,16 +1544,17 @@ function renderStudioSchedule(schedule) {
   document.querySelectorAll("[data-studio-notice]").forEach((node) => {
     node.textContent = "at least " + schedule.minNoticeDays + " calendar days";
   });
-  const schemaNode = document.getElementById("studio-structured-data");
-  if (schemaNode) {
+  document.querySelectorAll("script[data-studio-schedule]").forEach((schemaNode) => {
     const schema = JSON.parse(schemaNode.textContent);
-    const business = schema["@graph"].find((entity) => entity.openingHoursSpecification);
-    if (!business) return;
-    business.openingHoursSpecification = [{
+    const hours = {
       "@type": "OpeningHoursSpecification", dayOfWeek: days, opens: schedule.opensAt, closes: schedule.closesAt,
-    }];
+    };
+    for (const entity of schema["@graph"] || [schema]) {
+      if (entity.contactPoint) entity.contactPoint.hoursAvailable = hours;
+      if (entity["@type"] === "Service") entity.hoursAvailable = hours;
+    }
     schemaNode.textContent = JSON.stringify(schema);
-  }
+  });
 }
 
 async function getLiveServiceCatalog() {
@@ -2005,7 +2016,7 @@ async function refreshCartView() {
 
         return `
           <div class="cart-item-card" data-item-id="${it.id}">
-            <img src="${it.heroImageUrl || "assets/branding/icon1submark%20gold.png"}" alt="${escapeHtml(it.productName)}" class="cart-item-img" onerror="this.src='assets/branding/icon1submark%20gold.png'" />
+            <img src="${it.heroImageUrl || "assets/optimized/brand-mark-192.webp"}" alt="${escapeHtml(it.productName)}" class="cart-item-img" onerror="this.src='assets/optimized/brand-mark-192.webp'" />
             <div class="cart-item-details">
               <h4 class="cart-item-title">${escapeHtml(it.productName)}</h4>
               <span class="cart-item-spec">${escapeHtml(specParts.join(" • "))}</span>

@@ -39,7 +39,7 @@
           <button type="button" class="auth-dialog-close" id="auth-dialog-close" aria-label="Close sign in dialog">&times;</button>
 
           <div class="auth-dialog-brand">
-            <img src="assets/branding/icon1submark%20gold.png" alt="" class="auth-brand-icon" aria-hidden="true">
+            <img src="assets/optimized/brand-mark-192.webp" width="192" height="192" alt="" class="auth-brand-icon" aria-hidden="true">
             <span class="auth-brand-name">Nails by Divya</span>
           </div>
 
