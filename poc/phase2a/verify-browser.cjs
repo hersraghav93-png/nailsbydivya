@@ -10,7 +10,7 @@ fs.mkdirSync(output, { recursive: true });
   const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), headless: true });
   const result = { base, noJavaScript: [], shopping: [], errors: [], network: [] };
   try {
-    for (const width of [390, 1440]) {
+    for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
       const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 1000 } });
       const page = await context.newPage();
       const response = await page.goto(base + '/products/classic-micro-french/', { waitUntil: 'networkidle' });
@@ -46,6 +46,8 @@ fs.mkdirSync(output, { recursive: true });
       assert.equal(await page.locator('#modal-custom-measurements').isVisible(), true);
       await page.locator('#product-modal [data-size="S"]').click();
       assert.equal(await page.locator('#modal-custom-measurements').isVisible(), false);
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await page.waitForTimeout(200);
       await page.screenshot({ path: path.join(output, `hosted-shopping-${width}.png`), fullPage: true });
       await page.locator('#product-return-divv').click();
       await page.waitForFunction(() => document.querySelector('#divv-widget-body').textContent.includes('Sizing context fixture'), { timeout: 20000 });

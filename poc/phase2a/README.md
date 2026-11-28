@@ -12,6 +12,7 @@ Review date: 28 November 2026, Asia/Kolkata. This is a technical experiment, not
 - The hosted preview inherits the staging project's existing compatibility date `2026-11-11` and no compatibility flags. The local configuration matches it; no project-wide setting was changed.
 - The preview is public and marked `X-Robots-Tag: noindex, nofollow`. Product HTML is also marked noindex. Do not submit these URLs to Google.
 - Production branches, GitHub Pages settings, DNS, TLS, Render settings, Firebase configuration, migrations, prices and catalogue records were not modified. No real orders, payments, bookings, sign-in emails or customer-account writes were performed. Browser checks only read a synthetic guest bag; database regression suites use disposable loopback-only databases with external providers blocked.
+- No migration was created or applied to a hosted database. Existing migration SQL was used only to initialize the disposable local regression fixtures.
 
 ## One genuine rendered product
 
@@ -30,6 +31,15 @@ API failures, malformed JSON, missing fields, incorrect SKU, absent image and in
 ## Passthrough and recursion
 
 The normal Worker fallback fetches the fixed staging static origin, never the incoming preview hostname. Only safe content negotiation, conditional request and Range headers are forwarded. Cookies and Authorization are stripped. Redirects are handled manually and same-origin Locations are mapped back to the preview. A target equal to the preview hostname fails closed.
+
+| Preview request | Handling |
+| --- | --- |
+| GET/HEAD `/products/classic-micro-french/` | Look up the real slug and WORK-002 through staging catalogue APIs; render product-specific HTML |
+| GET/HEAD other `/products/…/` | No invented page; 404 while catalogue lookup is reachable, or safe 503 on API failure |
+| GET/HEAD `/__poc/static-product/` | Labelled, generated benchmark artifact; never a fallback for live product routes |
+| GET/HEAD `/__poc/github-pages/…` | Read-only diagnostic fetch from the current public GitHub Pages host |
+| Other GET/HEAD paths and `/?set=…` | Fixed existing staging static-origin passthrough; existing browser API calls still target Render directly |
+| Other HTTP methods to preview | 405; this Worker does not accept checkout, authentication or payment submissions |
 
 There is also an explicitly read-only diagnostic namespace:
 
@@ -104,6 +114,8 @@ Before any later DNS authorization:
 3. Review only the intended apex/www proxy changes, origin preservation, Worker Route patterns, TLS Full (strict) origin validation, edge certificate readiness, canonical behavior and rollback. Do not replace the GitHub Pages publishing source or CNAME configuration.
 4. Recheck Render/Firebase origin allowlists and email-link callback domains for any actual hostname change. Keeping the customer-facing hostname should preserve those identities, but preview hostname success is not production proof.
 5. Obtain separate authorization for nameserver delegation and deployment. If DNSSEC is enabled by then, coordinate DS changes; never switch delegation with a stale DS.
+
+The proposed delegation would change Namecheap's current nameserver pair to the pair assigned by a future Cloudflare zone. That zone has not been created, so future nameserver values cannot be specified honestly yet. Apex/www origin records would retain the verified GitHub Pages targets, with only the reviewed web hostnames proxied. Product, legacy query and index redirects would be attached through explicitly reviewed Worker Route/redirect rules; mail records would remain DNS-only. Render's hosting/DNS and the production GitHub Pages publishing source would not need to change. No part of this proposed delegation or routing was performed in this proof.
 
 No nameservers, zone, DNS record, TLS setting or live hostname was modified.
 
