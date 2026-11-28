@@ -1,0 +1,19 @@
+{
+  "name": "nailsbydivya-phase2a-proof",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Isolated, staging-only SEO architecture proof; no application runtime dependencies",
+  "scripts": {
+    "dev": "wrangler dev --local --config wrangler.toml --port 8830",
+    "build": "node build-preview.cjs",
+    "test": "node --test worker.test.cjs",
+    "verify:http": "node verify-http.cjs",
+    "verify:browser": "node verify-browser.cjs",
+    "measure": "node measure-latency.cjs"
+  },
+  "devDependencies": {
+    "miniflare": "5.20261123.1-beta",
+    "playwright": "1.66.0-alpha-2026-11-18",
+    "wrangler": "4.168.0"
+  }
+}

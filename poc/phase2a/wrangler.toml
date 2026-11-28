@@ -1,0 +1,9 @@
+name = "nailsbydivya-staging-phase2a"
+main = "worker.mjs"
+compatibility_date = "2026-11-11"
+workers_dev = true
+
+[vars]
+STATIC_ORIGIN = "https://feature-divv-shopping.nailsbydivya-staging.pages.dev"
+API_ORIGIN = "https://nailsbydivya-staging-api.onrender.com"
+POC_SKU = "WORK-002"

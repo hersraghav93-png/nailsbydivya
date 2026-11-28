@@ -1,0 +1,67 @@
+// Read-only hosted verification. Never submits orders, bookings or sign-in emails.
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const base = process.env.POC_URL || 'https://seo-phase2a-poc.nailsbydivya-staging.pages.dev';
+const output = path.resolve(__dirname, '../../.cleanup-verification/phase2a');
+fs.mkdirSync(output, { recursive: true });
+(async () => {
+  const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), headless: true });
+  const result = { base, noJavaScript: [], shopping: [], errors: [], network: [] };
+  try {
+    for (const width of [390, 1440]) {
+      const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width, height: 1000 } });
+      const page = await context.newPage();
+      const response = await page.goto(base + '/products/classic-micro-french/', { waitUntil: 'networkidle' });
+      assert.equal(response.status(), 200);
+      assert.equal(await page.locator('#product-modal-title').innerText(), 'Classic Micro French');
+      assert.match(await page.locator('#product-modal-price').innerText(), /1,099.*599/s);
+      assert.equal(await page.locator('#product-modal-image').evaluate(e => e.complete && e.naturalWidth > 0), true);
+      assert.equal(await page.locator('#product-modal-add-bag').isDisabled(), true);
+      await page.screenshot({ path: path.join(output, `hosted-no-js-${width}.png`), fullPage: true });
+      result.noJavaScript.push({ width, status: response.status(), price: await page.locator('#product-modal-price').innerText(), overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) });
+      fs.writeFileSync(path.join(output, 'hosted-first-response.html'), await response.text());
+      fs.writeFileSync(path.join(output, 'hosted-first-response-headers.json'), JSON.stringify(await response.allHeaders(), null, 2));
+      await context.close();
+    }
+    for (const width of [390, 1440]) {
+      const context = await browser.newContext({ viewport: { width, height: 1000 } });
+      const page = await context.newPage();
+      page.on('pageerror', e => result.errors.push({ width, message: e.message }));
+      page.on('response', r => { if (r.url().includes('/api/')) result.network.push({ width, url: r.url(), status: r.status() }); });
+      // Writes are blocked at the browser boundary; only public reads reach staging.
+      await page.route('**/*', async route => {
+        const r = route.request();
+        if (!['GET', 'HEAD', 'OPTIONS'].includes(r.method())) return route.abort('blockedbyclient');
+        return route.continue();
+      });
+      await context.addInitScript(() => sessionStorage.setItem('DIVV_SESSION_HISTORY', JSON.stringify([{ role: 'user', content: 'Sizing context fixture; no AI request' }])));
+      await page.goto(base + '/products/classic-micro-french/?from=divv', { waitUntil: 'networkidle' });
+      await page.waitForFunction(() => document.querySelector('#product-modal-price').textContent.includes('599'), { timeout: 25000 });
+      await page.locator('#product-modal-add-bag').waitFor({ state: 'visible' });
+      await page.waitForFunction(() => !document.querySelector('#product-modal-add-bag').disabled, { timeout: 20000 });
+      const custom = page.locator('#product-modal [data-size="Custom"]');
+      await custom.click();
+      assert.equal(await page.locator('#modal-custom-measurements').isVisible(), true);
+      await page.locator('#product-modal [data-size="S"]').click();
+      assert.equal(await page.locator('#modal-custom-measurements').isVisible(), false);
+      await page.screenshot({ path: path.join(output, `hosted-shopping-${width}.png`), fullPage: true });
+      await page.locator('#product-return-divv').click();
+      await page.waitForFunction(() => document.querySelector('#divv-widget-body').textContent.includes('Sizing context fixture'), { timeout: 20000 });
+      const divvOpen = await page.locator('#divv-widget-modal').getAttribute('aria-hidden');
+      const api = await page.evaluate(async () => {
+        const cart = await window.NailsApi.getCart();
+        let auth;
+        try { auth = await window.NailsApi.getCurrentUser(); } catch (e) { auth = { status: e.status, code: e.code }; }
+        return { cart: { itemCount: cart.cart?.items?.length, hasCart: Boolean(cart.cart) }, auth, history: sessionStorage.getItem('DIVV_SESSION_HISTORY'), canonical: document.querySelector('link[rel="canonical"]').href };
+      });
+      result.shopping.push({ width, price: await page.locator('#product-modal-price').innerText(), divvOpen, api, overflow: await page.evaluate(() => document.documentElement.scrollWidth > innerWidth) });
+      await context.close();
+    }
+  } finally {
+    await browser.close();
+    fs.writeFileSync(path.join(output, 'browser-results.json'), JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(result, null, 2));
+  }
+})().catch(e => { console.error(e); process.exitCode = 1; });
