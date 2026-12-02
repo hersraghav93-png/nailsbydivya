@@ -1327,7 +1327,8 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
 
   titleEl.textContent = title || "Bespoke nail art";
   modal.querySelector("#product-modal-category").textContent = category || "Bespoke portfolio";
-  descEl.textContent = sku ? shortProductDescription(description || "") : description || "";
+  const publishedPage = window.NBD_PUBLICATION?.product?.sku === sku;
+  descEl.textContent = sku && !publishedPage ? shortProductDescription(description || "") : description || "";
   modal.querySelector("#product-return-divv").hidden = !fromDivv;
   modal.querySelector(".product-collection-link").hidden = fromDivv;
   pageLink.hidden = isPage || !sku;
@@ -1434,7 +1435,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
       if (priceView !== productPricingView) return;
       applyPrice(product);
       titleEl.textContent = product.name;
-      descEl.textContent = shortProductDescription(product.description || description || "");
+      descEl.textContent = publishedPage ? product.description || description || "" : shortProductDescription(product.description || description || "");
       if (isPage) window.NailsSeo?.updateProduct(product, true);
       if (product.images?.length) renderGallery(product.images);
       variants = (product.variants || []).filter(({ shape, length }) =>

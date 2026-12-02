@@ -21,7 +21,12 @@ const base='https://seo-phase2b-static.nailsbydivya-staging.pages.dev',output='.
      const title=await buttons.nth(i).getAttribute('data-service-title');await buttons.nth(i).click();
      await page.locator('#service-modal').waitFor({state:'visible'});
      assert.equal(await page.locator('#service-modal-title').innerText(),title);
+     if(!await page.locator('#service-booking-form').isVisible()) {
+      await page.locator('#service-quote-intro').waitFor({state:'visible'});
+      await page.locator('#service-quote-continue').click();
+     }
      assert.equal(await page.locator('#service-booking-form').isVisible(),true);
+     await page.locator('#service-requested-date').waitFor({state:'visible'});
      await page.locator('#service-modal-close').click();results.push({width,bookingDialog:title,submitted:false});
     }
     for(const path of ['/press-on-nails-india.html','/nail-extensions.html','/nail-art.html','/account.html']) {

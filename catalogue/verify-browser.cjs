@@ -43,12 +43,13 @@ fs.mkdirSync(output, { recursive: true });
       await page.waitForFunction(() => document.querySelector('#product-modal-price').textContent.includes('599'), { timeout: 25000 });
       await page.locator('#product-modal-add-bag').waitFor({ state: 'visible' });
       await page.waitForFunction(() => !document.querySelector('#product-modal-add-bag').disabled, { timeout: 20000 });
+      assert.equal(await page.locator('#product-modal-desc').innerText(),await page.evaluate(()=>window.NBD_PUBLICATION.product.description));
       const gallery = page.locator('#product-detail-gallery button');
       assert.ok(await gallery.count()>0,'Gallery initialized');
       {
         const labels=await gallery.allTextContents();
         assert.ok(labels.includes('Design card'),'Existing genuine design reference retained');
-        assert.equal(labels.filter(x=>x.startsWith('Photo')).length,1,'No duplicate photographs');
+        assert.deepEqual(labels,['On-hand photo','Design card'],'One photograph plus its genuine illustration');
       }
       const broken=await page.locator('img').evaluateAll(nodes=>nodes.filter(n=>n.getBoundingClientRect().height>0&&n.complete&&!n.naturalWidth).map(n=>n.src));
       assert.deepEqual(broken,[]);
