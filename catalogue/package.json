@@ -1,0 +1,19 @@
+{
+  "name": "nbd-static-catalogue",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "cheerio": "1.0.0",
+    "miniflare": "5.20261123.1-beta",
+    "playwright": "1.66.0-alpha-2026-11-18",
+    "wrangler": "4.168.0"
+  },
+  "overrides": {
+    "ws": "8.23.1"
+  }
+}

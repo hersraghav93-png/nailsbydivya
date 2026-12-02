@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "approvedOn": "2026-12-02",
+  "targetDelayMs": 300000,
+  "maxAgeMs": 3600000,
+  "retired": [{"sku":"PAR-009","slug":"electric-lavender"},{"sku":"CAS-004","slug":"molten-chrome-ripple"}]
+}
