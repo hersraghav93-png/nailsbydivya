@@ -6,7 +6,7 @@ export async function serve(request,publication,fetcher=fetch,now=Date.now()) {
   const respond=(body,status=200,type='text/html; charset=utf-8')=>new Response(request.method==='HEAD'?null:body,{status,headers:{...headers,'Content-Type':type}});
   const redirect=path=>new Response(null,{status:308,headers:{...headers,Location:path}});
   if(!['GET','HEAD'].includes(request.method))return respond('Method not allowed',405,'text/plain');
-  if(url.pathname==='/robots.txt')return respond(manifest.staging?'User-agent: *\nAllow: /\n':'User-agent: *\nAllow: /\nDisallow: /account\nDisallow: /admin\nDisallow: /cart\nDisallow: /checkout\nDisallow: /api/\nSitemap: '+manifest.origin+'/sitemap.xml\n',200,'text/plain');
+  if(url.pathname==='/robots.txt')return respond(manifest.staging?'User-agent: Googlebot\nAllow: /\nUser-agent: bingbot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nDisallow: /account\nDisallow: /admin\nDisallow: /cart\nDisallow: /checkout\nDisallow: /api/\nSitemap: '+manifest.origin+'/sitemap.xml\n',200,'text/plain');
   if(url.pathname==='/index.html')return redirect('/'+url.search);
   if(['/account','/admin','/press-on-nails-india','/nail-extensions','/nail-art'].includes(url.pathname))return redirect(url.pathname+'.html'+url.search);
   const selected=url.searchParams.get('set');
