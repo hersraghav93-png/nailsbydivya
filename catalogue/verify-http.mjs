@@ -17,7 +17,7 @@ for(const product of snapshot.products){
  const image=await fetch(base+'/'+product.images[0].imageUrl,{method:'HEAD'});assert.equal(image.status,200);
  rows.push({sku:product.sku,name:product.name,base:product.basePrice,effective:product.effectivePrice,visible:$('#product-modal-price').text(),schema:Number(schema.offers.price),status:response.status,image:image.status});
 }
-const robots=await fetch(base+'/robots.txt').then(r=>r.text());assert.ok(robots.includes('Disallow: /'));
+const robots=await fetch(base+'/robots.txt').then(r=>r.text());assert.ok(robots.includes('Allow: /'));
 const sitemap=await fetch(base+'/sitemap.xml').then(r=>r.text());assert.equal((sitemap.match(/\/products\//g)||[]).length,20);assert.ok(!/account|admin|electric-lavender|molten-chrome/.test(sitemap));
 for(const path of ['/products/electric-lavender/','/products/molten-chrome-ripple/','/?set=PAR-009','/?set=CAS-004'])assert.equal((await fetch(base+path,{redirect:'manual'})).status,410);
 assert.equal((await fetch(base+'/products/unknown/')).status,404);
