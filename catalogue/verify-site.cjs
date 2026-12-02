@@ -1,7 +1,7 @@
 // Read-only application smoke. All mutation requests, including auth email,
 // bookings, orders and AI calls, are blocked at the browser boundary.
 const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
-const base='https://seo-phase2b-static.nailsbydivya-staging.pages.dev',output='.cleanup-verification/phase2b';
+const base='https://seo-phase2c-publication.nailsbydivya-staging.pages.dev',output='.cleanup-verification/phase2c';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}),results=[];
  try {

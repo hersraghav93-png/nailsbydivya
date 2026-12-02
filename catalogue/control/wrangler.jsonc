@@ -1,0 +1,13 @@
+{
+  "name": "nbd-catalogue-phase2c-staging",
+  "main": "worker.mjs",
+  // Cloudflare validates against UTC; 3 December IST is still 2 December UTC.
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": {"bindings": [{"name":"CONTROL","class_name":"CatalogueControl"}]},
+  "migrations": [{"tag":"phase2c-v1","new_sqlite_classes":["CatalogueControl"]}],
+  "triggers": {"crons": []},
+  "observability": {"enabled":true,"head_sampling_rate":0.1,"traces":{"enabled":true,"head_sampling_rate":0.1}}
+}

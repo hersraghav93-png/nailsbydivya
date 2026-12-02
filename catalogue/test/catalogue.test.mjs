@@ -28,10 +28,10 @@ test('publication identity is immutable across renames and retirement; unseen pr
  const b=build(s,a.manifest);assert.equal((await serve(new Request('https://stage.example/products/'+slug+'/'),b)).status,410);
  assert.equal((await serve(new Request('https://stage.example/products/private-draft/'),b)).status,404);
 });
-test('expiry strips prices and Offer schema, disables purchase and omits product sitemap entries without a backend',async()=>{
+test('expiry suppresses commerce but retains informative published URLs in the sitemap without a backend',async()=>{
  const s=fixture(),p=build(s),path='/products/'+s.products[0].slug+'/',now=Date.parse(p.manifest.expiresAt)+1;
  const r=await serve(new Request('https://stage.example'+path),p,()=>{throw Error('No backend allowed');},now);const html=await r.text();assert.ok(html.includes('Price being refreshed'));assert.ok(!html.includes('"@type":"Offer"'));assert.match(html,/id="product-modal-add-bag"[^>]*disabled[^>]*hidden/);
- const sitemap=await serve(new Request('https://stage.example/sitemap.xml'),p,undefined,now);assert.ok(!(await sitemap.text()).includes('/products/'));
+ const sitemap=await serve(new Request('https://stage.example/sitemap.xml'),p,undefined,now);assert.equal(await sitemap.text(),p.documents['/sitemap.xml']);
 });
 test('unavailable products have no Offers; active sitemap excludes account/admin/retired routes',()=>{
  const s=fixture();s.products[0].isAvailable=false;const p=build(s);assert.ok(!p.documents['/products/'+s.products[0].slug+'/'].includes('"@type":"Offer"'));assert.ok(!p.documents['/sitemap.xml'].includes('account'));assert.ok(!p.documents['/sitemap.xml'].includes('electric-lavender'));

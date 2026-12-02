@@ -1,5 +1,7 @@
 # Phase 2B — static catalogue publication
 
+> Phase 2C continuation: see [architecture](PHASE2C-ADR.md), [capacity](PHASE2C-CAPACITY.md), [operations/activation](PHASE2C-RUNBOOK.md) and [results](PHASE2C-RESULTS.md). Those documents supersede the Phase 2B always-deploy publisher, expiry sitemap omission and inactive five-minute workflow proposal. Production rollout remains NO-GO. The rejected control lookup is opt-in only.
+
 Implementation continues Phase 2A commits `6a77895` and `158010c` and the existing Phase 1 design/SEO source. Request-time backend rendering is removed from public product responses. No production branch, DNS, production data/schema, pricing or promotion engine is changed.
 
 ## Architecture and data flow
@@ -19,7 +21,7 @@ Public artifact paths: `/products/{immutable-slug}/`, `/sitemap.xml`, `/catalogu
 - Maximum age of public price/availability verification: **1 hour**.
 - Configuration: `policy.json`. No claim of a five-minute SLA: GitHub schedules can be delayed and external providers can fail.
 - Every successful reconciliation must obtain a new authoritative snapshot, even if prices/content have not changed. It renews verification/expiry, not sitemap lastmod. Merely redeploying an old artifact never resets its verification age.
-- At expiry, the edge serves an already generated informative version with photographs and descriptions, **without Offer schema, prices or purchase controls**. Products are removed from the expired sitemap, while non-product public pages remain discoverable. The public catalogue feed returns 503 rather than stale offers. Cache policy is no-store so a CDN cannot retain offers past expiry.
+- At expiry, the edge serves an already generated informative version with photographs and descriptions, **without Offer schema, prices or purchase controls**. Phase 2C retains genuinely published informative product URLs in the sitemap without verification-only lastmod changes. The public catalogue feed returns 503 rather than stale offers. Cache policy is no-store so a CDN cannot retain offers past expiry.
 - A browser already open at expiry also removes displayed product prices/Offer markup and disables product purchase actions. A later async response cannot re-enable the expired controls. Services and existing account/bag/checkout operations are not disabled by catalogue expiry.
 - Live detail and bag/checkout APIs still validate current commercial data. Generated prices are never submitted as payment authority. A valid static page cannot force an order through an unavailable or changed backend.
 

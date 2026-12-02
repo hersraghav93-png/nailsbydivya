@@ -143,6 +143,33 @@ function cataloguePublicationFresh() {
   return !window.NBD_PUBLICATION || (!window.NBD_PUBLICATION.expired && Date.now() < Date.parse(window.NBD_PUBLICATION.expiresAt));
 }
 
+function expireCataloguePublication() {
+  if(!window.NBD_PUBLICATION)return;
+  window.NBD_PUBLICATION.expired=true;
+  catalogPrices.clear();
+  document.querySelectorAll('.product-price,.divv-product-price').forEach(node=>{node.textContent='Price being refreshed — please ask Divya.';});
+  document.querySelectorAll('#product-modal-add-bag,#product-modal-checkout-btn').forEach(node=>{node.disabled=true;});
+  document.querySelectorAll('script[type="application/ld+json"]').forEach(node=>{
+    try {const schema=JSON.parse(node.textContent);if(schema['@type']==='Product'){delete schema.offers;node.textContent=JSON.stringify(schema);}} catch {}
+  });
+  const offer=document.getElementById('verified-presson-offer');if(offer)offer.textContent='Current offers are being refreshed. Please ask Divya.';
+}
+
+async function checkCommercialPermission() {
+  const publication=window.NBD_PUBLICATION;
+  if(!publication?.requireCommercialCheck)return cataloguePublicationFresh();
+  try {
+    const response=await fetch('/commercial-status?nonce='+crypto.randomUUID(),{cache:'no-store',signal:AbortSignal.timeout(2000)});
+    const status=await response.json();
+    const expires=Date.parse(status.expiresAt),checked=Date.parse(status.checkedAt);
+    if(!response.ok||Number(response.headers.get('Age')||0)>0||status.eligible!==true||!Number.isFinite(expires)||!Number.isFinite(checked)||expires<=Date.now()||Math.abs(Date.now()-checked)>5000||status.artifactId!==publication.artifactId||status.revision!==publication.revision||status.epoch!==publication.epoch)throw Error('Commercial state changed');
+    return cataloguePublicationFresh();
+  } catch {
+    expireCataloguePublication();
+    return false;
+  }
+}
+
 function renderCatalogPrice(element, price, emptyLabel = catalogPriceReadFailed ? "Couldn’t load the price" : "Enquire with Divya for pricing") {
   if (!element) return;
   if (!cataloguePublicationFresh()) { element.textContent = "Price being refreshed — please ask Divya."; return; }
@@ -298,18 +325,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initMomentCarousel();
   initProductPage();
   if (window.NBD_PUBLICATION) {
-    const expire = () => {
-      window.NBD_PUBLICATION.expired = true;
-      catalogPrices.clear();
-      document.querySelectorAll('.product-price,.divv-product-price').forEach(node => { node.textContent = "Price being refreshed — please ask Divya."; });
-      document.querySelectorAll('#product-modal-add-bag,#product-modal-checkout-btn').forEach(node => { node.disabled = true; });
-      document.querySelectorAll('script[type="application/ld+json"]').forEach(node => {
-        try { const schema=JSON.parse(node.textContent); if(schema['@type']==='Product'){delete schema.offers;node.textContent=JSON.stringify(schema);} } catch {}
-      });
-      const offer=document.getElementById('verified-presson-offer');if(offer)offer.textContent="Current offers are being refreshed. Please ask Divya.";
-    };
     const remaining=Date.parse(window.NBD_PUBLICATION.expiresAt)-Date.now();
-    if(remaining<=0)expire();else setTimeout(expire,remaining);
+    if(remaining<=0)expireCataloguePublication();else setTimeout(expireCataloguePublication,remaining);
   }
   initDivvStylist();
   initDiwaliCards();
@@ -1324,6 +1341,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   let variants = [];
   let effectivePrice;
   let adding = false;
+  let checkingCommercial = false;
 
   titleEl.textContent = title || "Bespoke nail art";
   modal.querySelector("#product-modal-category").textContent = category || "Bespoke portfolio";
@@ -1412,7 +1430,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   syncFit();
 
   function updatePurchaseControls() {
-    addBagBtn.disabled = checkoutBtn.disabled = adding || Boolean(sku && !effectivePrice) || !cataloguePublicationFresh();
+    addBagBtn.disabled = checkoutBtn.disabled = adding || checkingCommercial || Boolean(sku && !effectivePrice) || !cataloguePublicationFresh();
   }
 
   function applyPrice(product, fallback) {
@@ -1472,7 +1490,11 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   }
 
   async function addProduct(continueToCheckout) {
-    if (adding || !effectivePrice || !window.NailsApi || !cataloguePublicationFresh()) return;
+    if (adding || checkingCommercial || !effectivePrice || !window.NailsApi || !cataloguePublicationFresh()) return;
+    checkingCommercial=true;updatePurchaseControls();
+    const permission=await checkCommercialPermission();checkingCommercial=false;
+    if(priceView!==productPricingView)return;
+    updatePurchaseControls();if(!permission)return;
     const custom = {};
     if (activeSize === "Custom") {
       for (const input of measurements) {

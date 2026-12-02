@@ -4,9 +4,9 @@ import {hash,validateSnapshot,advanceRegistry} from './model.mjs';
 const json=value=>JSON.stringify(value).replace(/</g,'\\u003c');
 const money=p=>'₹'+p.toLocaleString('en-IN');
 const rendererRevision=hash(readFileSync(new URL('./render.mjs',import.meta.url),'utf8'));
-export function generate(input,{template,files,policy,previous={},origin='https://nailsbydivya.store',staging=true}) {
+export function generate(input,{template,files,policy,previous={},origin='https://nailsbydivya.store',staging=true,controlUrl=null}) {
   const snapshot=validateSnapshot(input,Date.now(),policy.maxAgeMs), routes=advanceRegistry(snapshot,previous,policy);
-  const expiresAt=new Date(Date.parse(snapshot.verifiedAt)+policy.maxAgeMs).toISOString();
+  const expiresAt=new Date(Math.min(Date.parse(snapshot.verifiedAt)+policy.maxAgeMs,snapshot.commercialValidUntil?Date.parse(snapshot.commercialValidUntil):Infinity)).toISOString();
   const publication={revision:snapshot.revision,verifiedAt:snapshot.verifiedAt,expiresAt,products:snapshot.products,routes:Object.fromEntries(Object.values(routes).filter(r=>r.status==='published').map(r=>[r.sku,`/products/${r.slug}/`]))};
   const $base=load(template);const cards=new Map();
   for(const card of $base('#shop article[data-product-sku]').toArray()) cards.set($base(card).attr('data-product-sku'),$base.html(card));
@@ -28,6 +28,8 @@ export function generate(input,{template,files,policy,previous={},origin='https:
   const documents={}, staleDocuments={}, pages={};
   const semanticShell=load(template);semanticShell('#main-content').empty();
   const templateHash=hash(semanticShell.html()+rendererRevision);
+  const artifactId=hash({revision:snapshot.revision,templateHash,files,routes,origin,controlUrl});
+  publication.artifactId=artifactId;
   function render(product,stale=false){
     const $=load(template);$('head').prepend('<base href="/">');
     if(product) $('script[type="application/ld+json"]').remove();
@@ -67,7 +69,9 @@ export function generate(input,{template,files,policy,previous={},origin='https:
     $('header a[href^="#"],footer a[href^="#"],#cart-empty-shop-btn').each((_,node)=>{const h=$(node).attr('href');if(h!=='#divv') $(node).attr('href','/'+h);});
     if(staging) $('meta[name="robots"]').attr('content','noindex, nofollow');
     if(stale) $('#product-modal-price').attr('role','status');
-    const data={...publication,expired:stale,product:product||null};
+    const data={...publication,expired:stale,product:product||null,...(controlUrl?{
+      verifiedAt:'__NBD_FRESH_VERIFIED_AT__',expiresAt:'__NBD_FRESH_EXPIRES_AT__',epoch:'__NBD_FRESH_EPOCH__',
+      requireCommercialCheck:true}: {})};
     $('head').prepend('<script>window.NBD_PUBLICATION='+json(data)+';</script>');
     $('a.product-title-link').each((_,n)=>{const sku=$(n).closest('[data-product-sku]').attr('data-product-sku');if(publication.routes[sku]) $(n).attr('href',publication.routes[sku]);});
     return $.html();
@@ -89,8 +93,9 @@ export function generate(input,{template,files,policy,previous={},origin='https:
   }
   const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   documents['/sitemap.xml']='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.entries(pages).map(([p,m])=>'<url><loc>'+esc(origin+p)+'</loc><lastmod>'+m.lastmod+'</lastmod></url>').join('')+'</urlset>';
-  staleDocuments['/sitemap.xml']='<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.entries(pages).filter(([p])=>!p.startsWith('/products/')).map(([p,m])=>'<url><loc>'+esc(origin+p)+'</loc><lastmod>'+m.lastmod+'</lastmod></url>').join('')+'</urlset>';
-  const manifest={revision:snapshot.revision,verifiedAt:snapshot.verifiedAt,expiresAt,routes,pages,staging,origin};
+  // Commercial expiry does not retire a useful, canonical published page.
+  staleDocuments['/sitemap.xml']=documents['/sitemap.xml'];
+  const manifest={revision:snapshot.revision,artifactId,controlUrl,verifiedAt:snapshot.verifiedAt,expiresAt,routes,pages,staging,origin};
   documents['/publication-status.json']=JSON.stringify({revision:snapshot.revision,verifiedAt:snapshot.verifiedAt,expiresAt});
   documents['/publication-manifest.json']=JSON.stringify(manifest);
   documents['/catalogue-public.json']=JSON.stringify({currency:snapshot.currency,products:snapshot.products});

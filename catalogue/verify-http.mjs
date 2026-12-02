@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {load} from 'cheerio';
-const base='https://seo-phase2b-static.nailsbydivya-staging.pages.dev';
+const base='https://seo-phase2c-publication.nailsbydivya-staging.pages.dev';
 const snapshot=JSON.parse(await fs.readFile(new URL('./out/snapshot.json',import.meta.url)));
 const home=load(await fetch(base+'/').then(r=>r.text()));
 assert.equal(home('#shop article[data-product-sku]').length,snapshot.products.length);
@@ -30,6 +30,6 @@ const sitemap=await fetch(base+'/sitemap.xml').then(r=>r.text());assert.equal((s
 for(const path of ['/products/electric-lavender/','/products/molten-chrome-ripple/','/?set=PAR-009','/?set=CAS-004'])assert.equal((await fetch(base+path,{redirect:'manual'})).status,410);
 assert.equal((await fetch(base+'/products/unknown/')).status,404);
 assert.equal((await fetch(base+'/index.html',{redirect:'manual'})).status,308);
-const bodies=[];for(const agent of ['Mozilla/5.0','Googlebot','bingbot','OAI-SearchBot','GPTBot']){const r=await fetch(base+'/products/classic-micro-french/',{headers:{'User-Agent':agent}});assert.equal(r.status,200);bodies.push(await r.text());}assert.equal(new Set(bodies).size,1);
-await fs.writeFile(new URL('../.cleanup-verification/phase2b/http-price-results.json',import.meta.url),JSON.stringify({rows,homepageCardsVerified:20,originalPricesVerified:true,uaEquivalent:true,sitemapProducts:20,retired:410,unknown:404},null,2));
+const bodies=[];for(const agent of ['Mozilla/5.0','Googlebot','bingbot','OAI-SearchBot','GPTBot']){const r=await fetch(base+'/products/classic-micro-french/',{headers:{'User-Agent':agent}});assert.equal(r.status,200);bodies.push(await r.text());}assert.equal(new Set(bodies.map(b=>b.replace(/\d{4}-\d{2}-\d{2}T[\d:.]+Z/g,'VERIFIED_TIMESTAMP'))).size,1);
+await fs.writeFile(new URL('../.cleanup-verification/phase2c/http-price-results.json',import.meta.url),JSON.stringify({rows,homepageCardsVerified:20,originalPricesVerified:true,uaEquivalent:true,sitemapProducts:20,retired:410,unknown:404},null,2));
 console.log(JSON.stringify({products:rows.length,crawlersEquivalent:true,pricesMatch:true,images:'20/20',retired:410}));

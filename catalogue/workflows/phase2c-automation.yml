@@ -1,0 +1,54 @@
+# INACTIVE INSTALLATION TEMPLATE, NOT under .github/workflows/.
+# Destination: ONLY hersraghav93-png/nailsbydivya-staging-publication.
+# No cron: sustainable reconciliation cadence and performance remain NO-GO.
+# Protected environment and owner-installed app credentials are mandatory.
+name: Isolated staging catalogue publication
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [nbd-catalogue-changed]
+permissions:
+  contents: read
+concurrency:
+  group: phase2c-staging-single-writer
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.repository == 'hersraghav93-png/nailsbydivya-staging-publication' &&
+      vars.STAGING_PUBLICATION_APPROVED == 'true' &&
+      github.actor_id == vars.APPROVED_DISPATCH_ACTOR_ID
+    environment: catalogue-staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Validate owner-pinned source revision
+        env:
+          SOURCE_SHA: ${{ vars.REVIEWED_SOURCE_SHA }}
+        run: '[[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: hersraghav93-png/nailsbydivya
+          ref: ${{ vars.REVIEWED_SOURCE_SHA }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts
+        working-directory: catalogue
+      - name: Publish only verified staging data
+        run: node catalogue/publish-controlled.mjs
+        env:
+          CI: 'true'
+          PUBLISHER_KEY_SOURCE: protected-ci
+          CATALOGUE_PUBLISHER_PKCS8: ${{ secrets.CATALOGUE_PUBLISHER_PKCS8 }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.STAGING_CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.STAGING_PAGES_TOKEN }}
+          # Separate opt-in; must remain false until latency gate is resolved.
+          CATALOGUE_CONTROL_EXPERIMENT: ${{ vars.CONTROL_EXPERIMENT_APPROVED }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: staging-journal-${{ github.run_id }}
+          retention-days: 1
+          path: catalogue/state/phase2c/state.json

@@ -1,0 +1,712 @@
+{
+  "at": "2026-12-02T23:54:08.998Z",
+  "activeProducts": 20,
+  "rows": [
+    {
+      "sku": "CAS-005",
+      "name": "Silver Petal",
+      "kind": "product photograph",
+      "file": "assets/products/casual/CAS-005/herocasual5.jpg",
+      "bytes": 666582,
+      "sha256": "64f7ac850619995a703e167d42733275977a25073444e8e97289dc72992c84f1",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 666582,
+        "sha256": "64f7ac850619995a703e167d42733275977a25073444e8e97289dc72992c84f1",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "CAS-005",
+      "name": "Silver Petal",
+      "kind": "design illustration",
+      "file": "assets/products/casual/CAS-005/casual5.png",
+      "bytes": 494031,
+      "sha256": "94a1b4bc9295531af4c7e2bca51c88e1a544605206fe11ae39e3da8b8a06bb6b",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 494031,
+        "sha256": "94a1b4bc9295531af4c7e2bca51c88e1a544605206fe11ae39e3da8b8a06bb6b",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "CAS-007",
+      "name": "Celestial Opal 3D",
+      "kind": "product photograph",
+      "file": "assets/products/casual/CAS-007/herocasual7.jpg",
+      "bytes": 607379,
+      "sha256": "cef10ff415463af0e81c75404523ff375812ce20fa64869b0516e9b4e7250a14",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 607379,
+        "sha256": "cef10ff415463af0e81c75404523ff375812ce20fa64869b0516e9b4e7250a14",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "CAS-007",
+      "name": "Celestial Opal 3D",
+      "kind": "design illustration",
+      "file": "assets/products/casual/CAS-007/casual7.jpeg",
+      "bytes": 1826195,
+      "sha256": "7695f47213319301b88401a23cffe32ee53e2999692606a4f41499ffc2965273",
+      "format": "JPEG",
+      "width": 2048,
+      "height": 2048,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 1826195,
+        "sha256": "7695f47213319301b88401a23cffe32ee53e2999692606a4f41499ffc2965273",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "CAS-008",
+      "name": "Glazed Aura Chrome",
+      "kind": "product photograph",
+      "file": "assets/products/casual/CAS-008/herocasual8.jpg",
+      "bytes": 650520,
+      "sha256": "02dbf19fb4f82b19f1f31a2071a1c5551d7068befff45ee85fc06eac72497191",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 650520,
+        "sha256": "02dbf19fb4f82b19f1f31a2071a1c5551d7068befff45ee85fc06eac72497191",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "CAS-008",
+      "name": "Glazed Aura Chrome",
+      "kind": "design illustration",
+      "file": "assets/products/casual/CAS-008/casual8.jpeg",
+      "bytes": 1773556,
+      "sha256": "e5afac329a8c52df683c5502593dc1ff70f96900f9a1269c3b195ed43e7dfdb4",
+      "format": "JPEG",
+      "width": 2048,
+      "height": 2048,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 1773556,
+        "sha256": "e5afac329a8c52df683c5502593dc1ff70f96900f9a1269c3b195ed43e7dfdb4",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-0010",
+      "name": "Starlight Metallic",
+      "kind": "product photograph",
+      "file": "assets/products/party/PAR-0010/heroparty10.jpg",
+      "bytes": 652043,
+      "sha256": "4518bae6e0a3e399d8782e695053cab06ef83a007b59f11053f0703f169f32f4",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 652043,
+        "sha256": "4518bae6e0a3e399d8782e695053cab06ef83a007b59f11053f0703f169f32f4",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-0010",
+      "name": "Starlight Metallic",
+      "kind": "design illustration",
+      "file": "assets/products/party/PAR-0010/party10.png",
+      "bytes": 494335,
+      "sha256": "6de9bda90c472e8ea56f802fc85cffc89013c7df63f2e4908dfc26d3809be903",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 494335,
+        "sha256": "6de9bda90c472e8ea56f802fc85cffc89013c7df63f2e4908dfc26d3809be903",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-0011",
+      "name": "Leopard French",
+      "kind": "product photograph",
+      "file": "assets/products/party/PAR-0011/PAR-0011.png",
+      "bytes": 1178241,
+      "sha256": "26491fcaea230b87d0e53e84ea96154deb9c891b51c26ba5b46a8c95ab3b953e",
+      "format": "PNG",
+      "width": 688,
+      "height": 1529,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 1178241,
+        "sha256": "26491fcaea230b87d0e53e84ea96154deb9c891b51c26ba5b46a8c95ab3b953e",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-003",
+      "name": "Bordeaux Veil",
+      "kind": "product photograph",
+      "file": "assets/products/party/PAR-003/heroparty3.jpg",
+      "bytes": 606875,
+      "sha256": "e6584975b4e812b50e343cdf9ee0fd6fb5df2b8d53e579e1de8e0c13ef3ad778",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 606875,
+        "sha256": "e6584975b4e812b50e343cdf9ee0fd6fb5df2b8d53e579e1de8e0c13ef3ad778",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-003",
+      "name": "Bordeaux Veil",
+      "kind": "design illustration",
+      "file": "assets/products/party/PAR-003/party3.png",
+      "bytes": 4089008,
+      "sha256": "9b38923442fe69b3489216f3d6f2524ed8ee432d9ed0b501dabd12ad9daf7e46",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 4089008,
+        "sha256": "9b38923442fe69b3489216f3d6f2524ed8ee432d9ed0b501dabd12ad9daf7e46",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-004",
+      "name": "Midnight Chrome",
+      "kind": "product photograph",
+      "file": "assets/products/party/PAR-004/heroparty4.jpg",
+      "bytes": 598262,
+      "sha256": "72aa2fc55e89258f30751db8d5c0f0d5f33232bacb90ef72639b99de6d4252ff",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 598262,
+        "sha256": "72aa2fc55e89258f30751db8d5c0f0d5f33232bacb90ef72639b99de6d4252ff",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-004",
+      "name": "Midnight Chrome",
+      "kind": "design illustration",
+      "file": "assets/products/party/PAR-004/party4.png",
+      "bytes": 3969105,
+      "sha256": "7cc97eccf46ae2327d0cd8e7b36fe39bbfdcd28a36bdf9ddb9bfcb34b6dfad16",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 3969105,
+        "sha256": "7cc97eccf46ae2327d0cd8e7b36fe39bbfdcd28a36bdf9ddb9bfcb34b6dfad16",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "PAR-008",
+      "name": "Crimson Glaze",
+      "kind": "product photograph",
+      "file": "assets/studio/ruby-540.webp",
+      "bytes": 45058,
+      "sha256": "f95caa5c1956845cac2e4012fddb5383629804fccecb55bb09e91a33d87d1084",
+      "format": "WEBP",
+      "width": 540,
+      "height": 643,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/webp",
+        "bytes": 45058,
+        "sha256": "f95caa5c1956845cac2e4012fddb5383629804fccecb55bb09e91a33d87d1084",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-001",
+      "name": "Pearl Blossom",
+      "kind": "product photograph",
+      "file": "assets/portfolio/nail6.png",
+      "bytes": 2451398,
+      "sha256": "a635527ee680dfccbee7a29bb1d0bfb0800b6acd12f2cb89543c527bad33aea6",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 2752,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 2451398,
+        "sha256": "a635527ee680dfccbee7a29bb1d0bfb0800b6acd12f2cb89543c527bad33aea6",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-002",
+      "name": "Golden Empress",
+      "kind": "product photograph",
+      "file": "assets/portfolio/dv1.jpeg",
+      "bytes": 2342408,
+      "sha256": "53142ba765d1dadbdc17a9b86c70cf0728c4df0a8512f941beb2932a47ac4e74",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 2752,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 2342408,
+        "sha256": "53142ba765d1dadbdc17a9b86c70cf0728c4df0a8512f941beb2932a47ac4e74",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-005",
+      "name": "Rosewood Bloom",
+      "kind": "product photograph",
+      "file": "assets/products/wedding/WED-005/herowedd5.png",
+      "bytes": 741614,
+      "sha256": "bca7ad8253931a4ed246ef27e2e7a7c5cacc211535b2a23108dd72f21b55f213",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 741614,
+        "sha256": "bca7ad8253931a4ed246ef27e2e7a7c5cacc211535b2a23108dd72f21b55f213",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-005",
+      "name": "Rosewood Bloom",
+      "kind": "design illustration",
+      "file": "assets/products/wedding/WED-005/wedd5.png",
+      "bytes": 3787688,
+      "sha256": "f028e4b1ac71271597a7ec1fe261aa793b1fce898c4076d242e210d13a90100f",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 3787688,
+        "sha256": "f028e4b1ac71271597a7ec1fe261aa793b1fce898c4076d242e210d13a90100f",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-006",
+      "name": "Blush Lace Symphony",
+      "kind": "product photograph",
+      "file": "assets/products/wedding/WED-006/herowedd6.jpg",
+      "bytes": 582205,
+      "sha256": "9e147a4374e62d82c7b8eace9bd3da7e0872908c6c2f6b3fb7706815f499bb53",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 582205,
+        "sha256": "9e147a4374e62d82c7b8eace9bd3da7e0872908c6c2f6b3fb7706815f499bb53",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-006",
+      "name": "Blush Lace Symphony",
+      "kind": "design illustration",
+      "file": "assets/products/wedding/WED-006/wedd6.png",
+      "bytes": 495369,
+      "sha256": "4c531cad0d587a460cc73872ff79d90274fef7d8f1deaf6fe9f97f83c7bff9b4",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 495369,
+        "sha256": "4c531cad0d587a460cc73872ff79d90274fef7d8f1deaf6fe9f97f83c7bff9b4",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-007",
+      "name": "Champagne Aura",
+      "kind": "product photograph",
+      "file": "assets/portfolio/port61.jpeg",
+      "bytes": 2351156,
+      "sha256": "bd1e629437730e4c8ba0148642bf0da3dd5f44b1ef27f2320cd7d97d405fabac",
+      "format": "JPEG",
+      "width": 1536,
+      "height": 2752,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 2351156,
+        "sha256": "bd1e629437730e4c8ba0148642bf0da3dd5f44b1ef27f2320cd7d97d405fabac",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-008",
+      "name": "Maharaja Velvet",
+      "kind": "product photograph",
+      "file": "assets/products/wedding/WED-008/herowedd8.jpg",
+      "bytes": 612584,
+      "sha256": "6e3f1e57d2b3950a6ad6d2e2df90701c493f1a5e28409eb27cb81e341c5e820d",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 612584,
+        "sha256": "6e3f1e57d2b3950a6ad6d2e2df90701c493f1a5e28409eb27cb81e341c5e820d",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-008",
+      "name": "Maharaja Velvet",
+      "kind": "design illustration",
+      "file": "assets/products/wedding/WED-008/wedd8.png",
+      "bytes": 494989,
+      "sha256": "37e37cb9220046f93e57d0ef2a65cbfed3498cc96638c5ec165d07b8f477afb7",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 494989,
+        "sha256": "37e37cb9220046f93e57d0ef2a65cbfed3498cc96638c5ec165d07b8f477afb7",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-009",
+      "name": "Ivory Diamond Veil",
+      "kind": "product photograph",
+      "file": "assets/products/wedding/WED-009/herowedd9.png",
+      "bytes": 756491,
+      "sha256": "1b05001721c37ad1fc4920281bc40c4682ea19275268d57880c8d95067ae3ebd",
+      "format": "JPEG",
+      "width": 896,
+      "height": 1200,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 756491,
+        "sha256": "1b05001721c37ad1fc4920281bc40c4682ea19275268d57880c8d95067ae3ebd",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WED-009",
+      "name": "Ivory Diamond Veil",
+      "kind": "design illustration",
+      "file": "assets/products/wedding/WED-009/wedd9.png",
+      "bytes": 493191,
+      "sha256": "43a761b476487e8c47c96665a345a75e85d92346a4fa70e430aa9faf9351c102",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 493191,
+        "sha256": "43a761b476487e8c47c96665a345a75e85d92346a4fa70e430aa9faf9351c102",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-002",
+      "name": "Classic Micro French",
+      "kind": "product photograph",
+      "file": "assets/products/work/WORK-002/herowork2.jpg",
+      "bytes": 682407,
+      "sha256": "df995c4e5a8fcbc23887c6f17b4c0b6911ff04695c8007abf8647a2065deca91",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 682407,
+        "sha256": "df995c4e5a8fcbc23887c6f17b4c0b6911ff04695c8007abf8647a2065deca91",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-002",
+      "name": "Classic Micro French",
+      "kind": "design illustration",
+      "file": "assets/products/work/WORK-002/work2.png",
+      "bytes": 3737354,
+      "sha256": "345adb5d521ab8ce54f0b6fd7453bd655ca07fb971721d61c3b423dff72f3a01",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 3737354,
+        "sha256": "345adb5d521ab8ce54f0b6fd7453bd655ca07fb971721d61c3b423dff72f3a01",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-003",
+      "name": "Milky Almond Cloud",
+      "kind": "product photograph",
+      "file": "assets/products/work/WORK-003/herowork3.jpg",
+      "bytes": 615297,
+      "sha256": "46ecfcd409e0705b470c1c8e3250316655b6a04a39102b2ff5941385b6467db7",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 615297,
+        "sha256": "46ecfcd409e0705b470c1c8e3250316655b6a04a39102b2ff5941385b6467db7",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-003",
+      "name": "Milky Almond Cloud",
+      "kind": "design illustration",
+      "file": "assets/products/work/WORK-003/work3.png",
+      "bytes": 3750656,
+      "sha256": "0b395b51be53e658a70db3cf92ecec111544d31050f3312cccc2a93c04e29ecc",
+      "format": "PNG",
+      "width": 2048,
+      "height": 2048,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 3750656,
+        "sha256": "0b395b51be53e658a70db3cf92ecec111544d31050f3312cccc2a93c04e29ecc",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-004",
+      "name": "Velvet Pearl",
+      "kind": "product photograph",
+      "file": "assets/products/work/WORK-004/herowork4.jpg",
+      "bytes": 717897,
+      "sha256": "cf4e0a81f1ee9c883b7ba9c98b2b78b9a493652b58502ab9b14705e0a035d7b7",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 717897,
+        "sha256": "cf4e0a81f1ee9c883b7ba9c98b2b78b9a493652b58502ab9b14705e0a035d7b7",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-004",
+      "name": "Velvet Pearl",
+      "kind": "design illustration",
+      "file": "assets/products/work/WORK-004/work4.png",
+      "bytes": 495221,
+      "sha256": "a348ea491312b74c5da88b817890fa75691b16d7df41480fc63fd9b0d9d4d7c8",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 495221,
+        "sha256": "a348ea491312b74c5da88b817890fa75691b16d7df41480fc63fd9b0d9d4d7c8",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-006",
+      "name": "Rose Quartz Polish",
+      "kind": "product photograph",
+      "file": "assets/products/work/WORK-006/herowork6.jpg",
+      "bytes": 749267,
+      "sha256": "68109bcc73624844a0023166dfc9c040acb26c0e944a9582007d314a87ce9b05",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 749267,
+        "sha256": "68109bcc73624844a0023166dfc9c040acb26c0e944a9582007d314a87ce9b05",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-006",
+      "name": "Rose Quartz Polish",
+      "kind": "design illustration",
+      "file": "assets/products/work/WORK-006/work6.png",
+      "bytes": 494443,
+      "sha256": "8db4ca1bcdacc4ba53a854099f97bf9714e704aacd7c6c0f9d7cbde6a34626d2",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 494443,
+        "sha256": "8db4ca1bcdacc4ba53a854099f97bf9714e704aacd7c6c0f9d7cbde6a34626d2",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-007",
+      "name": "Soft Mauve Silk",
+      "kind": "product photograph",
+      "file": "assets/products/work/WORK-007/herowork7.jpg",
+      "bytes": 672580,
+      "sha256": "961c1b79122420d29d64e956517e29bc2c3d48bae9a562ca4b7cc225022611c0",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/jpeg",
+        "bytes": 672580,
+        "sha256": "961c1b79122420d29d64e956517e29bc2c3d48bae9a562ca4b7cc225022611c0",
+        "matchesLocal": true
+      }
+    },
+    {
+      "sku": "WORK-007",
+      "name": "Soft Mauve Silk",
+      "kind": "design illustration",
+      "file": "assets/products/work/WORK-007/work7.png",
+      "bytes": 486849,
+      "sha256": "8cc795a14909ea73239248d66de0535c3bef1f919d12c24cb0045e6c5fd06a84",
+      "format": "JPEG",
+      "width": 1024,
+      "height": 1024,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 486849,
+        "sha256": "8cc795a14909ea73239248d66de0535c3bef1f919d12c24cb0045e6c5fd06a84",
+        "matchesLocal": true
+      }
+    },
+    {
+      "kind": "brand",
+      "file": "assets/optimized/brand-mark-192.webp",
+      "bytes": 16068,
+      "sha256": "4975906c825c83880ec47f6fc31a8a22342a12e9a7e3f8c64da115bc25313a5b",
+      "format": "WEBP",
+      "width": 192,
+      "height": 192,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/webp",
+        "bytes": 16068,
+        "sha256": "4975906c825c83880ec47f6fc31a8a22342a12e9a7e3f8c64da115bc25313a5b",
+        "matchesLocal": true
+      }
+    },
+    {
+      "kind": "brand",
+      "file": "assets/optimized/favicon-64.png",
+      "bytes": 5928,
+      "sha256": "8cc35506f29540f3bea03e82cc427c80778c80b2457c6c64ea9f926a73035aa1",
+      "format": "PNG",
+      "width": 64,
+      "height": 64,
+      "orientation": null,
+      "http": {
+        "status": 200,
+        "type": "image/png",
+        "bytes": 5928,
+        "sha256": "8cc35506f29540f3bea03e82cc427c80778c80b2457c6c64ea9f926a73035aa1",
+        "matchesLocal": true
+      }
+    }
+  ],
+  "externalFontUrls": [
+    "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap"
+  ],
+  "sourceOwner": "Existing tracked portfolio/catalogue assets; no replacement or generated photography",
+  "temporaryOrigin": "https://feature-divv-shopping.nailsbydivya-staging.pages.dev",
+  "proposedDurableOrigin": "Co-deploy content-addressed genuine assets with the production publication; approve separately",
+  "httpVerifiedAt": "2026-12-02T23:54:08.999Z"
+}

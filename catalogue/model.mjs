@@ -25,7 +25,12 @@ export function validateSnapshot(input, now=Date.now(), maxAgeMs=3600000) {
         return {shape:v.shape,length:v.length,sizingMode:v.sizingMode,priceAdjustment:v.priceAdjustment};
       })};
   }).sort((a,b)=>a.sku.localeCompare(b.sku));
-  return {schemaVersion:1,currency:'INR',verifiedAt:input.verifiedAt,revision:hash(products),products};
+  const commercialValidUntil=input.commercialValidUntil??null;
+  if(commercialValidUntil!==null&&!Number.isFinite(Date.parse(commercialValidUntil)))throw Error('Invalid commercial boundary');
+  // Source bookkeeping timestamps are not a public content revision. A real
+  // promotion boundary is: it must invalidate offers even with an idle source.
+  return {schemaVersion:1,currency:'INR',verifiedAt:input.verifiedAt,commercialValidUntil,
+    revision:hash({products:products.map(({modifiedAt,...publicContent})=>publicContent),commercialValidUntil}),products};
 }
 export function advanceRegistry(snapshot, previous={}, policy) {
   const routes=structuredClone(previous.routes||{}), seen=new Set();

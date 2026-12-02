@@ -3,8 +3,8 @@ const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const base = process.env.POC_URL || 'https://seo-phase2b-static.nailsbydivya-staging.pages.dev';
-const output = path.resolve(__dirname, '../.cleanup-verification/phase2b');
+const base = process.env.POC_URL || 'https://seo-phase2c-publication.nailsbydivya-staging.pages.dev';
+const output = path.resolve(__dirname, '../.cleanup-verification/phase2c');
 fs.mkdirSync(output, { recursive: true });
 (async () => {
   const browser = await chromium.launch({ ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}), headless: true });

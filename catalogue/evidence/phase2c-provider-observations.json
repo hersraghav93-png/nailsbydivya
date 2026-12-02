@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-12-02T23:47:00Z",
+  "cloudflarePlan": {"value":"Workers Free","source":"owner dashboard confirmation; connector billing endpoint denied"},
+  "workerAnalytics": {
+    "source":"Cloudflare GraphQL workersInvocationsAdaptive",
+    "windowStart":"2026-12-02T22:40:00Z",
+    "windowEnd":"2026-12-02T23:47:00Z",
+    "requests":92,"errors":0,"subrequests":97,
+    "rawCpuTimeP50":434,"rawCpuTimeP99":4831,
+    "note":"Raw provider fields retained without assuming a billing-unit conversion. Small sampled trial is not monthly capacity evidence."
+  },
+  "pages": {
+    "observedDeploymentCount":89,
+    "phase2cDeployments":[
+      {"id":"6c36ace9-1e63-4327-aa71-d4c56f8ffbeb","createdAt":"2026-12-02T22:53:31.799441Z"},
+      {"id":"c57f98b9-64ae-4cc1-987a-667e1dd998af","createdAt":"2026-12-02T23:01:17.383078Z"}
+    ],
+    "threeCycles":{"startedAt":"2026-12-02T23:05:29.517Z","lastVerification":"2026-12-02T23:20:53.342Z","attempts":3,"successes":3,"newUploads":0}
+  },
+  "neon": {"plan":"free","source":"organization API","stagingMinCu":0.25,"stagingMaxCu":0.25,"initialEndpointState":"idle","observedProjectCounters":{"compute_time_seconds":1110,"active_time_seconds":4392,"data_transfer_bytes":1275888},"note":"Month-to-date observations from project API, not verified remaining billed CU-hours or quota headroom."},
+  "render": {"stagingPlan":"free","productionPlan":"free","sharedWorkspace":true,"instanceCountSamples":0,"note":"Empty instance-count query is inconclusive, not zero consumption. Live staging deploy independently verified as dep-dc8ajsjtqb8s73cla0mg, commit 19589f9169e1588ba8f753e29bfee3ced207f5d2."},
+  "github": {"frontendPublic":true,"workflowUploadScope":false,"artifactHeadroomVerified":false},
+  "sustainedAutomationActivated":false
+}
