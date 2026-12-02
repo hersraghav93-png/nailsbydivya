@@ -1,0 +1,217 @@
+{
+  "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+  "verifiedAt": "2026-12-02T18:38:24.540Z",
+  "expiresAt": "2026-12-02T19:38:24.540Z",
+  "routes": {
+    "CAS-005": {
+      "sku": "CAS-005",
+      "slug": "silver-petal",
+      "status": "published"
+    },
+    "CAS-007": {
+      "sku": "CAS-007",
+      "slug": "celestial-opal-3d",
+      "status": "published"
+    },
+    "CAS-008": {
+      "sku": "CAS-008",
+      "slug": "glazed-aura-chrome",
+      "status": "published"
+    },
+    "PAR-0010": {
+      "sku": "PAR-0010",
+      "slug": "starlight-metallic",
+      "status": "published"
+    },
+    "PAR-0011": {
+      "sku": "PAR-0011",
+      "slug": "leopard-french",
+      "status": "published"
+    },
+    "PAR-003": {
+      "sku": "PAR-003",
+      "slug": "bordeaux-veil",
+      "status": "published"
+    },
+    "PAR-004": {
+      "sku": "PAR-004",
+      "slug": "midnight-chrome",
+      "status": "published"
+    },
+    "PAR-008": {
+      "sku": "PAR-008",
+      "slug": "crimson-glaze",
+      "status": "published"
+    },
+    "WED-001": {
+      "sku": "WED-001",
+      "slug": "pearl-blossom",
+      "status": "published"
+    },
+    "WED-002": {
+      "sku": "WED-002",
+      "slug": "golden-empress",
+      "status": "published"
+    },
+    "WED-005": {
+      "sku": "WED-005",
+      "slug": "rosewood-bloom",
+      "status": "published"
+    },
+    "WED-006": {
+      "sku": "WED-006",
+      "slug": "blush-lace-symphony",
+      "status": "published"
+    },
+    "WED-007": {
+      "sku": "WED-007",
+      "slug": "champagne-aura",
+      "status": "published"
+    },
+    "WED-008": {
+      "sku": "WED-008",
+      "slug": "maharaja-velvet",
+      "status": "published"
+    },
+    "WED-009": {
+      "sku": "WED-009",
+      "slug": "ivory-diamond-veil",
+      "status": "published"
+    },
+    "WORK-002": {
+      "sku": "WORK-002",
+      "slug": "classic-micro-french",
+      "status": "published"
+    },
+    "WORK-003": {
+      "sku": "WORK-003",
+      "slug": "milky-almond-cloud",
+      "status": "published"
+    },
+    "WORK-004": {
+      "sku": "WORK-004",
+      "slug": "velvet-pearl",
+      "status": "published"
+    },
+    "WORK-006": {
+      "sku": "WORK-006",
+      "slug": "rose-quartz-polish",
+      "status": "published"
+    },
+    "WORK-007": {
+      "sku": "WORK-007",
+      "slug": "soft-mauve-silk",
+      "status": "published"
+    },
+    "PAR-009": {
+      "sku": "PAR-009",
+      "slug": "electric-lavender",
+      "status": "retired"
+    },
+    "CAS-004": {
+      "sku": "CAS-004",
+      "slug": "molten-chrome-ripple",
+      "status": "retired"
+    }
+  },
+  "pages": {
+    "/products/silver-petal/": {
+      "semantic": "37732e5700f6786ffdd0752b4e400a0abfa2e1d8427017297101f1bc8238fd14",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/celestial-opal-3d/": {
+      "semantic": "a73d49739ce43dd6dc89f0ebdbc0bfc60150aac673a8e8f39c475ffc1b94dcc9",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/glazed-aura-chrome/": {
+      "semantic": "29d105319c1d3ad291eb1ff6e3ccb9a57e45e5413944c6caf78aeecd6297ccca",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/starlight-metallic/": {
+      "semantic": "e01c47ef9b6f53d10103a0fad2086923a0efebe95d225fec7052ae17f8617775",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/leopard-french/": {
+      "semantic": "e7768d732ad9a6e5fc01b690033b6ad6d0779f1bece6a7d84634adcf1f660aed",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/bordeaux-veil/": {
+      "semantic": "a7f175339303c8b4d4a7ed8508592927d844f7e682be8df969ec5139c5fd1483",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/midnight-chrome/": {
+      "semantic": "a068bf5a235405e11865d1527eadabb38185d8a42cfeadeaa1e4db972a8e5edb",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/crimson-glaze/": {
+      "semantic": "2f8d43b9471b3fccae490876a8243ce8ea0107f8fc9070fa2e85c36ebf23d20e",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/pearl-blossom/": {
+      "semantic": "1af510202246381b15e7934e20e87be21aa5e707b914379789891c471213119e",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/golden-empress/": {
+      "semantic": "7798c2137eed5938b49ea81c2f61762ffca6bcde90f01debf7a2664c847faeb5",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/rosewood-bloom/": {
+      "semantic": "c8128451fc35d52f50680cc738d48a21bd9e8009f7d2df4472e8a23afd702705",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/blush-lace-symphony/": {
+      "semantic": "76f3a90f955851b398c86c9f76713d23f49fab0d2ffcfc89d95350155aba7660",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/champagne-aura/": {
+      "semantic": "763ebee069cc35e39832e117c8e5acecd8ab7a4ac23d4b11ac6db085f4f37fbf",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/maharaja-velvet/": {
+      "semantic": "6b539a3d7d467b4c6c6384f26087d2a55394940ebde4d85f20191f33661e95c1",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/ivory-diamond-veil/": {
+      "semantic": "7fa7fed5d127d83e5cb0f759e52c9c91f9dacfe01af4deb9ba11a6763bb1ee78",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/classic-micro-french/": {
+      "semantic": "e4c3af8a442e21a404b7aa8d67ca05792647b15a0fe2bf908aa118c117f77a0a",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/milky-almond-cloud/": {
+      "semantic": "903db41aaaa35f6fa4a52bc0f1c20598e9f90811781b224a55162a1f2a1f32e1",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/velvet-pearl/": {
+      "semantic": "e472021c57c3ed842a89a3fcf13fc53efe048faa9f2a695340429089ca9c7bf7",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/rose-quartz-polish/": {
+      "semantic": "9f988ebb3212a20d107cac8975a0e6a4e6e13529780e663f605dfe2fa038607a",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/products/soft-mauve-silk/": {
+      "semantic": "06e7cec1742224b18d6a305d0973b3c4a03e6133b73daaf98589e17abb2ae32b",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/": {
+      "semantic": "985da237f5956b2d7bc269dbb2b73f402ffd928f1400d82e37d01bab65271f27",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/nail-art.html": {
+      "semantic": "4adb8f5290fffb35942b85627f11fb2d703339f2bc1a513170545361ad4ea23c",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/nail-extensions.html": {
+      "semantic": "b5630f3137e62447465c5e742f38a77665c25f45204e0816eff6f540cad6a2da",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    },
+    "/press-on-nails-india.html": {
+      "semantic": "02796901601ccad04c0fa7ae5f15a6c1a32cea674f98079d3e744f6728f57e45",
+      "lastmod": "2026-12-02T18:38:24.540Z"
+    }
+  },
+  "staging": true,
+  "origin": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev"
+}
