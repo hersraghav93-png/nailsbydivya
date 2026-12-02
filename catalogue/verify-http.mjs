@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {load} from 'cheerio';
 const base='https://seo-phase2b-static.nailsbydivya-staging.pages.dev';
 const snapshot=JSON.parse(await fs.readFile(new URL('./out/snapshot.json',import.meta.url)));
+const home=load(await fetch(base+'/').then(r=>r.text()));
+assert.equal(home('#shop article[data-product-sku]').length,snapshot.products.length);
 const rows=[];
 for(const product of snapshot.products){
  const response=await fetch(base+'/products/'+product.slug+'/'),html=await response.text(),$=load(html);
@@ -11,6 +13,12 @@ for(const product of snapshot.products){
  const schema=$('script[type="application/ld+json"]').toArray().map(n=>JSON.parse($(n).text())).find(s=>s['@type']==='Product');
  assert.equal(Number(schema.offers.price),product.effectivePrice);assert.equal(schema.description,product.description);
  assert.ok($('#product-modal-price').text().includes(product.effectivePrice.toLocaleString('en-IN')));
+ const card=home(`#shop article[data-product-sku="${product.sku}"]`);
+ assert.ok(card.find('.product-price').text().includes(product.effectivePrice.toLocaleString('en-IN')));
+ if(product.isPromoApplied){
+  const original='₹'+product.basePrice.toLocaleString('en-IN');
+  assert.equal($('#product-modal-price del').text(),original);assert.equal(card.find('.product-price del').text(),original);
+ }
  const detail=await fetch('https://nailsbydivya-staging-api.onrender.com/api/products/'+product.sku).then(r=>r.json());
  assert.equal(detail.product.basePrice,product.basePrice);assert.equal(detail.product.effectivePrice,product.effectivePrice);
  assert.equal(response.headers.get('x-robots-tag'),'noindex, nofollow');
@@ -23,5 +31,5 @@ for(const path of ['/products/electric-lavender/','/products/molten-chrome-rippl
 assert.equal((await fetch(base+'/products/unknown/')).status,404);
 assert.equal((await fetch(base+'/index.html',{redirect:'manual'})).status,308);
 const bodies=[];for(const agent of ['Mozilla/5.0','Googlebot','bingbot','OAI-SearchBot','GPTBot']){const r=await fetch(base+'/products/classic-micro-french/',{headers:{'User-Agent':agent}});assert.equal(r.status,200);bodies.push(await r.text());}assert.equal(new Set(bodies).size,1);
-await fs.writeFile(new URL('../.cleanup-verification/phase2b/http-price-results.json',import.meta.url),JSON.stringify({rows,uaEquivalent:true,sitemapProducts:20,retired:410,unknown:404},null,2));
+await fs.writeFile(new URL('../.cleanup-verification/phase2b/http-price-results.json',import.meta.url),JSON.stringify({rows,homepageCardsVerified:20,originalPricesVerified:true,uaEquivalent:true,sitemapProducts:20,retired:410,unknown:404},null,2));
 console.log(JSON.stringify({products:rows.length,crawlersEquivalent:true,pricesMatch:true,images:'20/20',retired:410}));

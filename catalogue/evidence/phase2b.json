@@ -1,0 +1,981 @@
+{
+  "collectedAt": "2026-12-02T19:51:44.992Z",
+  "stagingOnly": true,
+  "frontend": {
+    "branch": "seo/phase-2b-static",
+    "runtime": "4db67688665e9f52a91b42cb15d0f76a644c25e1",
+    "deployment": "7105233c-8b2b-4573-9cf4-1e27798b3e8c",
+    "preview": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev",
+    "artifact": "13b8f542cf86ef50adc01b06d9d48e66e8991213",
+    "workerSHA256": "cb5b18ddfe5854bf9440ca6661c61e9e82462467ccbe2f18da9856cd103c54fa"
+  },
+  "backend": {
+    "compatibleSource": "b4b74bea1ed2e571519599c9c52da5da107193dc",
+    "stagingSource": "7d31c864af4cfcede0ea684b8773eb2cdb2b8e99",
+    "deployment": "dep-dc86vv8u01pc73e7omfg",
+    "status": "live"
+  },
+  "tests": {
+    "static": {
+      "pass": 20,
+      "fail": 0
+    },
+    "frontend": {
+      "pass": 20,
+      "fail": 0
+    },
+    "backendDisposableSuites": 8,
+    "backendIsolated": {
+      "pass": 9,
+      "fail": 0
+    },
+    "noJavaScript": [
+      {
+        "width": 320,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      }
+    ],
+    "shopping": [
+      {
+        "width": 320,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 320,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 360,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 390,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 430,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 768,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 1024,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 1440,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2b-static.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      }
+    ],
+    "uncaughtErrors": [],
+    "site": [
+      {
+        "width": 320,
+        "home": 200,
+        "products": 20,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 360,
+        "home": 200,
+        "products": 20,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "bookingDialog": "Nail Extensions",
+        "submitted": false
+      },
+      {
+        "width": 390,
+        "bookingDialog": "Natural Nail Overlay",
+        "submitted": false
+      },
+      {
+        "width": 390,
+        "bookingDialog": "Power Polish / Shellac",
+        "submitted": false
+      },
+      {
+        "width": 390,
+        "bookingDialog": "3D & Custom Nail Art",
+        "submitted": false
+      },
+      {
+        "width": 390,
+        "bookingDialog": "French Nails",
+        "submitted": false
+      },
+      {
+        "width": 390,
+        "bookingDialog": "Safe Extension Removal",
+        "submitted": false
+      },
+      {
+        "width": 390,
+        "path": "/press-on-nails-india.html",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "path": "/nail-extensions.html",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "path": "/nail-art.html",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "path": "/account.html",
+        "status": 200
+      },
+      {
+        "width": 390,
+        "home": 200,
+        "products": 20,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 430,
+        "home": 200,
+        "products": 20,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 768,
+        "home": 200,
+        "products": 20,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 1024,
+        "home": 200,
+        "products": 20,
+        "overflow": false,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "bookingDialog": "Nail Extensions",
+        "submitted": false
+      },
+      {
+        "width": 1440,
+        "bookingDialog": "Natural Nail Overlay",
+        "submitted": false
+      },
+      {
+        "width": 1440,
+        "bookingDialog": "Power Polish / Shellac",
+        "submitted": false
+      },
+      {
+        "width": 1440,
+        "bookingDialog": "3D & Custom Nail Art",
+        "submitted": false
+      },
+      {
+        "width": 1440,
+        "bookingDialog": "French Nails",
+        "submitted": false
+      },
+      {
+        "width": 1440,
+        "bookingDialog": "Safe Extension Removal",
+        "submitted": false
+      },
+      {
+        "width": 1440,
+        "path": "/press-on-nails-india.html",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "path": "/nail-extensions.html",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "path": "/nail-art.html",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "path": "/account.html",
+        "status": 200
+      },
+      {
+        "width": 1440,
+        "home": 200,
+        "products": 20,
+        "overflow": false,
+        "errors": []
+      }
+    ]
+  },
+  "http": {
+    "rows": [
+      {
+        "sku": "CAS-005",
+        "name": "Silver Petal",
+        "base": 799,
+        "effective": 599,
+        "visible": "₹799 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "CAS-007",
+        "name": "Celestial Opal 3D",
+        "base": 1199,
+        "effective": 599,
+        "visible": "₹1,199 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "CAS-008",
+        "name": "Glazed Aura Chrome",
+        "base": 1199,
+        "effective": 599,
+        "visible": "₹1,199 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "PAR-0010",
+        "name": "Starlight Metallic",
+        "base": 1299,
+        "effective": 599,
+        "visible": "₹1,299 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "PAR-0011",
+        "name": "Leopard French",
+        "base": 799,
+        "effective": 599,
+        "visible": "₹799 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "PAR-003",
+        "name": "Bordeaux Veil",
+        "base": 1299,
+        "effective": 599,
+        "visible": "₹1,299 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "PAR-004",
+        "name": "Midnight Chrome",
+        "base": 1299,
+        "effective": 599,
+        "visible": "₹1,299 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "PAR-008",
+        "name": "Crimson Glaze",
+        "base": 999,
+        "effective": 599,
+        "visible": "₹999 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WED-001",
+        "name": "Pearl Blossom",
+        "base": 999,
+        "effective": 599,
+        "visible": "₹999 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WED-002",
+        "name": "Golden Empress",
+        "base": 799,
+        "effective": 599,
+        "visible": "₹799 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WED-005",
+        "name": "Rosewood Bloom",
+        "base": 999,
+        "effective": 599,
+        "visible": "₹999 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WED-006",
+        "name": "Blush Lace Symphony",
+        "base": 1399,
+        "effective": 599,
+        "visible": "₹1,399 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WED-007",
+        "name": "Champagne Aura",
+        "base": 1299,
+        "effective": 599,
+        "visible": "₹1,299 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WED-008",
+        "name": "Maharaja Velvet",
+        "base": 699,
+        "effective": 599,
+        "visible": "₹699 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WED-009",
+        "name": "Ivory Diamond Veil",
+        "base": 1399,
+        "effective": 599,
+        "visible": "₹1,399 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WORK-002",
+        "name": "Classic Micro French",
+        "base": 1099,
+        "effective": 599,
+        "visible": "₹1,099 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WORK-003",
+        "name": "Milky Almond Cloud",
+        "base": 799,
+        "effective": 599,
+        "visible": "₹799 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WORK-004",
+        "name": "Velvet Pearl",
+        "base": 999,
+        "effective": 599,
+        "visible": "₹999 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WORK-006",
+        "name": "Rose Quartz Polish",
+        "base": 1199,
+        "effective": 599,
+        "visible": "₹1,199 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      },
+      {
+        "sku": "WORK-007",
+        "name": "Soft Mauve Silk",
+        "base": 1299,
+        "effective": 599,
+        "visible": "₹1,299 ₹599 Offer price",
+        "schema": 599,
+        "status": 200,
+        "image": 200
+      }
+    ],
+    "homepageCardsVerified": 20,
+    "originalPricesVerified": true,
+    "uaEquivalent": true,
+    "sitemapProducts": 20,
+    "retired": 410,
+    "unknown": 404
+  },
+  "rollback": {
+    "at": "2026-12-02T19:15:11.609Z",
+    "status": 200,
+    "verifiedAt": "2026-12-02T18:38:24.540Z",
+    "restoredOriginalMarkup": true,
+    "price": true
+  },
+  "realHostedExpiry": {
+    "at": "2026-12-02T19:39:25.330Z",
+    "base": "https://46b80ca8.nailsbydivya-staging.pages.dev",
+    "pageStatus": 200,
+    "verifiedAt": "2026-12-02T18:38:24.540Z",
+    "visiblePrice": "Price being refreshed — please ask Divya.",
+    "offerPresent": false,
+    "disabled": true,
+    "feedStatus": 503,
+    "productSitemapEntries": 0
+  },
+  "faultFixtures": [
+    {
+      "expired": false,
+      "blockedBackendCalls": 4,
+      "price": "₹1,099\n₹599\nOFFER PRICE",
+      "status": 200
+    },
+    {
+      "expired": true,
+      "blockedBackendCalls": 4,
+      "price": "Price being refreshed — please ask Divya.",
+      "status": 200
+    }
+  ],
+  "performance": {
+    "initialWarm": {
+      "n": 12,
+      "min": 13.53,
+      "max": 128.26,
+      "median": 26.68,
+      "p75": 36.12,
+      "p95": 128.26
+    },
+    "postIdle": {
+      "n": 8,
+      "min": 11.16,
+      "max": 55.33,
+      "median": 13.65,
+      "p75": 15.39,
+      "p95": 55.33
+    },
+    "finalWarm": {
+      "n": 12,
+      "min": 11.38,
+      "max": 109.12,
+      "median": 13.15,
+      "p75": 14.23,
+      "p95": 109.12
+    },
+    "samples": [
+      {
+        "label": "warm-0",
+        "at": "2026-12-02T18:52:16.772Z",
+        "status": 200,
+        "headersMs": 118.35,
+        "totalMs": 128.26,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-1",
+        "at": "2026-12-02T18:52:16.816Z",
+        "status": 200,
+        "headersMs": 33.77,
+        "totalMs": 38.98,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-2",
+        "at": "2026-12-02T18:52:16.833Z",
+        "status": 200,
+        "headersMs": 13.2,
+        "totalMs": 15.73,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-3",
+        "at": "2026-12-02T18:52:16.870Z",
+        "status": 200,
+        "headersMs": 34.5,
+        "totalMs": 36.12,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-4",
+        "at": "2026-12-02T18:52:16.892Z",
+        "status": 200,
+        "headersMs": 12,
+        "totalMs": 13.53,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-5",
+        "at": "2026-12-02T18:52:16.912Z",
+        "status": 200,
+        "headersMs": 17.11,
+        "totalMs": 18.7,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-6",
+        "at": "2026-12-02T18:52:16.927Z",
+        "status": 200,
+        "headersMs": 12.91,
+        "totalMs": 14.41,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-7",
+        "at": "2026-12-02T18:52:16.962Z",
+        "status": 200,
+        "headersMs": 33.14,
+        "totalMs": 34.66,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-8",
+        "at": "2026-12-02T18:52:16.980Z",
+        "status": 200,
+        "headersMs": 14.26,
+        "totalMs": 17.41,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-9",
+        "at": "2026-12-02T18:52:17.017Z",
+        "status": 200,
+        "headersMs": 34,
+        "totalMs": 35.52,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-10",
+        "at": "2026-12-02T18:52:17.055Z",
+        "status": 200,
+        "headersMs": 36.06,
+        "totalMs": 37.32,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "warm-11",
+        "at": "2026-12-02T18:52:17.071Z",
+        "status": 200,
+        "headersMs": 13.99,
+        "totalMs": 14.96,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-0",
+        "at": "2026-12-02T19:08:17.133Z",
+        "status": 200,
+        "headersMs": 51.44,
+        "totalMs": 55.33,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-1",
+        "at": "2026-12-02T19:08:17.148Z",
+        "status": 200,
+        "headersMs": 11.74,
+        "totalMs": 14.29,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-2",
+        "at": "2026-12-02T19:08:17.162Z",
+        "status": 200,
+        "headersMs": 10.64,
+        "totalMs": 13.02,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-3",
+        "at": "2026-12-02T19:08:17.178Z",
+        "status": 200,
+        "headersMs": 11.96,
+        "totalMs": 15.39,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-4",
+        "at": "2026-12-02T19:08:17.191Z",
+        "status": 200,
+        "headersMs": 10.34,
+        "totalMs": 11.59,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-5",
+        "at": "2026-12-02T19:08:17.203Z",
+        "status": 200,
+        "headersMs": 9.81,
+        "totalMs": 11.16,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-6",
+        "at": "2026-12-02T19:08:17.216Z",
+        "status": 200,
+        "headersMs": 10.97,
+        "totalMs": 12.21,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "post-idle-7",
+        "at": "2026-12-02T19:08:17.233Z",
+        "status": 200,
+        "headersMs": 15.2,
+        "totalMs": 16.73,
+        "bytes": 95660,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3"
+      },
+      {
+        "label": "final-warm-0",
+        "status": 200,
+        "totalMs": 109.12,
+        "headersMs": 101.31,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:56.934Z"
+      },
+      {
+        "label": "final-warm-1",
+        "status": 200,
+        "totalMs": 16.77,
+        "headersMs": 13.45,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:56.953Z"
+      },
+      {
+        "label": "final-warm-2",
+        "status": 200,
+        "totalMs": 20.35,
+        "headersMs": 15.1,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:56.974Z"
+      },
+      {
+        "label": "final-warm-3",
+        "status": 200,
+        "totalMs": 14.23,
+        "headersMs": 11.12,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:56.988Z"
+      },
+      {
+        "label": "final-warm-4",
+        "status": 200,
+        "totalMs": 11.89,
+        "headersMs": 10.18,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.000Z"
+      },
+      {
+        "label": "final-warm-5",
+        "status": 200,
+        "totalMs": 13.27,
+        "headersMs": 11.16,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.013Z"
+      },
+      {
+        "label": "final-warm-6",
+        "status": 200,
+        "totalMs": 11.38,
+        "headersMs": 9.84,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.025Z"
+      },
+      {
+        "label": "final-warm-7",
+        "status": 200,
+        "totalMs": 11.53,
+        "headersMs": 9.53,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.037Z"
+      },
+      {
+        "label": "final-warm-8",
+        "status": 200,
+        "totalMs": 13.03,
+        "headersMs": 11.36,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.050Z"
+      },
+      {
+        "label": "final-warm-9",
+        "status": 200,
+        "totalMs": 11.42,
+        "headersMs": 9.72,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.061Z"
+      },
+      {
+        "label": "final-warm-10",
+        "status": 200,
+        "totalMs": 13.55,
+        "headersMs": 11.96,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.075Z"
+      },
+      {
+        "label": "final-warm-11",
+        "status": 200,
+        "totalMs": 12.17,
+        "headersMs": 9.94,
+        "bytes": 98381,
+        "revision": "7edfd82c96eb72dd0348f4e8eff2394cb0f4642e0251d7367dfd615ddc9d0ea3",
+        "at": "2026-12-02T19:45:57.087Z"
+      }
+    ]
+  },
+  "automaticPublicationActive": false,
+  "hostedAuthenticatedAcceptance": false,
+  "realOrdersBookingsPaymentsEmailsGenerated": false
+}

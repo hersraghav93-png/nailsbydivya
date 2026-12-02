@@ -19,7 +19,7 @@ const outcome=await publish({store,event,readActive:async()=>{
 },collect:async()=>{
  for(let attempt=0;attempt<3;attempt++)try{const r=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(90000)});if(!r.ok)throw Error('Catalogue HTTP '+r.status);return await r.json();}catch(e){if(attempt===2)throw e;await new Promise(r=>setTimeout(r,1000*(attempt+1)));}
 },build:buildPublication,deploy:async(candidate)=>{
- const projectInfo=await api(`/accounts/${account}/pages/projects/${project}`);if(projectInfo.production_branch===branch)throw Error('Preview branch became production; refusing deployment');
+ const projectInfo=await api(`/accounts/${account}/pages/projects/${project}`);if([branch,'seo-phase2b-candidate'].includes(projectInfo.production_branch))throw Error('Preview branch became production; refusing deployment');
  const active=await fetch('https://seo-phase2b-static.nailsbydivya-staging.pages.dev/publication-status.json',{cache:'no-store'});
  if(active.ok){const current=await active.json();if(Date.parse(current.verifiedAt)>Date.parse(candidate.manifest.verifiedAt))throw Error('Newer remote publication exists');}
  else if(active.status!==404)throw Error('Cannot verify current publication before deploying');

@@ -25,7 +25,7 @@ fs.mkdirSync(output, { recursive: true });
       fs.writeFileSync(path.join(output, 'hosted-first-response-headers.json'), JSON.stringify(await response.allHeaders(), null, 2));
       await context.close();
     }
-    for (const width of [390, 1440]) {
+    for (const width of [320, 360, 390, 430, 768, 1024, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 1000 } });
       const page = await context.newPage();
       page.on('pageerror', e => result.errors.push({ width, message: e.message }));

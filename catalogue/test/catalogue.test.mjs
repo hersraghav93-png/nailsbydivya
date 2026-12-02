@@ -100,3 +100,8 @@ test('bundled brand assets work and static-origin HTML fallbacks are rejected',a
  const r=await serve(new Request('https://stage.example/assets/brand.png'),p);assert.equal(r.headers.get('content-type'),'image/png');assert.equal(await r.text(),'fixture-bytes');
  assert.equal((await serve(new Request('https://stage.example/assets/missing.webp'),p,async()=>new Response('<h1>Fallback</h1>',{headers:{'Content-Type':'text/html'}}))).status,404);
 });
+test('staging crawlers can see noindex and are never given an indexable response',async()=>{
+ const p=build(fixture()),r=await serve(new Request('https://stage.example/robots.txt'),p);
+ const robots=await r.text();assert.match(robots,/User-agent: Googlebot\nAllow: \//);assert.match(robots,/User-agent: OAI-SearchBot\nAllow: \//);assert.match(robots,/User-agent: \*\nDisallow: \//);assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');
+ for(const path of ['/', '/products/classic-micro-french/', '/missing'])assert.equal((await serve(new Request('https://stage.example'+path),p)).headers.get('x-robots-tag'),'noindex, nofollow');
+});

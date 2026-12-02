@@ -63,6 +63,8 @@ jobs:
         if: always()
         with:
           name: staging-publication-${{ github.run_id }}
+          retention-days: 1
+          compression-level: 9
           path: |
             catalogue/out/manifest.json
             catalogue/out/_worker.js
