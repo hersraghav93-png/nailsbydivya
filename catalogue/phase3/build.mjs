@@ -120,9 +120,13 @@ for(const [route,text]of Object.entries(docs)){
  if(['/account.html','/admin.html'].includes(route))delete pages[route];
 }
 for(const [name,text]of Object.entries(files))if(/\.(js|css)$/.test(name))await fs.writeFile(path.join(dist,name),text);
+// Keep previously public, space-containing brand URLs usable by old documents.
+// These original bytes are never used as new-page LCP images.
+await fs.cp(path.join(root,'assets/branding'),path.join(dist,'assets/branding'),{recursive:true});
 const imageRuntime=`window.NbdAssets=${JSON.stringify(assets.map)};window.NbdImage=(img,src)=>{let key;try{key=new URL(src,document.baseURI).pathname.slice(1);}catch{return;}const a=window.NbdAssets[key];if(a){img.src=a.src;if(a.srcset){img.srcset=a.srcset;img.sizes='(min-width: 1024px) 520px, 100vw';img.width=a.width;img.height=a.height;}}else img.src=src;};`;
 await fs.writeFile(path.join(dist,'assets/growth-assets.js'),imageRuntime);
 for(const[source,a]of Object.entries(assets.map))if(a.full&&('/'+source)!==a.full)rewrites.push(encodeURI('/'+source)+' '+a.full+' 301');
+rewrites.push('/favicon.ico /assets/optimized/favicon-64.png 301');
 await fs.writeFile(path.join(dist,'_redirects'),rewrites.join('\n')+'\n');
 const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.entries(pages).map(([p,m])=>`<url><loc>${origin+p}</loc><lastmod>${m.lastmod}</lastmod></url>`).join('')+'</urlset>';
 await fs.writeFile(path.join(dist,'sitemap.xml'),sitemap);

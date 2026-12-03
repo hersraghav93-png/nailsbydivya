@@ -16,6 +16,8 @@ for(const route of [...pages,'/account.html','/admin.html']){
  report.pages.push({route,indexable:context.indexable&&!privatePage});
 }
 const xml=await fs.readFile(dir+'/sitemap.xml','utf8');assert.equal((xml.match(/<loc>/g)||[]).length,pages.length);assert.ok(!/account|admin|electric-lavender|molten-chrome/.test(xml));assert.ok(xml.includes(context.origin));
+for(const name of await fs.readdir('assets/branding'))assert.deepEqual(await fs.readFile(dir+'/assets/branding/'+name),await fs.readFile('assets/branding/'+name));
+assert.match(await fs.readFile(dir+'/_redirects','utf8'),/\/favicon\.ico \/assets\/optimized\/favicon-64\.png 301/);
 async function scan(parent=''){for(const e of await fs.readdir(path.join(dir,parent),{withFileTypes:true})){const f=path.join(parent,e.name);if(e.isDirectory()){await scan(f);continue;}report.files++;if(context.production&&/\.(?:html|js|json|css|xml|txt)$/.test(f)){const text=await fs.readFile(path.join(dir,f),'utf8');if(/nailsbydivya-staging-api\.onrender\.com|nails-by-divya-staging|feature-divv-shopping\.nailsbydivya-staging/.test(text))report.unexpectedStagingReferences.push(f);}}}
 await scan();assert.deepEqual(report.unexpectedStagingReferences,[]);
 const config=await fs.readFile(dir+'/firebase-config.js','utf8'),api=await fs.readFile(dir+'/account-api.js','utf8');
