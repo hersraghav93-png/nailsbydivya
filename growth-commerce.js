@@ -1,11 +1,16 @@
 /* Optional evergreen shopping state. Never used as payment authority. */
 (function(root,factory){
  const create=factory();if(typeof module==='object'&&module.exports)module.exports=create;
- else if(root.NBD_PUBLICATION?.mode==='evergreen')root.NBD_Commerce=create({
+ else if(root.NBD_PUBLICATION?.mode==='evergreen'){
+ root.NBD_Commerce=create({
   fetchProduct:sku=>root.NailsApi.getProductBySku(sku).then(r=>r.product),
   allowed:root.NBD_PUBLICATION.products.map(p=>p.sku),
   onExpire:sku=>root.dispatchEvent(new CustomEvent('nbd-commercial-expired',{detail:{sku}}))
  });
+ const expireRestored=()=>root.NBD_PUBLICATION.products.forEach(p=>root.NBD_Commerce.peek(p.sku));
+ root.addEventListener('pageshow',expireRestored);
+ root.document.addEventListener('visibilitychange',()=>{if(root.document.visibilityState==='visible')expireRestored();});
+ }
 })(typeof window==='object'?window:globalThis,function(){
  return function create({fetchProduct,allowed,now=Date.now,schedule=setTimeout,onExpire=()=>{}}){
   const states=new Map(),maxAge=3600000;

@@ -11,7 +11,7 @@ const origin='https://seo-phase3-growth.nailsbydivya-staging.pages.dev';
 await fs.mkdir(dist,{recursive:true});
 let previous={};try{previous=JSON.parse(await fs.readFile(path.join(published,'publication-manifest.json'),'utf8'));}catch{}
 const response=await fetch('https://nailsbydivya-staging-api.onrender.com/api/products/publication',{cache:'no-store',signal:AbortSignal.timeout(90000)});
-if(!response.ok)throw Error('Authoritative catalogue unavailable: keep last valid publication');
+if(!response.ok)throw Error('Authoritative catalogue HTTP '+response.status+': keep last valid publication');
 const snapshot=validateSnapshot(await response.json()),policy=JSON.parse(await fs.readFile(path.join(root,'catalogue/policy.json'),'utf8'));
 if(snapshot.products.length!==20)throw Error('Active identity count changed: review catalogue delta before publication');
 const files={};for(const f of await fs.readdir(root))if(/\.(html|css|js)$/.test(f)&&!f.startsWith('test-')&&!f.startsWith('firebase-config.'))files[f]=await fs.readFile(path.join(root,f),'utf8');
@@ -83,7 +83,7 @@ function transform(html,route){
  $('link[rel=stylesheet][href*="fonts.googleapis.com"],link[rel=preconnect][href*="fonts."]').remove();$('head').append('<link rel="stylesheet" href="'+assets.fontStylesheet+'"><link rel="stylesheet" href="/growth.css"><script defer src="/growth-referral.js"></script>');
   for(const f of assets.fonts.filter(f=>f.subset==='latin'&&f.style==='normal'))$('head').append($('<link>').attr({rel:'preload',as:'font',href:'/'+f.file,type:'font/woff2',crossorigin:''}));
  $('link[rel=canonical]').attr('href',origin+route);$('meta[property="og:url"]').attr('content',origin+route);
- const image=src=>{const name=src?.replace(/^\//,'').split('?')[0];return assets.map[name];};
+ const image=src=>{const name=src?decodeURIComponent(src.replace(/^\//,'').split('?')[0]):src;return assets.map[name];};
  const firstImage=$('main img').filter((_,n)=>!$(n).closest('[hidden]').length).first()[0];
  $('img').each((_,n)=>{
   const src=$(n).attr('src')||$(n).attr('data-src'),a=image(src);if(!a)return;
@@ -99,7 +99,7 @@ function transform(html,route){
   const clean=value=>{if(Array.isArray(value))return value.filter(x=>x?.['@type']!=='Offer').map(clean);if(value&&typeof value==='object'){const result=Object.fromEntries(Object.entries(value).filter(([k])=>!['offers','makesOffer','aggregateRating','review'].includes(k)).map(([k,v])=>[k,clean(v)]));if(value['@type']==='ImageObject'){try{const a=image(new URL(value.contentUrl||value.url,origin).pathname);if(a){result.width=a.width;result.height=a.height;}}catch{}}return result;}if(typeof value==='string'){try{const a=image(new URL(value,origin).pathname);if(a)return origin+(a.full||a.src);}catch{}return value.replaceAll('https://nailsbydivya.store',origin);}return value;};
   try{$(n).text(JSON.stringify(clean(JSON.parse($(n).text()))));}catch{throw Error('Invalid structured data: '+route);}
  });
- $('a[href]').each((_,n)=>{let h=$(n).attr('href');if(h.startsWith('#'))h='/'+h;if(/^\.\/#/.test(h))h='/'+h.slice(2);if(h==='index.html')h='/';if(h==='account.html'||h==='admin.html')h='/'+h;const m=h.match(/[?&]set=([^&]+)/);if(m&&bySku[m[1]])h=productUrl(bySku[m[1]]);$(n).attr('href',h);});
+ $('a[href]').each((_,n)=>{let h=$(n).attr('href');if(h.startsWith('#'))h='/'+h;if(/^\.\/#/.test(h))h='/'+h.slice(2);if(h==='index.html')h='/';if(/^(account|admin|press-on-nails-india|nail-extensions|nail-art)\.html$/.test(h))h='/'+h;const m=h.match(/[?&]set=([^&]+)/);if(m&&bySku[m[1]])h=productUrl(bySku[m[1]]);$(n).attr('href',h);});
  $('footer').append('<div class="reading-main" style="padding-block:1rem"><a href="/guides/" style="color:inherit">Sizing, application &amp; ordering guides</a> · <a href="/about/" style="color:inherit">About Divya</a> · <a href="/lookbook/" style="color:inherit">Lookbook</a></div>');
  if($('script[src^="script.js"]').length){
   if(!$('script').toArray().some(n=>$(n).text().includes('window.NBD_PUBLICATION=')))$('head').prepend('<script>window.NBD_PUBLICATION='+JSON.stringify({mode:'evergreen',products,routes:Object.fromEntries(products.map(p=>[p.sku,productUrl(p)])),product:null})+';</script>');
@@ -124,7 +124,7 @@ for(const [route,text]of Object.entries(docs)){
 for(const [name,text]of Object.entries(files))if(/\.(js|css)$/.test(name))await fs.writeFile(path.join(dist,name),text);
 const imageRuntime=`window.NbdAssets=${JSON.stringify(assets.map)};window.NbdImage=(img,src)=>{let key;try{key=new URL(src,document.baseURI).pathname.slice(1);}catch{return;}const a=window.NbdAssets[key];if(a){img.src=a.src;if(a.srcset){img.srcset=a.srcset;img.sizes='(min-width: 1024px) 520px, 100vw';img.width=a.width;img.height=a.height;}}else img.src=src;};`;
 await fs.writeFile(path.join(dist,'assets/growth-assets.js'),imageRuntime);
-for(const[source,a]of Object.entries(assets.map))if(a.full&&('/'+source)!==a.full)rewrites.push('/'+source+' '+a.full+' 301');
+for(const[source,a]of Object.entries(assets.map))if(a.full&&('/'+source)!==a.full)rewrites.push(encodeURI('/'+source)+' '+a.full+' 301');
 await fs.writeFile(path.join(dist,'_redirects'),rewrites.join('\n')+'\n');
 const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.entries(pages).map(([p,m])=>`<url><loc>${origin+p}</loc><lastmod>${m.lastmod}</lastmod></url>`).join('')+'</urlset>';
 await fs.writeFile(path.join(dist,'sitemap.xml'),sitemap);

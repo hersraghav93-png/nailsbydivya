@@ -1470,7 +1470,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
     const verified = validCatalogProduct(product) && product.isAvailable !== false && (!evergreenMode() || window.NBD_Commerce?.canBuy(sku));
     effectivePrice = verified ? formatCatalogPrice(product.effectivePrice) : null;
     priceEl.hidden = !sku;
-    renderCatalogPrice(priceEl, verified ? product : null, fallback);
+    renderCatalogPrice(priceEl, verified ? product : null, product?.isAvailable === false || product?.isArchived ? "This set is currently unavailable" : fallback);
     addBagLabel.textContent = sku
       ? (effectivePrice ? `Add to bag · ${effectivePrice}` : "Add to bag")
       : "Ask about this design";

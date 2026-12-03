@@ -21,7 +21,7 @@
 .reading-copy section{margin:0 0 2.5rem;scroll-margin-top:2rem}.reading-copy h2,.reading-main>h2{font:500 clamp(1.9rem,3vw,2.6rem)/1.12 var(--studio-serif);margin:0 0 1rem;text-wrap:balance}
 .reading-copy h3{font-size:1.02rem;line-height:1.45;margin:1.6rem 0 .5rem}.reading-copy li{padding-left:.2rem;margin:.55rem 0}
 .reading-copy a,.reading-side a,.reading-index a{color:var(--studio-wine);text-underline-offset:4px}
-.reading-side{border-top:1px solid var(--line);padding-top:1.1rem}.reading-side h2{font:500 1.65rem var(--studio-serif);margin:0 0 .6rem}.reading-side a{display:block;padding:.55rem 0;font-size:.86rem;line-height:1.5}
+.reading-side{border-top:1px solid var(--line);padding-top:1.1rem}.reading-side h2{font:500 1.65rem var(--studio-serif);margin:0 0 .6rem}.reading-side a{display:block;min-height:44px;padding:.65rem 0;font-size:.86rem;line-height:1.5}
 .reading-table-wrap{overflow:auto;margin:1rem 0 1.5rem}.reading-table-wrap table{border-collapse:collapse;width:100%;font-size:.85rem}.reading-table-wrap th,.reading-table-wrap td{padding:.7rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.reading-table-wrap th{color:var(--heading)}
 .reading-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1.5rem 0}.reading-actions .button{border-radius:3px}
 .reading-index{list-style:none;padding:0;counter-reset:guides}.reading-index li{counter-increment:guides;display:grid;grid-template-columns:2.5rem 1fr;gap:1rem;padding:1.6rem 0;border-top:1px solid var(--line)}

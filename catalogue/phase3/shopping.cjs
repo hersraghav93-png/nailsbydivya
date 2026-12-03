@@ -1,7 +1,7 @@
 // Hosted Phase 3 acceptance. Only our anonymous staging bag may be written.
 // Orders, bookings, emails, payments and AI-provider writes are blocked.
 const {chromium}=require('../node_modules/playwright'),fs=require('node:fs'),assert=require('node:assert/strict');
-const base=process.env.PHASE3_URL||'https://seo-phase3-growth.nailsbydivya-staging.pages.dev';
+const base=process.env.PHASE3_URL||'https://seo-phase3-growth.nailsbydivya-staging.pages.dev',onlyServices=process.argv.includes('--services-only');
 const api='https://nailsbydivya-staging-api.onrender.com',dir='.cleanup-verification/phase3';
 const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
 const result={base,prices:[],journeys:[],failures:[],orderSubmissions:0,bookingSubmissions:0,emailSubmissions:0,providerSubmissions:0};
@@ -10,6 +10,7 @@ const result={base,prices:[],journeys:[],failures:[],orderSubmissions:0,bookingS
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  async function context(width,bag=false){const c=await browser.newContext({viewport:{width,height:1000}});await c.route('**/*',r=>{const q=r.request(),u=new URL(q.url());const allowed=bag&&u.origin===api&&((u.pathname==='/api/cart/items'&&q.method()==='POST')||(u.pathname==='/api/cart'&&q.method()==='DELETE'));return ['GET','HEAD','OPTIONS'].includes(q.method())||allowed?r.continue():r.abort('blockedbyclient');});return c;}
  try{
+  if(!onlyServices){
   const manifest=await fetch(base+'/publication-manifest.json').then(r=>r.json());
   const c=await context(1440),p=await c.newPage();
   for(const [sku,route]of Object.entries(manifest.routes).filter(([,r])=>r.status==='published')){
@@ -59,11 +60,12 @@ const result={base,prices:[],journeys:[],failures:[],orderSubmissions:0,bookingS
    await p.goto(base+'/products/classic-micro-french/',{waitUntil:'networkidle'});await p.locator('#product-check-price').click();await p.waitForFunction(()=>!document.querySelector('#product-check-price').disabled);
    assert.equal(await p.locator('#product-modal-add-bag').isDisabled(),true);assert.ok(!/Loading price/.test(await p.locator('#product-modal-price').innerText()));result.failures.push({scenario,disabled:true,label:await p.locator('#product-modal-price').innerText()});await c.close();
   }
+  }
   for(const width of [390,1440]){
    const c=await context(width),p=await c.newPage();await p.goto(base+'/',{waitUntil:'networkidle'});const buttons=p.locator('[data-action="service-book"]');assert.equal(await buttons.count(),6);
-   for(let i=0;i<6;i++){await buttons.nth(i).click();await p.waitForFunction(()=>document.querySelector('#service-modal').getAttribute('aria-hidden')==='false');assert.equal(await p.locator('#service-modal').isVisible(),true);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await p.locator('#service-modal-close').click();}
+   for(let i=0;i<6;i++){await buttons.nth(i).click();await p.locator('#service-modal').waitFor({state:'visible',timeout:30000});assert.equal(await p.locator('#service-modal').isVisible(),true);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);await p.locator('#service-modal-close').click();await p.locator('#service-modal').waitFor({state:'hidden'});}
    result.journeys.push({width,sixServiceDialogs:true,bookingSubmitted:false});await c.close();
   }
- }finally{await browser.close();fs.writeFileSync(dir+'/hosted-shopping.json',JSON.stringify(result,null,2));}
+ }finally{await browser.close();fs.writeFileSync(dir+(onlyServices?'/hosted-services.json':'/hosted-shopping.json'),JSON.stringify(result,null,2));}
  console.log(JSON.stringify({products:result.prices.length,journeys:result.journeys.length,failureStates:result.failures.length,orders:0,bookings:0,emails:0,providerCalls:0}));
 })().catch(e=>{console.error(e);process.exitCode=1});
