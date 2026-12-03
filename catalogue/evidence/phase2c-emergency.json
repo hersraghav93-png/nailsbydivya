@@ -1,0 +1,36 @@
+{
+  "startedAt": "2026-12-03T00:23:10.557Z",
+  "steps": [
+    {
+      "type": "authenticated_publisher_event",
+      "first": 200,
+      "replay": 409,
+      "duplicate": "no-op",
+      "at": "2026-12-03T00:23:11.363Z"
+    },
+    {
+      "type": "withdrawal",
+      "epoch": 1,
+      "oldLeaseRejected": true,
+      "publisherCannotResume": true,
+      "page": 200,
+      "offers": false,
+      "feed": 503,
+      "sitemapProducts": 20,
+      "at": "2026-12-03T00:23:12.757Z"
+    },
+    {
+      "type": "recovery",
+      "requiresNewExport": true,
+      "epoch": 2,
+      "at": "2026-12-03T00:23:13.549Z"
+    }
+  ],
+  "final": {
+    "eligible": true,
+    "epoch": 2,
+    "artifactId": "81b3e8c486263afccacb0b8091af81231e814c74ff6b0f6eadaf06fbe8fbca87",
+    "verifiedAt": "2026-12-03T00:23:13.522Z",
+    "expiresAt": "2026-12-03T01:23:13.522Z"
+  }
+}

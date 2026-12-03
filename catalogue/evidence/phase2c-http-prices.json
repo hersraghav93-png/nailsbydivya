@@ -1,0 +1,210 @@
+{
+  "rows": [
+    {
+      "sku": "CAS-005",
+      "name": "Silver Petal",
+      "base": 799,
+      "effective": 599,
+      "visible": "₹799 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "CAS-007",
+      "name": "Celestial Opal 3D",
+      "base": 1199,
+      "effective": 599,
+      "visible": "₹1,199 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "CAS-008",
+      "name": "Glazed Aura Chrome",
+      "base": 1199,
+      "effective": 599,
+      "visible": "₹1,199 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "PAR-0010",
+      "name": "Starlight Metallic",
+      "base": 1299,
+      "effective": 599,
+      "visible": "₹1,299 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "PAR-0011",
+      "name": "Leopard French",
+      "base": 799,
+      "effective": 599,
+      "visible": "₹799 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "PAR-003",
+      "name": "Bordeaux Veil",
+      "base": 1299,
+      "effective": 599,
+      "visible": "₹1,299 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "PAR-004",
+      "name": "Midnight Chrome",
+      "base": 1299,
+      "effective": 599,
+      "visible": "₹1,299 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "PAR-008",
+      "name": "Crimson Glaze",
+      "base": 999,
+      "effective": 599,
+      "visible": "₹999 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WED-001",
+      "name": "Pearl Blossom",
+      "base": 999,
+      "effective": 599,
+      "visible": "₹999 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WED-002",
+      "name": "Golden Empress",
+      "base": 799,
+      "effective": 599,
+      "visible": "₹799 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WED-005",
+      "name": "Rosewood Bloom",
+      "base": 999,
+      "effective": 599,
+      "visible": "₹999 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WED-006",
+      "name": "Blush Lace Symphony",
+      "base": 1399,
+      "effective": 599,
+      "visible": "₹1,399 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WED-007",
+      "name": "Champagne Aura",
+      "base": 1299,
+      "effective": 599,
+      "visible": "₹1,299 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WED-008",
+      "name": "Maharaja Velvet",
+      "base": 699,
+      "effective": 599,
+      "visible": "₹699 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WED-009",
+      "name": "Ivory Diamond Veil",
+      "base": 1399,
+      "effective": 599,
+      "visible": "₹1,399 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WORK-002",
+      "name": "Classic Micro French",
+      "base": 1099,
+      "effective": 599,
+      "visible": "₹1,099 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WORK-003",
+      "name": "Milky Almond Cloud",
+      "base": 799,
+      "effective": 599,
+      "visible": "₹799 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WORK-004",
+      "name": "Velvet Pearl",
+      "base": 999,
+      "effective": 599,
+      "visible": "₹999 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WORK-006",
+      "name": "Rose Quartz Polish",
+      "base": 1199,
+      "effective": 599,
+      "visible": "₹1,199 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    },
+    {
+      "sku": "WORK-007",
+      "name": "Soft Mauve Silk",
+      "base": 1299,
+      "effective": 599,
+      "visible": "₹1,299 ₹599 Offer price",
+      "schema": 599,
+      "status": 200,
+      "image": 200
+    }
+  ],
+  "homepageCardsVerified": 20,
+  "originalPricesVerified": true,
+  "uaEquivalent": true,
+  "sitemapProducts": 20,
+  "retired": 410,
+  "unknown": 404
+}

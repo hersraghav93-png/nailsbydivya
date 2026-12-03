@@ -1,0 +1,77 @@
+{
+  "at": "2026-12-03T00:36:28.995Z",
+  "mode": "fresh mobile context, first product load",
+  "sameOriginResponses": 14,
+  "rows": [
+    {
+      "path": "/products/classic-micro-french/",
+      "status": 200,
+      "type": "document"
+    },
+    {
+      "path": "/studio.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "path": "/assets/optimized/brand-mark-192.webp",
+      "status": 200,
+      "type": "image"
+    },
+    {
+      "path": "/auth.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "path": "/firebase-config.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "path": "/style.css",
+      "status": 200,
+      "type": "stylesheet"
+    },
+    {
+      "path": "/assets/products/work/WORK-002/herowork2.jpg",
+      "status": 200,
+      "type": "image"
+    },
+    {
+      "path": "/account-api.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "path": "/auth.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "path": "/seo.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "path": "/auth-modal.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "path": "/script.js",
+      "status": 200,
+      "type": "script"
+    },
+    {
+      "path": "/assets/optimized/favicon-64.png",
+      "status": 200,
+      "type": "other"
+    },
+    {
+      "path": "/assets/optimized/favicon-64.png",
+      "status": 200,
+      "type": "other"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-03T00:29:13.310Z",
+  "deployment": "08b638ff-f6c1-491e-b080-1f7807828a5a",
+  "url": "https://08b638ff.nailsbydivya-staging.pages.dev",
+  "source": "2d49d2235a7b778b521641d9d8bd240a5f4b88b0",
+  "preflightProducts": 20,
+  "activeProducts": 20,
+  "status": {
+    "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d",
+    "artifactId": "77c4ab16f46fb8a637eb9c6e6e2460f439c451044e7bd0467ec10b79b2067ab0",
+    "state": "verified",
+    "eligible": true,
+    "epoch": 2,
+    "verifiedAt": "2026-12-03T00:29:10.094Z",
+    "expiresAt": "2026-12-03T01:29:10.094Z",
+    "checkedAt": "2026-12-03T00:29:13.445Z"
+  }
+}

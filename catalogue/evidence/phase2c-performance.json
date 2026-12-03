@@ -1,0 +1,375 @@
+{
+  "initialHttpAndStatic": [
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 1144.88
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 146.96
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 123.17
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 147.25
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 135.82
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 141.46
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 155.96
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 142.28
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 132.31
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 135.2
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 133.98
+    },
+    {
+      "route": "/products/classic-micro-french/",
+      "status": 200,
+      "ms": 132.03
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 7.23
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 6.54
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 17.24
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 10.3
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 17.6
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 7.05
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 7.31
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 6.71
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 7.62
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 7.8
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 6.69
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "ms": 6.61
+    }
+  ],
+  "directBinding": [
+    {
+      "status": 200,
+      "ms": 324.17,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 145.04,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 129.31,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 136.24,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 142.17,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 147.78,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 137,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 148.56,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 132.7,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 132.08,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 141.85,
+      "hasPrice": true
+    },
+    {
+      "status": 200,
+      "ms": 120,
+      "hasPrice": true
+    }
+  ],
+  "warmAndPostInterval": [
+    {
+      "label": "warm-0",
+      "at": "2026-12-02T23:54:06.348Z",
+      "status": 200,
+      "headersMs": 205.87,
+      "totalMs": 216.15,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-1",
+      "at": "2026-12-02T23:54:06.491Z",
+      "status": 200,
+      "headersMs": 134.47,
+      "totalMs": 137.81,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-2",
+      "at": "2026-12-02T23:54:06.617Z",
+      "status": 200,
+      "headersMs": 123.11,
+      "totalMs": 125.46,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-3",
+      "at": "2026-12-02T23:54:06.754Z",
+      "status": 200,
+      "headersMs": 134.32,
+      "totalMs": 136.16,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-4",
+      "at": "2026-12-02T23:54:06.882Z",
+      "status": 200,
+      "headersMs": 125.03,
+      "totalMs": 127.16,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-5",
+      "at": "2026-12-02T23:54:07.008Z",
+      "status": 200,
+      "headersMs": 123,
+      "totalMs": 124.81,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-6",
+      "at": "2026-12-02T23:54:07.135Z",
+      "status": 200,
+      "headersMs": 124.9,
+      "totalMs": 126.43,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-7",
+      "at": "2026-12-02T23:54:07.262Z",
+      "status": 200,
+      "headersMs": 123.48,
+      "totalMs": 126.11,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-8",
+      "at": "2026-12-02T23:54:07.411Z",
+      "status": 200,
+      "headersMs": 146.07,
+      "totalMs": 148.18,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-9",
+      "at": "2026-12-02T23:54:07.541Z",
+      "status": 200,
+      "headersMs": 127.2,
+      "totalMs": 129.09,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-10",
+      "at": "2026-12-02T23:54:07.677Z",
+      "status": 200,
+      "headersMs": 132.45,
+      "totalMs": 134.74,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "warm-11",
+      "at": "2026-12-02T23:54:07.828Z",
+      "status": 200,
+      "headersMs": 149.07,
+      "totalMs": 150.53,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-0",
+      "at": "2026-12-03T00:10:07.994Z",
+      "status": 200,
+      "headersMs": 156.16,
+      "totalMs": 158.94,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-1",
+      "at": "2026-12-03T00:10:08.121Z",
+      "status": 200,
+      "headersMs": 123.14,
+      "totalMs": 125.72,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-2",
+      "at": "2026-12-03T00:10:08.261Z",
+      "status": 200,
+      "headersMs": 137.13,
+      "totalMs": 139.39,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-3",
+      "at": "2026-12-03T00:10:08.413Z",
+      "status": 200,
+      "headersMs": 149.48,
+      "totalMs": 151.66,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-4",
+      "at": "2026-12-03T00:10:08.528Z",
+      "status": 200,
+      "headersMs": 112.91,
+      "totalMs": 114.24,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-5",
+      "at": "2026-12-03T00:10:08.663Z",
+      "status": 200,
+      "headersMs": 132.82,
+      "totalMs": 134.01,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-6",
+      "at": "2026-12-03T00:10:08.790Z",
+      "status": 200,
+      "headersMs": 125.2,
+      "totalMs": 126.42,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    },
+    {
+      "label": "post-idle-7",
+      "at": "2026-12-03T00:10:08.904Z",
+      "status": 200,
+      "headersMs": 111.79,
+      "totalMs": 113,
+      "bytes": 98312,
+      "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+    }
+  ],
+  "baseline": {
+    "source": "catalogue/RESULTS.md final renderer warm",
+    "n": 12,
+    "medianMs": 13.15,
+    "minMs": 11.38,
+    "maxMs": 109.12
+  }
+}

@@ -1,0 +1,711 @@
+{
+  "at": "2026-12-03T00:33:56.304931+00:00",
+  "checks": {
+    "static-manifest-final": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:15:09.546Z"
+    },
+    "frontend-final": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:00:39.860Z"
+    },
+    "hosted-products-final": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:30:36.488Z"
+    },
+    "hosted-site-final": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:30:26.806Z"
+    },
+    "hosted-http-final": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:30:04.929Z"
+    },
+    "hosted-control-acceptance-final": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:30:08.657Z"
+    },
+    "hosted-failure-final": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:24:54.518Z"
+    },
+    "expiry-observer-restarted": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:22:27.681Z"
+    },
+    "observer-performance": {
+      "exitCode": 0,
+      "at": "2026-12-03T00:10:08.923Z"
+    },
+    "backend-full-disposable": {
+      "exitCode": 0,
+      "at": "2026-12-02T23:58:56.518Z"
+    },
+    "isolated-tests": {
+      "exitCode": 0,
+      "at": "2026-12-02T23:33:06.090Z"
+    }
+  },
+  "counts": {
+    "staticTests": 39,
+    "frontendNodeEntries": 21,
+    "disposableBackendSuites": 13,
+    "isolatedBackendTests": 9
+  },
+  "viewports": [
+    320,
+    360,
+    390,
+    430,
+    768,
+    1024,
+    1440
+  ],
+  "browser": {
+    "noJavaScript": [
+      {
+        "width": 320,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "status": 200,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "overflow": false
+      }
+    ],
+    "shopping": [
+      {
+        "width": 320,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 320,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 360,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 390,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 430,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 768,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 1024,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "guestBagAndReview": [
+          {
+            "sku": "WORK-002",
+            "unitPrice": 599
+          }
+        ],
+        "orderSubmitted": false
+      },
+      {
+        "width": 1440,
+        "price": "₹1,099\n₹599\nOFFER PRICE",
+        "divvOpen": "false",
+        "api": {
+          "cart": {
+            "hasCart": true
+          },
+          "auth": {
+            "status": 401,
+            "code": "AUTH_REQUIRED"
+          },
+          "history": "[{\"role\":\"user\",\"content\":\"Sizing context fixture; no AI request\"}]",
+          "canonical": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/"
+        },
+        "overflow": false
+      }
+    ],
+    "pageErrors": []
+  },
+  "site": [
+    {
+      "width": 320,
+      "home": 200,
+      "products": 20,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "home": 200,
+      "products": 20,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "bookingDialog": "Nail Extensions",
+      "submitted": false
+    },
+    {
+      "width": 390,
+      "bookingDialog": "Natural Nail Overlay",
+      "submitted": false
+    },
+    {
+      "width": 390,
+      "bookingDialog": "Power Polish / Shellac",
+      "submitted": false
+    },
+    {
+      "width": 390,
+      "bookingDialog": "3D & Custom Nail Art",
+      "submitted": false
+    },
+    {
+      "width": 390,
+      "bookingDialog": "French Nails",
+      "submitted": false
+    },
+    {
+      "width": 390,
+      "bookingDialog": "Safe Extension Removal",
+      "submitted": false
+    },
+    {
+      "width": 390,
+      "path": "/press-on-nails-india.html",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "path": "/nail-extensions.html",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "path": "/nail-art.html",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "path": "/account.html",
+      "status": 200
+    },
+    {
+      "width": 390,
+      "home": 200,
+      "products": 20,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "home": 200,
+      "products": 20,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "home": 200,
+      "products": 20,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "home": 200,
+      "products": 20,
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "bookingDialog": "Nail Extensions",
+      "submitted": false
+    },
+    {
+      "width": 1440,
+      "bookingDialog": "Natural Nail Overlay",
+      "submitted": false
+    },
+    {
+      "width": 1440,
+      "bookingDialog": "Power Polish / Shellac",
+      "submitted": false
+    },
+    {
+      "width": 1440,
+      "bookingDialog": "3D & Custom Nail Art",
+      "submitted": false
+    },
+    {
+      "width": 1440,
+      "bookingDialog": "French Nails",
+      "submitted": false
+    },
+    {
+      "width": 1440,
+      "bookingDialog": "Safe Extension Removal",
+      "submitted": false
+    },
+    {
+      "width": 1440,
+      "path": "/press-on-nails-india.html",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "path": "/nail-extensions.html",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "path": "/nail-art.html",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "path": "/account.html",
+      "status": 200
+    },
+    {
+      "width": 1440,
+      "home": 200,
+      "products": 20,
+      "overflow": false,
+      "errors": []
+    }
+  ],
+  "negativePurchaseGuards": [
+    {
+      "fixture": "malformed-time",
+      "writes": 0,
+      "blockedAnalytics": 1,
+      "expired": true,
+      "offers": false
+    },
+    {
+      "fixture": "old-artifact",
+      "writes": 0,
+      "blockedAnalytics": 1,
+      "expired": true,
+      "offers": false
+    },
+    {
+      "fixture": "old-epoch",
+      "writes": 0,
+      "blockedAnalytics": 1,
+      "expired": true,
+      "offers": false
+    },
+    {
+      "fixture": "stale-cache",
+      "writes": 0,
+      "blockedAnalytics": 1,
+      "expired": true,
+      "offers": false
+    },
+    {
+      "fixture": "delayed-status",
+      "writes": 0,
+      "blockedAnalytics": 1,
+      "expired": true,
+      "offers": false
+    },
+    {
+      "fixture": "outage",
+      "writes": 0,
+      "blockedAnalytics": 1,
+      "expired": true,
+      "offers": false
+    }
+  ],
+  "consoleNetwork": [
+    {
+      "width": 390,
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": "https://nailsbydivya-staging-api.onrender.com/api/analytics/events"
+        }
+      ],
+      "pageErrors": [],
+      "failed": [
+        {
+          "url": "https://nailsbydivya-staging-api.onrender.com/api/analytics/events",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "httpErrors": [],
+      "blocked": [
+        "https://nailsbydivya-staging-api.onrender.com/api/analytics/events"
+      ]
+    },
+    {
+      "width": 1440,
+      "consoleErrors": [
+        {
+          "text": "Failed to load resource: net::ERR_FAILED",
+          "location": "https://nailsbydivya-staging-api.onrender.com/api/analytics/events"
+        }
+      ],
+      "pageErrors": [],
+      "failed": [
+        {
+          "url": "https://nailsbydivya-staging-api.onrender.com/api/analytics/events",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "httpErrors": [],
+      "blocked": [
+        "https://nailsbydivya-staging-api.onrender.com/api/analytics/events"
+      ]
+    }
+  ],
+  "backendAbortAndExpiryFixtures": [
+    {
+      "expired": false,
+      "blockedBackendCalls": 4,
+      "price": "₹1,099\n₹599\nOFFER PRICE",
+      "status": 200
+    },
+    {
+      "expired": true,
+      "blockedBackendCalls": 4,
+      "price": "Price being refreshed — please ask Divya.",
+      "status": 200
+    }
+  ],
+  "realExpiredProducts": {
+    "at": "2026-12-03T00:21:18.300Z",
+    "rows": [
+      {
+        "sku": "CAS-005",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "CAS-007",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "CAS-008",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "PAR-0010",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "PAR-0011",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "PAR-003",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "PAR-004",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "PAR-008",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WED-001",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WED-002",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WED-005",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WED-006",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WED-007",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WED-008",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WED-009",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WORK-002",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WORK-003",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WORK-004",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WORK-006",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      },
+      {
+        "sku": "WORK-007",
+        "status": 200,
+        "offers": false,
+        "purchaseDisabled": true
+      }
+    ]
+  },
+  "noChangeCli": {
+    "status": "renewed",
+    "deploymentRequired": false,
+    "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d"
+  },
+  "finalCommercialState": {
+    "revision": "52ca9ac286a49594d582a10a4bd8d1d0f7540d9c0ea4037389f9d0e6f620b00d",
+    "artifactId": "77c4ab16f46fb8a637eb9c6e6e2460f439c451044e7bd0467ec10b79b2067ab0",
+    "eligible": true,
+    "epoch": 2,
+    "verifiedAt": "2026-12-03T00:29:14.940Z",
+    "expiresAt": "2026-12-03T01:29:14.940Z",
+    "checkedAt": "2026-12-03T00:31:31.774Z",
+    "warnings": [
+      "PUBLISHER_DISPATCH_FAILURE"
+    ],
+    "metrics": {
+      "collectionFailures": 0,
+      "dispatchFailures": 1,
+      "verificationFailures": 0,
+      "lastAttemptAt": 1796257754643,
+      "lastSuccessfulReconciliation": 1796257754977,
+      "lastFailureAt": 1796251435828,
+      "lastSuccessfulDeployment": 1796257750209,
+      "lastScheduledAt": 1796257346515,
+      "lastEventAt": 1796257391140
+    },
+    "schedule": null
+  },
+  "noRealOrderBookingPaymentEmail": true,
+  "liveAuthAndProviderAcceptance": "not run; isolated approved hosted credentials unavailable",
+  "sustainedSchedulerActive": false,
+  "cronSchedules": []
+}
