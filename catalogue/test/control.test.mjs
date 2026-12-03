@@ -35,7 +35,9 @@ test('expiry, unavailable storage records and promotion boundaries fail closed',
  assert.ok(operatorStatus(m.state,t+3600000).warnings.includes('APPROACHING_EXPIRY'));
 });
 test('replayed hints/nonces are bounded and do not execute duplicate work',()=>{
- const m=machine();assert.equal(m.run('event',{id:'one'}).duplicate,undefined);assert.equal(m.run('event',{id:'one'}).duplicate,undefined);m.run('eventComplete',{id:'one'});assert.equal(m.run('event',{id:'one'}).duplicate,true);
+ const m=machine();assert.equal(m.run('event',{id:'one'}).duplicate,undefined);assert.equal(m.run('event',{id:'one'}).deferred,true);
+ assert.equal(m.run('event',{id:'one'},t+30000).deferred,undefined);
+ m.run('eventComplete',{id:'one'});assert.equal(m.run('event',{id:'one'}).duplicate,true);
  m.run('nonce',{nonce:'one'});assert.throws(()=>m.run('nonce',{nonce:'one'}),/REPLAY/);
 });
 test('activation cannot erase published URL history; known changed data prevents unsafe rollback',()=>{

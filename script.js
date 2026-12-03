@@ -162,7 +162,7 @@ async function checkCommercialPermission() {
     const response=await fetch('/commercial-status?nonce='+crypto.randomUUID(),{cache:'no-store',signal:AbortSignal.timeout(2000)});
     const status=await response.json();
     const expires=Date.parse(status.expiresAt),checked=Date.parse(status.checkedAt);
-    if(!response.ok||Number(response.headers.get('Age')||0)>0||status.eligible!==true||!Number.isFinite(expires)||!Number.isFinite(checked)||expires<=Date.now()||Math.abs(Date.now()-checked)>5000||status.artifactId!==publication.artifactId||status.revision!==publication.revision||status.epoch!==publication.epoch)throw Error('Commercial state changed');
+    if(!response.ok||Number(response.headers.get('Age')||0)!==0||!response.headers.get('Cache-Control')?.includes('no-store')||status.eligible!==true||status.state!=='verified'||!Number.isFinite(expires)||!Number.isFinite(checked)||expires<=Date.now()||Math.abs(Date.now()-checked)>5000||status.artifactId!==publication.artifactId||status.revision!==publication.revision||status.epoch!==publication.epoch)throw Error('Commercial state changed');
     return cataloguePublicationFresh();
   } catch {
     expireCataloguePublication();

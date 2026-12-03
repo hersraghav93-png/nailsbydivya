@@ -9,7 +9,7 @@ export async function readCommercialState(publication,fetcher=fetch,now=Date.now
     if(binding){let timer;try{s=await Promise.race([binding.getByName('nailsbydivya:staging',{locationHint:'apac'}).status(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Coordinator timeout')),500);})]);}finally{clearTimeout(timer);}}
     else {
       const r=await fetcher(base+'/commercial-status?nonce='+crypto.randomUUID(),{cache:'no-store',signal:AbortSignal.timeout(500)});
-      if(!r.ok||Number(r.headers.get('Age')||0)>0||!r.headers.get('Cache-Control')?.includes('no-store'))throw Error('Unverifiable status');
+      if(!r.ok||Number(r.headers.get('Age')||0)!==0||!r.headers.get('Cache-Control')?.includes('no-store'))throw Error('Unverifiable status');
       s=await r.json();
     }
     const verified=Date.parse(s.verifiedAt),expires=Date.parse(s.expiresAt),checked=Date.parse(s.checkedAt);

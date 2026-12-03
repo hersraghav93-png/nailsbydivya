@@ -53,7 +53,9 @@ export class CatalogueControl extends DurableObject {
     this.#change('failure',{kind:'dispatchFailures'});return false;
   }
   async #event(id){
-    if(this.#change('event',{id}).duplicate)return {status:'duplicate'};
+    const event=this.#change('event',{id});
+    if(event.duplicate)return {status:'duplicate'};
+    if(event.deferred)return {status:'pending',retryAfterSeconds:30};
     const result=await this.#reconcile();this.#change('eventComplete',{id});return result;
   }
   // A Pages namespace binding grants only safe reads or signed commands.

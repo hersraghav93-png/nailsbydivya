@@ -11,6 +11,8 @@ test('missing storage, mismatched revisions, cached status and expired leases su
   const s=good(p);mutate(s);assert.equal((await readCommercialState(p,async()=>Response.json(s,{headers:{'Cache-Control':'no-store'}}))).eligible,false);
  }
  assert.equal((await readCommercialState(p,async()=>Response.json(good(p),{headers:{'Age':'10','Cache-Control':'no-store'}}))).eligible,false);
+ for(const age of ['invalid','-1'])assert.equal((await readCommercialState(p,async()=>Response.json(good(p),{headers:{'Age':age,'Cache-Control':'no-store'}}))).eligible,false);
+ assert.equal((await readCommercialState(p,async()=>Response.json(good(p)))).eligible,false);
  assert.equal((await readCommercialState(p,async()=>{throw Error('Storage unavailable');})).eligible,false);
 });
 test('renewed state changes only freshness stamps, leaves sitemap and semantic content intact',async()=>{

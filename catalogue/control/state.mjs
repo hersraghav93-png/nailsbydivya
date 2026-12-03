@@ -27,7 +27,9 @@ export function transition(input,action,a={},now=Date.now()) {
   } else if(action==='event') {
     const existing=s.events.find(e=>e.id===a.id);
     if(existing?.complete)return {state:s,result:{duplicate:true}};
-    if(!existing)s.events.push({id:a.id,at:now,complete:false});
+    if(existing&&now-(existing.attemptAt??existing.at)<30000)return {state:s,result:{deferred:true}};
+    if(existing)existing.attemptAt=now;
+    else s.events.push({id:a.id,at:now,attemptAt:now,complete:false});
     s.events=s.events.slice(-200);s.metrics.lastEventAt=now;
   } else if(action==='eventComplete') {
     const event=s.events.find(e=>e.id===a.id);if(event)event.complete=true;

@@ -35,7 +35,7 @@ Warnings include: less than 15 minutes until expiry, less than five minutes unti
 Local requests use `control/client.mjs`: fixed staging audience, signed method/path/body hash, timestamp +/-60 seconds, random replay-protected nonce and role-specific key. HMAC backend hints have a five-minute signed window and bounded body. Invalid/replayed input cannot renew a catalogue.
 
 - Publisher `/publish/reconcile`: full authoritative export; unchanged exact revision renews, changed revision blocks old commercial data and needs publisher dispatch.
-- Publisher `/publish/event`: authenticated event-ID hint; complete duplicate is a no-op; failed attempt remains pending. HMAC `/backend/hint` is 503 until explicitly configured.
+- Publisher `/publish/event`: authenticated event-ID hint; complete duplicate is a no-op; failed attempt remains pending with a 30-second retry cooldown, so replaying a failed signed hint cannot create an immediate export loop. HMAC `/backend/hint` is 503 until explicitly configured.
 - Operator `/ops/schedule`: exactly three five-minute acceptance checks, bounded end time; cannot start an unbounded keep-alive. Stop after test.
 - Operator `/ops/recovery-observation`: exactly one future acceptance reconciliation after real expiry, maximum 65 minutes ahead. Not a sustained scheduler. Withdrawal/resume cancels it.
 - Operator `/ops/withdraw` and `/ops/resume`: require the current expected epoch. Resume requires a subsequent fresh authoritative verification before commercial recovery.
