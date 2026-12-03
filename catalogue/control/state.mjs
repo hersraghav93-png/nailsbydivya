@@ -54,7 +54,7 @@ export function transition(input,action,a={},now=Date.now()) {
     s.metrics.lastSuccessfulReconciliation=now;s.metrics.collectionFailures=0;
     if(s.active?.revision===a.revision&&a.renew!==false) {
       s.active={...s.active,verifiedAt:a.verifiedAt,expiresAt};
-      result={status:'renewed',deploymentRequired:false};
+      result={status:'renewed',deploymentRequired:false,artifactId:s.active.artifactId};
     } else {
       // An observed B invalidates offers on A immediately; a failed replacement
       // cannot keep extending A. Informative A HTML remains available.

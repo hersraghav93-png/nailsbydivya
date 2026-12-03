@@ -5,11 +5,13 @@ export async function publishControlled({call,build,deploy,verify,readActive,sto
   try {
     state=await store.read();
     const source=await call('/publish/snapshot',{...lease,prepare:force});
+    const previous=await readActive();
     if(!force&&!source.deploymentRequired) {
-      await store.write({...state,lastOutcome:'renewed',lastVerifiedAt:source.snapshot.verifiedAt});
+      if(!previous||previous.revision!==source.snapshot.revision||previous.artifactId!==source.artifactId)throw Error('HOSTED_MANIFEST_MISMATCH');
+      await store.write({...state,active:previous,lastOutcome:'renewed',lastVerifiedAt:source.snapshot.verifiedAt});
       return {status:'renewed',deploymentRequired:false,revision:source.snapshot.revision};
     }
-    const previous=await readActive(),candidate=await build(source.snapshot,previous||{});
+    const candidate=await build(source.snapshot,previous||{});
     const deployment=await deploy(candidate);
     await verify(deployment.url,candidate,false);
     await call('/publish/activate',{...lease,revision:candidate.manifest.revision,artifactId:candidate.manifest.artifactId,previewUrl:deployment.url});

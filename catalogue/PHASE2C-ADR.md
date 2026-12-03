@@ -8,6 +8,8 @@ Phase 2B's publisher rebuilt and uploaded twice on every run, even for unchanged
 
 We implemented an isolated SQLite Durable Object publication-control prototype. It separates immutable content/artifact identity from independently verified commercial freshness. A successful unchanged export renews only the exact active content revision; no generation or Pages upload occurs. Changed content passes generation, candidate validation and activation. This resolves unnecessary uploads in the experiment.
 
+Before reporting an unchanged publisher run as successful, the CLI compares the hosted manifest with the coordinator's exact revision/artifact and restores the local journal from that manifest. A wrong alias/artifact is an error, not a successful no-change publication. This is one small manifest read per publisher run, not a storefront rebuild or a new public-page backend dependency.
+
 **Do not adopt its per-request control lookup for production.** Both hosted HTTP and direct Pages-to-DO binding variants materially regressed Phase 2B's 13.15 ms median. The direct-binding median was approximately 139 ms. `CATALOGUE_CONTROL_EXPERIMENT=true` is required to build that delivery path. The ordinary static build remains the default. This is a measured rejection, not an optimization declared successful because it functions.
 
 Continuous five-minute authoritative exports also conflict with the available free compute budget. Sustained automation is deliberately inactive. A bounded three-cycle alarm and one-shot recovery alarm are acceptance experiments, not a production scheduler or keep-alive.
