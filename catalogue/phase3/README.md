@@ -50,10 +50,14 @@ node --test test-*.js
 node --test catalogue/test/*.test.mjs
 node catalogue/phase3/verify-http.mjs
 node catalogue/phase3/verify-browser.cjs
+node catalogue/phase3/verify-discovery.mjs
 node catalogue/phase3/shopping.cjs
+node catalogue/phase3/verify-commercial.cjs
 node catalogue/phase3/lab.mjs after
 ```
 
 Use `PHASE3_URL` for hosted tests and `LAB_BASE` for measurements. The shopping acceptance script refuses production URLs, blocks transactional/AI/email writes and clears its own anonymous staging bags. Authentication and live AI-provider acceptance require separately approved isolated credentials; fixtures are not hosted acceptance. Performance results are lab measurements, not field INP or ranking evidence.
 
 All previews have `noindex` in HTML and HTTP headers. Do not submit staging to search engines. Do not merge, change DNS or deploy production from this directory.
+
+See [verified results](../PHASE3-RESULTS.md), [one consolidated owner review](OWNER-REVIEW.md), [future production checklist](PRODUCTION-CHECKLIST.md) and [machine-readable evidence](EVIDENCE.json).

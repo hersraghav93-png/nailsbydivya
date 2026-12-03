@@ -1,0 +1,1035 @@
+{
+  "date": "2026-12-03",
+  "branch": "seo/phase-3-growth",
+  "runtimeCommit": "b0aff60f68aff4f84502a5c643a8b19677179e9c",
+  "deployment": "44df6405-6422-4007-8651-5218b0208dba",
+  "preview": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev",
+  "frontendTests": {
+    "fullSuitePassed": 21,
+    "failed": 0
+  },
+  "catalogueTests": {
+    "fullRunPassed": 43,
+    "additionalAssetTestPassed": 1,
+    "latestTargetedRunPassed": 5,
+    "failed": 0
+  },
+  "backendTests": {
+    "disposableSuitesPassed": 13,
+    "isolatedNodeTestsPassed": 9,
+    "failed": 0,
+    "backendUnchanged": true,
+    "build": "Existing echo/no-op command exited 0"
+  },
+  "http": {
+    "base": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev",
+    "pages": [
+      {
+        "route": "/products/silver-petal/",
+        "status": 200,
+        "h1": "Silver Petal",
+        "title": "Silver Petal Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/celestial-opal-3d/",
+        "status": 200,
+        "h1": "Celestial Opal 3D",
+        "title": "Celestial Opal 3D Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/glazed-aura-chrome/",
+        "status": 200,
+        "h1": "Glazed Aura Chrome",
+        "title": "Glazed Aura Chrome Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/starlight-metallic/",
+        "status": 200,
+        "h1": "Starlight Metallic",
+        "title": "Starlight Metallic Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/leopard-french/",
+        "status": 200,
+        "h1": "Leopard French",
+        "title": "Leopard French Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/bordeaux-veil/",
+        "status": 200,
+        "h1": "Bordeaux Veil",
+        "title": "Bordeaux Veil Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/midnight-chrome/",
+        "status": 200,
+        "h1": "Midnight Chrome",
+        "title": "Midnight Chrome Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/crimson-glaze/",
+        "status": 200,
+        "h1": "Crimson Glaze",
+        "title": "Crimson Glaze Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/pearl-blossom/",
+        "status": 200,
+        "h1": "Pearl Blossom",
+        "title": "Pearl Blossom Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/golden-empress/",
+        "status": 200,
+        "h1": "Golden Empress",
+        "title": "Golden Empress Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/rosewood-bloom/",
+        "status": 200,
+        "h1": "Rosewood Bloom",
+        "title": "Rosewood Bloom Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/blush-lace-symphony/",
+        "status": 200,
+        "h1": "Blush Lace Symphony",
+        "title": "Blush Lace Symphony Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/champagne-aura/",
+        "status": 200,
+        "h1": "Champagne Aura",
+        "title": "Champagne Aura Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/maharaja-velvet/",
+        "status": 200,
+        "h1": "Maharaja Velvet",
+        "title": "Maharaja Velvet Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/ivory-diamond-veil/",
+        "status": 200,
+        "h1": "Ivory Diamond Veil",
+        "title": "Ivory Diamond Veil Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/classic-micro-french/",
+        "status": 200,
+        "h1": "Classic Micro French",
+        "title": "Classic Micro French Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/milky-almond-cloud/",
+        "status": 200,
+        "h1": "Milky Almond Cloud",
+        "title": "Milky Almond Cloud Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/velvet-pearl/",
+        "status": 200,
+        "h1": "Velvet Pearl",
+        "title": "Velvet Pearl Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/rose-quartz-polish/",
+        "status": 200,
+        "h1": "Rose Quartz Polish",
+        "title": "Rose Quartz Polish Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/soft-mauve-silk/",
+        "status": 200,
+        "h1": "Soft Mauve Silk",
+        "title": "Soft Mauve Silk Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/",
+        "status": 200,
+        "h1": "Nails by Divya",
+        "title": "Nails by Divya | At-Home Nail Artist Delhi NCR & Press-Ons",
+        "schemas": [
+          "graph"
+        ]
+      },
+      {
+        "route": "/nail-art.html",
+        "status": 200,
+        "h1": "Custom Nail Art",
+        "title": "Custom Nail Art at Home in Delhi NCR | Nails by Divya",
+        "schemas": [
+          "Service"
+        ]
+      },
+      {
+        "route": "/nail-extensions.html",
+        "status": 200,
+        "h1": "At-Home Nail Extensions",
+        "title": "At-Home Nail Extensions Delhi NCR | Nails by Divya",
+        "schemas": [
+          "Service"
+        ]
+      },
+      {
+        "route": "/press-on-nails-india.html",
+        "status": 200,
+        "h1": "Handmade Press-On Nails",
+        "title": "Handmade Press-On Nails India | Custom Sizing | Nails by Divya",
+        "schemas": [
+          "CollectionPage"
+        ]
+      },
+      {
+        "route": "/guides/measure-press-on-nails/",
+        "status": 200,
+        "h1": "How to Measure Nails for Custom Press-Ons",
+        "title": "How to Measure Nails for Custom Press-Ons | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/choose-nail-shape-length-size/",
+        "status": 200,
+        "h1": "Choose Your Nail Shape, Length and Size",
+        "title": "Choose Your Nail Shape, Length and Size | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/prepare-and-apply-press-ons/",
+        "status": 200,
+        "h1": "Prepare and Apply Your Handmade Press-Ons",
+        "title": "Prepare and Apply Your Handmade Press-Ons | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/care-and-remove-press-ons/",
+        "status": 200,
+        "h1": "Care for Your Press-Ons and Plan Their Removal",
+        "title": "Care for Your Press-Ons and Plan Their Removal | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/press-ons-versus-extensions/",
+        "status": 200,
+        "h1": "Press-On Nails or At-Home Extensions?",
+        "title": "Press-On Nails or At-Home Extensions? | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/ordering-and-appointments/",
+        "status": 200,
+        "h1": "How Press-On Orders and At-Home Appointments Work",
+        "title": "How Press-On Orders and At-Home Appointments Work | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/",
+        "status": 200,
+        "h1": "A little guidance for your next set",
+        "title": "A little guidance for your next set | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/collections/everyday-press-ons/",
+        "status": 200,
+        "h1": "Everyday & Office Press-Ons",
+        "title": "Everyday & Office Press-Ons | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/collections/bridal-press-ons/",
+        "status": 200,
+        "h1": "Bridal & Wedding Press-Ons",
+        "title": "Bridal & Wedding Press-Ons | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/collections/party-press-ons/",
+        "status": 200,
+        "h1": "Party & Occasion Press-Ons",
+        "title": "Party & Occasion Press-Ons | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/about/",
+        "status": 200,
+        "h1": "Nail art with a personal touch",
+        "title": "Nail art with a personal touch | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/lookbook/",
+        "status": 200,
+        "h1": "From Divya’s lookbook",
+        "title": "From Divya’s lookbook | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      }
+    ],
+    "products": 20,
+    "guidePages": 6,
+    "noCommercialInitialData": true,
+    "retired": 410,
+    "unknown": 404,
+    "crawlerParity": true
+  },
+  "discovery": {
+    "pages": 36,
+    "internalLinks": true,
+    "imageCount": 86,
+    "structuredDataObjects": 68,
+    "internalValidationOnly": true,
+    "noJavaScriptChecks": [
+      {
+        "route": "/products/classic-micro-french/",
+        "width": 390,
+        "h1": "Classic Micro French"
+      },
+      {
+        "route": "/guides/measure-press-on-nails/",
+        "width": 390,
+        "h1": "How to Measure Nails for Custom Press-Ons"
+      },
+      {
+        "route": "/collections/bridal-press-ons/",
+        "width": 390,
+        "h1": "Bridal & Wedding Press-Ons"
+      },
+      {
+        "route": "/about/",
+        "width": 390,
+        "h1": "Nail art with a personal touch"
+      },
+      {
+        "route": "/lookbook/",
+        "width": 390,
+        "h1": "From Divya’s lookbook"
+      },
+      {
+        "route": "/products/classic-micro-french/",
+        "width": 1440,
+        "h1": "Classic Micro French"
+      },
+      {
+        "route": "/guides/measure-press-on-nails/",
+        "width": 1440,
+        "h1": "How to Measure Nails for Custom Press-Ons"
+      },
+      {
+        "route": "/collections/bridal-press-ons/",
+        "width": 1440,
+        "h1": "Bridal & Wedding Press-Ons"
+      },
+      {
+        "route": "/about/",
+        "width": 1440,
+        "h1": "Nail art with a personal touch"
+      },
+      {
+        "route": "/lookbook/",
+        "width": 1440,
+        "h1": "From Divya’s lookbook"
+      }
+    ]
+  },
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    }
+  ],
+  "commerce": {
+    "verifiedProducts": 20,
+    "allPricesMatched": true,
+    "negativeStates": [
+      {
+        "scenario": "failure",
+        "disabled": true,
+        "label": "Couldn’t check the current price. Try again or ask Divya."
+      },
+      {
+        "scenario": "malformed",
+        "disabled": true,
+        "label": "Couldn’t check the current price. Try again or ask Divya."
+      },
+      {
+        "scenario": "unavailable",
+        "disabled": true,
+        "label": "This set is currently unavailable"
+      },
+      {
+        "scenario": "retired",
+        "disabled": true,
+        "label": "This set is currently unavailable"
+      }
+    ],
+    "journeys": [
+      {
+        "width": 320,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 360,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "bag": {
+          "items": [
+            {
+              "sku": "WORK-002",
+              "unitPrice": 599
+            }
+          ],
+          "totals": {
+            "subtotal": 1099,
+            "discountAmount": 500,
+            "shippingFee": 0,
+            "totalAmount": 599,
+            "currency": "INR",
+            "itemCount": 1
+          }
+        },
+        "checkout": {
+          "opacity": "1",
+          "columns": "304.812px",
+          "card": "rgb(255, 251, 246)"
+        },
+        "orderSubmitted": false
+      },
+      {
+        "width": 390,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 430,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 768,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 1024,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "bag": {
+          "items": [
+            {
+              "sku": "WORK-002",
+              "unitPrice": 599
+            }
+          ],
+          "totals": {
+            "subtotal": 1099,
+            "discountAmount": 500,
+            "shippingFee": 0,
+            "totalAmount": 599,
+            "currency": "INR",
+            "itemCount": 1
+          }
+        },
+        "checkout": {
+          "opacity": "1",
+          "columns": "297px 297px",
+          "card": "rgb(255, 251, 246)"
+        },
+        "orderSubmitted": false
+      },
+      {
+        "width": 1440,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "sixServiceDialogs": true,
+        "bookingSubmitted": false
+      },
+      {
+        "width": 1440,
+        "sixServiceDialogs": true,
+        "bookingSubmitted": false
+      }
+    ],
+    "realOrders": 0,
+    "realBookings": 0,
+    "realPayments": 0,
+    "customerEmails": 0,
+    "liveProviderCalls": 0
+  },
+  "additionalAcceptance": {
+    "shells": 70,
+    "retryRecovery": true,
+    "clockAcceleratedExpiry": true,
+    "expiryRecovery": true
+  },
+  "immutableNoindex": {
+    "url": "https://44df6405.nailsbydivya-staging.pages.dev",
+    "checkedPages": 38
+  },
+  "assets": {
+    "rasterSources": 103,
+    "responsiveDerivatives": 393,
+    "fonts": 6
+  },
+  "performance": {
+    "before": {
+      "base": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev",
+      "label": "baseline",
+      "sampleCountPerPage": 1,
+      "blockedBackendWritesAndReads": true,
+      "labOnly": true,
+      "rows": [
+        {
+          "formFactor": "mobile",
+          "path": "/",
+          "url": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/",
+          "at": "2026-12-03T08:27:15.218Z",
+          "lcpMs": 2447.989,
+          "cls": 0.02126128205128205,
+          "tbtMs": 225.50000000000023,
+          "bytes": 3477746,
+          "score": 0.92,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "mobile",
+          "path": "/products/classic-micro-french/",
+          "url": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+          "at": "2026-12-03T08:27:26.841Z",
+          "lcpMs": 5817.868,
+          "cls": 0,
+          "tbtMs": 13.5,
+          "bytes": 1123049,
+          "score": 0.77,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "mobile",
+          "path": "/nail-extensions.html",
+          "url": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/nail-extensions.html",
+          "at": "2026-12-03T08:27:41.771Z",
+          "lcpMs": 2965.13,
+          "cls": 0,
+          "tbtMs": 11.5,
+          "bytes": 3051035,
+          "score": 0.89,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "desktop",
+          "path": "/",
+          "url": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/",
+          "at": "2026-12-03T08:27:54.719Z",
+          "lcpMs": 582.7199999999998,
+          "cls": 0.0025367699548579045,
+          "tbtMs": 0,
+          "bytes": 2856303,
+          "score": 1,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "desktop",
+          "path": "/products/classic-micro-french/",
+          "url": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+          "at": "2026-12-03T08:28:05.952Z",
+          "lcpMs": 1302.855,
+          "cls": 0.009310358708662493,
+          "tbtMs": 0,
+          "bytes": 1123234,
+          "score": 0.97,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "desktop",
+          "path": "/nail-extensions.html",
+          "url": "https://seo-phase2c-publication.nailsbydivya-staging.pages.dev/nail-extensions.html",
+          "at": "2026-12-03T08:28:16.013Z",
+          "lcpMs": 638.9364999999999,
+          "cls": 0.010964439177866693,
+          "tbtMs": 0,
+          "bytes": 3050509,
+          "score": 1,
+          "runtimeError": null
+        }
+      ]
+    },
+    "after": {
+      "base": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev",
+      "label": "final-isolated",
+      "sampleCountPerPage": 1,
+      "blockedBackendWritesAndReads": true,
+      "labOnly": true,
+      "rows": [
+        {
+          "formFactor": "mobile",
+          "path": "/",
+          "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/",
+          "at": "2026-12-03T10:22:35.701Z",
+          "lcpMs": 2143.254,
+          "cls": 0,
+          "tbtMs": 239,
+          "bytes": 900975,
+          "score": 0.94,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "mobile",
+          "path": "/products/classic-micro-french/",
+          "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+          "at": "2026-12-03T10:22:45.812Z",
+          "lcpMs": 2115.287,
+          "cls": 0,
+          "tbtMs": 190.5,
+          "bytes": 545314,
+          "score": 0.96,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "mobile",
+          "path": "/nail-extensions.html",
+          "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/nail-extensions.html",
+          "at": "2026-12-03T10:22:55.283Z",
+          "lcpMs": 2292.0309999999995,
+          "cls": 0,
+          "tbtMs": 78,
+          "bytes": 561371,
+          "score": 0.97,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "desktop",
+          "path": "/",
+          "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/",
+          "at": "2026-12-03T10:23:06.888Z",
+          "lcpMs": 536.4884999999999,
+          "cls": 0.0005938605724838411,
+          "tbtMs": 0,
+          "bytes": 927065,
+          "score": 1,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "desktop",
+          "path": "/products/classic-micro-french/",
+          "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+          "at": "2026-12-03T10:23:17.289Z",
+          "lcpMs": 603.9250000000001,
+          "cls": 0.002773763568277418,
+          "tbtMs": 4.5,
+          "bytes": 545193,
+          "score": 1,
+          "runtimeError": null
+        },
+        {
+          "formFactor": "desktop",
+          "path": "/nail-extensions.html",
+          "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/nail-extensions.html",
+          "at": "2026-12-03T10:23:27.021Z",
+          "lcpMs": 641.9592500000001,
+          "cls": 0,
+          "tbtMs": 0,
+          "bytes": 561287,
+          "score": 1,
+          "runtimeError": null
+        }
+      ]
+    },
+    "diagnostic": {
+      "base": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev",
+      "label": "blocking-diagnostic",
+      "sampleCountPerPage": 1,
+      "blockedBackendWritesAndReads": true,
+      "labOnly": true,
+      "rows": [
+        {
+          "formFactor": "mobile",
+          "path": "/products/classic-micro-french/",
+          "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+          "at": "2026-12-03T10:24:23.924Z",
+          "lcpMs": 2440.7635,
+          "cls": 0.01975612535612536,
+          "tbtMs": 13,
+          "bytes": 545378,
+          "score": 0.98,
+          "runtimeError": null,
+          "cpu": [
+            {
+              "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+              "total": 668.88,
+              "scripting": 14.503999999999992,
+              "scriptParseCompile": 5.664
+            },
+            {
+              "url": "Unattributable",
+              "total": 210.12400000000082,
+              "scripting": 3.7600000000000002,
+              "scriptParseCompile": 0
+            },
+            {
+              "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+              "total": 83.22400000000012,
+              "scripting": 71.02400000000011,
+              "scriptParseCompile": 8.500000000000002
+            },
+            {
+              "url": "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js",
+              "total": 70.14799999999998,
+              "scripting": 39.28399999999997,
+              "scriptParseCompile": 10.76
+            }
+          ],
+          "longTasks": [
+            {
+              "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+              "duration": 242,
+              "startTime": 985.02
+            },
+            {
+              "url": "https://apis.google.com/_/scs/abc-static/_/js/k=gapi.lb.en.smUXTMp7CeY.O/m=gapi_iframes/rt=j/sv=1/d=1/ed=1/rs=AHpOoo_-UMASGI-dbLvJPxfO6N46l3l46A/cb=gapi.loaded_0",
+              "duration": 68,
+              "startTime": 4360.6539999999995
+            },
+            {
+              "url": "https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js",
+              "duration": 58,
+              "startTime": 3508.5879999999997
+            }
+          ],
+          "mainThread": [
+            {
+              "group": "styleLayout",
+              "groupLabel": "Style & Layout",
+              "duration": 510.7920000000001
+            },
+            {
+              "group": "other",
+              "groupLabel": "Other",
+              "duration": 289.86800000000045
+            },
+            {
+              "group": "scriptEvaluation",
+              "groupLabel": "Script Evaluation",
+              "duration": 209.73600000000008
+            },
+            {
+              "group": "scriptParseCompile",
+              "groupLabel": "Script Parsing & Compilation",
+              "duration": 64.152
+            },
+            {
+              "group": "paintCompositeRender",
+              "groupLabel": "Rendering",
+              "duration": 56.931999999999995
+            },
+            {
+              "group": "parseHTML",
+              "groupLabel": "Parse HTML & CSS",
+              "duration": 48.19599999999999
+            }
+          ]
+        }
+      ]
+    },
+    "rawHttp": {
+      "url": "https://seo-phase3-growth.nailsbydivya-staging.pages.dev/products/classic-micro-french/",
+      "at": "2026-12-03T10:19:12.296Z",
+      "samples": 12,
+      "firstConnectionMs": 241.9638,
+      "warmMinMs": 31.05320000000006,
+      "warmMedianMs": 37.30669999999998,
+      "warmMaxMs": 71.16039999999998,
+      "p95Ms": 241.9638,
+      "noBackendFetchInRouter": true,
+      "rows": [
+        {
+          "sample": 1,
+          "headersMs": 220.91060000000004,
+          "totalMs": 241.9638,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 2,
+          "headersMs": 59.61699999999996,
+          "totalMs": 71.16039999999998,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 3,
+          "headersMs": 47.12580000000003,
+          "totalMs": 49.28720000000004,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 4,
+          "headersMs": 37.98840000000001,
+          "totalMs": 40.18149999999997,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 5,
+          "headersMs": 41.067099999999925,
+          "totalMs": 43.57080000000002,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 6,
+          "headersMs": 31.72989999999993,
+          "totalMs": 33.22879999999998,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 7,
+          "headersMs": 56.70670000000007,
+          "totalMs": 63.728500000000054,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 8,
+          "headersMs": 32.87710000000004,
+          "totalMs": 34.34519999999998,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 9,
+          "headersMs": 31.413400000000024,
+          "totalMs": 37.30669999999998,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 10,
+          "headersMs": 30.013400000000047,
+          "totalMs": 32.26589999999999,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 11,
+          "headersMs": 29.894700000000057,
+          "totalMs": 31.05320000000006,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        },
+        {
+          "sample": 12,
+          "headersMs": 34.759700000000066,
+          "totalMs": 35.57420000000002,
+          "bytes": 101096,
+          "status": 200,
+          "noindex": "noindex, nofollow"
+        }
+      ]
+    }
+  },
+  "limits": [
+    "No hosted synthetic email sign-in or live isolated AI-provider acceptance: approved isolated credentials unavailable",
+    "No external Google rich-result or Merchant Center approval",
+    "No Search Console/Bing/GBP account or indexing submission",
+    "No field INP or real-user CWV evidence",
+    "No production deployment, DNS/configuration/schema/catalogue change",
+    "No unattended content publication or continuous backend polling"
+  ]
+}
