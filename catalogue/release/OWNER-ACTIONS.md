@@ -1,5 +1,7 @@
 # One final release decision — prepared 3 December 2026
 
+**Current package:** [CUTOVER-PACKAGE.md](CUTOVER-PACKAGE.md) records the authorized Free zone/project preparation, actual assigned nameservers, exact DNS delta, designated test identities/access limitation and additional failed provider retest. No resource preparation approval is outstanding; live cutover approval remains withheld.
+
 **4 December update:** the owner approved the evergreen architecture, intended Pages Free hosting, 24-hour/15-minute manual targets and Raghav as primary operator. Authentication test deliveries and a bounded production Divv consultation were authorized. Namecheap was inspected read-only; production Divv returned upstream503. The current remaining actions and evidence are in [FINAL-ACCEPTANCE.md](FINAL-ACCEPTANCE.md); it supersedes the pending-approval wording below. Final content, backup operator and cutover remain unapproved.
 
 The working candidate is [here](https://release-seo-candidate.nailsbydivya-staging.pages.dev/). The [production-configuration preview](https://release-production-config.nailsbydivya-staging.pages.dev/) is deliberately noindex and cannot make live production shopping calls. Neither is the live website.

@@ -51,7 +51,7 @@ node catalogue/phase3/pack.mjs --target production
 & .\catalogue\node_modules\.bin\wrangler.cmd pages deploy .\catalogue\out\release-production --project-name nailsbydivya-production --branch main
 ```
 
-`nailsbydivya-production` is a proposed name, not a resource already provisioned. Replace it with the actual approved name in the release log. All `pages.dev` previews remain noindex; only canonical apex public documents become indexable. No auto-deploy pipeline, paid plan or five-minute polling is introduced.
+`nailsbydivya-production` was provisioned under the owner's 4 December preparation authorization; its actual hostname is `nailsbydivya-production.pages.dev`, with no deployment yet. See CUTOVER-PACKAGE.md for the pending Free zone, assigned nameservers and exact final DNS delta. All `pages.dev` previews remain noindex; only canonical apex public documents become indexable. No auto-deploy pipeline, paid plan or five-minute polling is introduced.
 
 5. Execute only the separately reviewed [DNS/mail change set](DNS-CHANGESET.md). Do not assume the website's successful upload proves mail/TLS readiness. Verify live production (not just preview): all 36 pages/sitemap, public indexability, private noindex, old query redirects, both retired products, unknown404, imagery, genuine price verification, sizing, bag/review, authorized synthetic sign-in and Divv. Do not place real orders, bookings or payments.
 

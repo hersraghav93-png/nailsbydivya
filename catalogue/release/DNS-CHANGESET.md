@@ -1,5 +1,7 @@
 # Proposed Cloudflare cutover — read-only preparation
 
+**Authorized pending-zone preparation is now complete:** [CUTOVER-PACKAGE.md](CUTOVER-PACKAGE.md) has the exact final change set. The Free zone is pending with `collins.ns.cloudflare.com` / `randy.ns.cloudflare.com`; `nailsbydivya-production.pages.dev` is allocated but empty. All 17 DNS records were recreated and verified while live Namecheap/GitHub routing remained intact. The historical inventory below remains preserved for rollback; no live delegation/mail change occurred.
+
 **4 December reconciliation:** [FINAL-ACCEPTANCE.md](FINAL-ACCEPTANCE.md) records the complete expanded Namecheap inventory: ten host rows, locked verification TXT, DNSSEC off, no forwarding aliases/catch-all or domain redirects. Preserve verified outbound `rsend.auth` and `send.auth` CNAMEs and `resend._domainkey.auth` TXT for Resend. The raw inventory remains private/ignored. The earlier public-only table below is historical; no zone or replacement values have yet been provisioned.
 
 **No zone, production Pages project, DNS/mail record, nameserver or TLS setting was created or changed.** Only the existing staging Pages project was used. Keep the current GitHub Pages deployment and publishing settings available.

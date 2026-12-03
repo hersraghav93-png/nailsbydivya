@@ -1,0 +1,116 @@
+{
+  "dateIst": "2026-12-04",
+  "runtime": {
+    "frontend": "2ccf379b6211b52351421749dbf33479c00a04ca",
+    "backend": "717e3fd395654e598b44260bf0908f1c661dabd1"
+  },
+  "cloudflare": {
+    "zone": {
+      "id": "18ae09877ebe8bf744bce56f27d69605",
+      "name": "nailsbydivya.store",
+      "plan": "Free Website",
+      "status": "pending",
+      "nameServers": [
+        "collins.ns.cloudflare.com",
+        "randy.ns.cloudflare.com"
+      ],
+      "verifiedRecords": 17,
+      "missingRecords": 0,
+      "allDnsOnly": true,
+      "resendRecordsPreserved": true
+    },
+    "project": {
+      "id": "c783a0d7-d194-4ee7-9faa-0ffbc4db7f58",
+      "name": "nailsbydivya-production",
+      "hostname": "nailsbydivya-production.pages.dev",
+      "deployment": null,
+      "gitSource": null
+    },
+    "emailRoutingProvisioned": false,
+    "billingChanges": false
+  },
+  "auth": {
+    "approvedAliasesDesignated": true,
+    "initialMessagesRequested": {
+      "customerA": 1,
+      "customerB": 0
+    },
+    "customerARequestStatus": 200,
+    "deliveryConfirmed": false,
+    "hostedSignIn": false,
+    "distinctHostedIdsConfirmed": false,
+    "sourceRetainsPlusSuffix": true,
+    "connectorTestAccountExposed": false,
+    "controlledInboxAuthenticated": false,
+    "guestBag": {
+      "passed": true,
+      "items": 1,
+      "sku": "WORK-002",
+      "reloadCountRestored": true,
+      "bagCleared": true,
+      "initialHarnessMethodMismatchCorrected": true
+    },
+    "signedInRestoration": "NOT TESTED",
+    "logout": "NOT TESTED",
+    "switching": "NOT TESTED",
+    "orderHistoryIsolation": "NOT TESTED",
+    "tokensCommitted": false
+  },
+  "divvAdditionalAuthorizedRetest": {
+    "base": "https://nailsbydivya.store",
+    "actualProvider": true,
+    "turns": [
+      {
+        "message": "Please compare Classic Micro French and Milky Almond Cloud for a minimal everyday look. Recommend one of these real sets.",
+        "status": 503,
+        "ms": 29160,
+        "historyTurns": 0,
+        "reply": null,
+        "error": "Divv is temporarily unavailable. Please try again."
+      }
+    ],
+    "recommendations": [],
+    "transactions": 0,
+    "providerUnavailable": true,
+    "userMessageRetained": true,
+    "retryVisible": true,
+    "customerChatRequests": 1,
+    "manualRetries": 0,
+    "whatsAppFallbackVisible": true,
+    "whatsAppMessageSent": false,
+    "baselineAccepted": false,
+    "providerStatusPagesChecked": [
+      "https://aistudio.google.com/status",
+      "https://status.cloud.google.com/"
+    ],
+    "statusPageLimitation": "No usable AI Studio incident detail; broad Cloud status is not per-model availability evidence",
+    "knownLimitationAcceptanceAvailable": true,
+    "candidateFailureUi": {
+      "interceptedOnly": true,
+      "providerRequests": 0,
+      "requests": 2,
+      "userMessagesBefore": 1,
+      "userMessagesAfter": 1,
+      "messageRetained": true,
+      "whatsAppHrefValid": true,
+      "whatsAppClicked": false
+    }
+  },
+  "production": {
+    "deployed": false,
+    "nameserversChanged": false,
+    "mailRoutingChanged": false,
+    "ordersCreated": 0,
+    "bookingsCreated": 0,
+    "paymentsCreated": 0,
+    "customerAccountsCreated": 0
+  },
+  "owner": {
+    "primary": "Raghav",
+    "backup": null,
+    "routineHours": 24,
+    "urgentMinutes": 15,
+    "immediateServerRetirement": true
+  },
+  "verdict": "CUTOVER ON HOLD: HOSTED AUTHENTICATION ACCESS/ACCEPTANCE UNRESOLVED"
+}

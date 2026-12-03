@@ -1,5 +1,7 @@
 # Final owner-gate update — 4 December 2026 IST
 
+**Subsequent authorized preparation:** [CUTOVER-PACKAGE.md](CUTOVER-PACKAGE.md) supersedes the unprovisioned-resource and missing-test-identity status below. Free zone/project and all 17 pending DNS records are now prepared; live cutover remains untouched. Two test aliases are designated, but actual inbox access is still not exposed to the controlled tools. One hosted Customer A request was accepted; sign-in remains unverified. The additional authorized Divv retest also failed503; the owner may explicitly accept this pre-existing provider limitation.
+
 The runtime is unchanged: frontend `2ccf379`, backend candidate `717e3fd`, existing protected previews unchanged. No production deployment, merge, DNS/mail change or resource provisioning occurred. No comprehensive suites were repeated.
 
 ## Confirmed owner decisions
