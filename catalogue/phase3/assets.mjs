@@ -30,19 +30,13 @@ export async function prepareAssets(root,dist,texts,products){
   rows.push({source,width,height,originalBytes:input.length,variants});
  }
  await fs.mkdir(path.join(dist,'assets/fonts'),{recursive:true});
- const cssUrl='https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400..700;1,400&family=Manrope:wght@400..700&display=swap';
- const r=await fetch(cssUrl,{headers:{'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'}});if(!r.ok)throw Error('Font stylesheet unavailable');
- const css=await r.text(),faces=[...css.matchAll(/\/\* (latin(?:-ext)?) \*\/\s*(@font-face\s*\{[^}]+\})/g)];if(faces.length!==6)throw Error('Unexpected font variants; preserve typography');
- const fonts=[];let localCss='/* Original Google Fonts, OFL licences alongside these files. */\n';
- for(const [i,face] of faces.entries()){
-  const remote=face[2].match(/url\(([^)]+)\)/)?.[1];if(!remote?.startsWith('https://fonts.gstatic.com/'))throw Error('Unexpected font origin');
-  const response=await fetch(remote);if(!response.ok)throw Error('Font download failed');const bytes=Buffer.from(await response.arrayBuffer()),file=`assets/fonts/studio-${i}-${digest(bytes)}.woff2`;
-  await fs.writeFile(path.join(dist,file),bytes);localCss+=face[2].replace(remote,'/'+file)+'\n';fonts.push({file,bytes:bytes.length,source:remote,subset:face[1],family:face[2].match(/font-family: '([^']+)'/)[1],style:face[2].match(/font-style: ([^;]+)/)[1]});
+ const locked=JSON.parse(await fs.readFile(path.join(root,'assets/fonts/manifest.json'),'utf8'));
+ if(locked.fonts.length!==6)throw Error('Unexpected font faces');
+ for(const file of locked.files){
+  if(path.basename(file.name)!==file.name)throw Error('Invalid font source path');
+  const bytes=await fs.readFile(path.join(root,'assets/fonts',file.name));
+  if(createHash('sha256').update(bytes).digest('hex')!==file.sha256)throw Error('Locked font bytes changed');
+  await fs.writeFile(path.join(dist,'assets/fonts',file.name),bytes);
  }
- const fontStylesheet='/assets/fonts/studio-fonts-'+digest(Buffer.from(localCss))+'.css';
- await fs.writeFile(path.join(dist,fontStylesheet.slice(1)),localCss);
- for(const family of ['cormorantgaramond','manrope']){
-  const response=await fetch(`https://raw.githubusercontent.com/google/fonts/main/ofl/${family}/OFL.txt`);if(!response.ok)throw Error('Missing font licence');await fs.writeFile(path.join(dist,'assets/fonts/'+family+'-OFL.txt'),await response.text());
- }
- return {map,rows,fonts,fontStylesheet};
+ return {map,rows,fonts:locked.fonts,fontStylesheet:locked.fontStylesheet};
 }
