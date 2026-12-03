@@ -1,5 +1,7 @@
 # Phase 4 release and owner publication runbook
 
+Owner-gate update, 4 December: [FINAL-ACCEPTANCE.md](FINAL-ACCEPTANCE.md). Raghav is primary operator, the 24-hour routine and 15-minute urgent targets are approved, and a backup is still required. Hosted sign-in awaits designated test addresses/inbox access; the production Divv baseline failed upstream503. Runtime and deployment commands below are unchanged.
+
 **Preparation only. Production execution requires separate explicit approval.** The isolated branch is `release/seo-launch` in both repositories. No Phase 2 polling, coordinator lookup, new scheduler or database is used.
 
 ## Approved candidate and artifacts

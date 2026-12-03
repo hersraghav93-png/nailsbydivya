@@ -1,5 +1,7 @@
 # Proposed Cloudflare cutover — read-only preparation
 
+**4 December reconciliation:** [FINAL-ACCEPTANCE.md](FINAL-ACCEPTANCE.md) records the complete expanded Namecheap inventory: ten host rows, locked verification TXT, DNSSEC off, no forwarding aliases/catch-all or domain redirects. Preserve verified outbound `rsend.auth` and `send.auth` CNAMEs and `resend._domainkey.auth` TXT for Resend. The raw inventory remains private/ignored. The earlier public-only table below is historical; no zone or replacement values have yet been provisioned.
+
 **No zone, production Pages project, DNS/mail record, nameserver or TLS setting was created or changed.** Only the existing staging Pages project was used. Keep the current GitHub Pages deployment and publishing settings available.
 
 ## Observed public DNS

@@ -1,0 +1,101 @@
+{
+  "dateIst": "2026-12-04",
+  "frontendRuntime": "2ccf379b6211b52351421749dbf33479c00a04ca",
+  "backendCandidate": "717e3fd395654e598b44260bf0908f1c661dabd1",
+  "approvedPolicy": {
+    "routineHours": 24,
+    "urgentMinutesFromAcknowledgement": 15,
+    "retiredOrderability": "immediate server-side disablement",
+    "primary": "Raghav",
+    "backup": null,
+    "additionalRecurringCost": 0,
+    "polling": false
+  },
+  "hostedAuth": {
+    "authorized": true,
+    "exactTestAddressesSupplied": false,
+    "emailsSent": 0,
+    "hostedAccountsCreated": 0,
+    "status": "WAITING FOR DESIGNATED TEST INBOX ACCESS"
+  },
+  "productionDivv": {
+    "first": {
+      "base": "https://nailsbydivya.store",
+      "actualProvider": true,
+      "turns": [
+        {
+          "message": "Please compare Classic Micro French and Milky Almond Cloud for a minimal everyday look. Recommend one of these real sets.",
+          "status": 503,
+          "ms": 7955,
+          "historyTurns": 0,
+          "reply": null,
+          "error": "Divv is temporarily unavailable. Please try again."
+        }
+      ],
+      "recommendations": [],
+      "transactions": 0,
+      "providerUnavailable": true,
+      "userMessageRetained": true,
+      "retryVisible": true
+    },
+    "retry": {
+      "base": "https://nailsbydivya.store",
+      "actualProvider": true,
+      "turns": [
+        {
+          "message": "Please compare Classic Micro French and Milky Almond Cloud for a minimal everyday look. Recommend one of these real sets.",
+          "status": 503,
+          "ms": 7048,
+          "historyTurns": 0,
+          "reply": null,
+          "error": "Divv is temporarily unavailable. Please try again."
+        }
+      ],
+      "recommendations": [],
+      "transactions": 0,
+      "providerUnavailable": true,
+      "userMessageRetained": true,
+      "retryVisible": true
+    },
+    "totalCustomerChatRequests": 2,
+    "firstVerifiedUpstreamAttempts": 3,
+    "upstreamStatus": 503,
+    "timedOut": false,
+    "conversationLoggingMayHaveOccurred": true,
+    "multiTurnAccepted": false,
+    "candidateIntegrationDifference": "safe diagnostic logging only; provider request/history/retry unchanged"
+  },
+  "registrar": {
+    "signedInReadOnly": true,
+    "hostRecordRows": 10,
+    "allRowsExpanded": true,
+    "dnssecEnabled": false,
+    "dynamicDnsEnabled": false,
+    "domainRedirects": 0,
+    "emailAliases": 0,
+    "catchAll": false,
+    "privateInventoryCommitted": false,
+    "outboundDomain": "auth.nailsbydivya.store",
+    "resendVerified": true,
+    "receivingEnabled": false,
+    "sendingEnabled": true,
+    "preserveRecords": [
+      "rsend.auth CNAME",
+      "send.auth CNAME",
+      "resend._domainkey.auth TXT",
+      "_dmarc TXT",
+      "apex Google verification TXT",
+      "staging CNAME"
+    ]
+  },
+  "changes": {
+    "productionDeployment": false,
+    "dns": false,
+    "mailRouting": false,
+    "provisioning": false,
+    "orders": 0,
+    "payments": 0,
+    "bookings": 0
+  },
+  "verdict": "NOT READY FOR FINAL CUTOVER AUTHORIZATION"
+}
