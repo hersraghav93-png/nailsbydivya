@@ -1543,6 +1543,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   async function addProduct(continueToCheckout) {
     if (adding || checkingCommercial || !effectivePrice || !window.NailsApi || !cataloguePublicationFresh(sku)) return;
     checkingCommercial=true;updatePurchaseControls();
+    if(evergreenMode())showFeedback("Confirming the current price and availability…");
     const before=effectivePrice;
     const permission=await checkCommercialPermission(sku);checkingCommercial=false;
     if(priceView!==productPricingView)return;
@@ -1550,7 +1551,8 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
       applyPrice(window.NBD_Commerce.peek(sku));
       if(permission&&before!==effectivePrice){showFeedback("The price has changed. Review the current price, then add the set again.");return;}
     }
-    updatePurchaseControls();if(!permission)return;
+    updatePurchaseControls();if(!permission){if(evergreenMode())showFeedback("We couldn’t confirm the current price. Check it again or ask Divya.");return;}
+    if(evergreenMode())feedbackEl.hidden=true;
     const custom = {};
     if (activeSize === "Custom") {
       for (const input of measurements) {

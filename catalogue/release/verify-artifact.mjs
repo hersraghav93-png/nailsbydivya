@@ -6,7 +6,7 @@ import {load} from 'cheerio';
 import {buildContext,API,STAGING_API} from './context.mjs';
 const context=buildContext(process.argv.slice(2)),dir='catalogue/out/'+context.output,manifest=JSON.parse(await fs.readFile(dir+'/publication-manifest.json'));
 const report={target:context.target,origin:context.origin,pages:[],files:0,unexpectedStagingReferences:[],initialProductCommerce:false};
-const pages=Object.keys(manifest.pages);assert.equal(pages.length,36);assert.equal(pages.filter(p=>p.startsWith('/products/')).length,20);
+const pages=Object.keys(manifest.pages),published=Object.values(manifest.routes).filter(r=>r.status==='published').length;assert.equal(pages.length,16+published);assert.equal(pages.filter(p=>p.startsWith('/products/')).length,published);
 for(const route of [...pages,'/account.html','/admin.html']){
  const file=route==='/'?'index.html':route.endsWith('/')?route.slice(1)+'index.html':route.slice(1),body=await fs.readFile(path.join(dir,file),'utf8'),$=load(body),privatePage=['/account.html','/admin.html'].includes(route);
  if(!privatePage)assert.equal($('h1').length,1,route);assert.match($('meta[name="robots"]').attr('content'),context.indexable&&!privatePage?/^index,/:/noindex/);
@@ -15,7 +15,7 @@ for(const route of [...pages,'/account.html','/admin.html']){
  if(route.startsWith('/products/')){assert.equal(/"(?:offers|basePrice|effectivePrice|isAvailable|priceAdjustment)"/.test(body),false,route);assert.equal($('#product-modal-add-bag').attr('disabled')!==undefined,true);}
  report.pages.push({route,indexable:context.indexable&&!privatePage});
 }
-const xml=await fs.readFile(dir+'/sitemap.xml','utf8');assert.equal((xml.match(/<loc>/g)||[]).length,36);assert.ok(!/account|admin|electric-lavender|molten-chrome/.test(xml));assert.ok(xml.includes(context.origin));
+const xml=await fs.readFile(dir+'/sitemap.xml','utf8');assert.equal((xml.match(/<loc>/g)||[]).length,pages.length);assert.ok(!/account|admin|electric-lavender|molten-chrome/.test(xml));assert.ok(xml.includes(context.origin));
 async function scan(parent=''){for(const e of await fs.readdir(path.join(dir,parent),{withFileTypes:true})){const f=path.join(parent,e.name);if(e.isDirectory()){await scan(f);continue;}report.files++;if(context.production&&/\.(?:html|js|json|css|xml|txt)$/.test(f)){const text=await fs.readFile(path.join(dir,f),'utf8');if(/nailsbydivya-staging-api\.onrender\.com|nails-by-divya-staging|feature-divv-shopping\.nailsbydivya-staging/.test(text))report.unexpectedStagingReferences.push(f);}}}
 await scan();assert.deepEqual(report.unexpectedStagingReferences,[]);
 const config=await fs.readFile(dir+'/firebase-config.js','utf8'),api=await fs.readFile(dir+'/account-api.js','utf8');
