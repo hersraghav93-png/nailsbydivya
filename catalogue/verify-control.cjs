@@ -3,15 +3,18 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
 const base='https://seo-phase2c-publication.nailsbydivya-staging.pages.dev';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}),results=[];
- try {for(const fixture of ['malformed-time','old-artifact','outage']){
+ try {for(const fixture of ['malformed-time','old-artifact','old-epoch','stale-cache','delayed-status','outage']){
   const context=await browser.newContext({viewport:{width:390,height:900}}),page=await context.newPage();let writes=0;
   await page.route('**/*',async route=>{
    const r=route.request();if(!['GET','HEAD','OPTIONS'].includes(r.method())){writes++;return route.abort();}
    if(new URL(r.url()).pathname==='/commercial-status'){
     if(fixture==='outage')return route.abort();
     const real=await route.fetch(),body=await real.json();
-    if(fixture==='malformed-time')body.checkedAt='not-a-date';else body.artifactId='0'.repeat(64);
-    return route.fulfill({status:200,contentType:'application/json',headers:{'Cache-Control':'no-store'},body:JSON.stringify(body)});
+    if(fixture==='malformed-time')body.checkedAt='not-a-date';
+    if(fixture==='old-artifact')body.artifactId='0'.repeat(64);
+    if(fixture==='old-epoch')body.epoch++;
+    if(fixture==='delayed-status')body.checkedAt=new Date(Date.now()-10000).toISOString();
+    return route.fulfill({status:200,contentType:'application/json',headers:{'Cache-Control':'no-store',...(fixture==='stale-cache'?{Age:'10'}:{})},body:JSON.stringify(body)});
    }
    return route.continue();
   });
