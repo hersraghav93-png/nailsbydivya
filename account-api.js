@@ -65,7 +65,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 12000);
     try {
-      const response = await fetch(url, { signal: controller.signal, cache: "no-cache" });
+      const response = await fetch(url, { signal: controller.signal, cache: window.NBD_PUBLICATION?.mode === 'evergreen' ? 'no-store' : 'no-cache' });
       if (!response.ok) {
         throw Object.assign(new Error("Catalogue request failed"), { status: response.status });
       }

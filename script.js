@@ -35,7 +35,9 @@ window.NBD_Analytics = (function () {
   }
 
   function track(eventName, payload = {}) {
+    if (window.NBD_PUBLICATION?.mode === "evergreen" && !window.NBD_SHOPPING_STARTED) return;
     const properties = sanitize(payload);
+    if(evergreenMode()&&window.NBD_ATTRIBUTION)Object.assign(properties,{source_host:window.NBD_ATTRIBUTION.source_host,landing_path:window.NBD_ATTRIBUTION.landing_path});
     const eventRecord = {
       event: eventName,
       timestamp: new Date().toISOString(),
@@ -139,7 +141,22 @@ function formatCatalogPrice(price) {
   return "₹" + price.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 }
 
-function cataloguePublicationFresh() {
+function evergreenMode() { return window.NBD_PUBLICATION?.mode === "evergreen"; }
+document.addEventListener('click',()=>{if(evergreenMode())window.NBD_SHOPPING_STARTED=true;},{capture:true});
+
+window.addEventListener?.('nbd-commercial-expired',event=>{
+  const sku=event.detail.sku;catalogPrices.delete(sku);
+  document.querySelectorAll(`[data-product-sku="${sku}"] .product-price`).forEach(n=>{n.textContent='Check the current price in set details';});
+  const modal=document.getElementById('product-modal');
+  if(modal?.dataset.activeSku===sku){
+    modal.querySelectorAll('#product-modal-add-bag,#product-modal-checkout-btn').forEach(n=>n.disabled=true);
+    const price=modal.querySelector('#product-modal-price');if(price)price.textContent='Please check the current price again.';
+    window.DivvCurrentProductContext=`${modal.querySelector('#product-modal-title')?.textContent||'Press-on set'} [SKU: ${sku}]`;
+  }
+});
+
+function cataloguePublicationFresh(sku) {
+  if (evergreenMode()) return sku ? Boolean(window.NBD_Commerce?.canBuy(sku)) : true;
   return !window.NBD_PUBLICATION || (!window.NBD_PUBLICATION.expired && Date.now() < Date.parse(window.NBD_PUBLICATION.expiresAt));
 }
 
@@ -155,7 +172,11 @@ function expireCataloguePublication() {
   const offer=document.getElementById('verified-presson-offer');if(offer)offer.textContent='Current offers are being refreshed. Please ask Divya.';
 }
 
-async function checkCommercialPermission() {
+async function checkCommercialPermission(sku) {
+  if (evergreenMode()) {
+    try { const product=await window.NBD_Commerce.verify(sku,{force:true});catalogPrices.set(sku,product);return window.NBD_Commerce.canBuy(sku); }
+    catch {catalogPrices.delete(sku);return false;}
+  }
   const publication=window.NBD_PUBLICATION;
   if(!publication?.requireCommercialCheck)return cataloguePublicationFresh();
   try {
@@ -172,6 +193,10 @@ async function checkCommercialPermission() {
 
 function renderCatalogPrice(element, price, emptyLabel = catalogPriceReadFailed ? "Couldn’t load the price" : "Enquire with Divya for pricing") {
   if (!element) return;
+  if (evergreenMode() && (!price || !window.NBD_Commerce?.canBuy(price.sku))) {
+    element.textContent=price?.isAvailable===false?"This set is currently unavailable":['Loading price…','Enquire with Divya for pricing'].includes(emptyLabel)?"Check current price in set details":emptyLabel;
+    return;
+  }
   if (!cataloguePublicationFresh()) { element.textContent = "Price being refreshed — please ask Divya."; return; }
   const promo = price?.isPromoApplied && price.basePrice > price.effectivePrice;
   element.classList.toggle("festive-pricing", Boolean(promo));
@@ -212,6 +237,7 @@ function getCatalogDetail(sku) {
 }
 
 function getCatalogPrices() {
+  if (evergreenMode()) return Promise.resolve();
   if (window.NBD_PUBLICATION) {
     for (const product of window.NBD_PUBLICATION.products || []) if (product.isAvailable && cataloguePublicationFresh()) catalogPrices.set(product.sku, product);
     return Promise.resolve();
@@ -319,12 +345,12 @@ document.addEventListener("DOMContentLoaded", () => {
   initLuxuryCarousels();
   initShopFilters();
   initModals();
-  if (document.querySelector("[data-studio-hours]")) getLiveServiceCatalog();
+  if (document.querySelector("[data-studio-hours]") && !evergreenMode()) getLiveServiceCatalog();
   initScrollAnimations();
   initTrustFaq();
   initMomentCarousel();
   initProductPage();
-  if (window.NBD_PUBLICATION) {
+  if (window.NBD_PUBLICATION && !evergreenMode()) {
     const remaining=Date.parse(window.NBD_PUBLICATION.expiresAt)-Date.now();
     if(remaining<=0)expireCataloguePublication();else setTimeout(expireCataloguePublication,remaining);
   }
@@ -1206,6 +1232,7 @@ function initProductPage() {
 }
 
 function openProductModalFromCard(card, { fromDivv = false } = {}) {
+  if (evergreenMode()) window.NBD_SHOPPING_STARTED=true;
   const titleElem = card.querySelector("h3, h4");
   const descElem = card.querySelector(".product-description");
   const imgElem = card.querySelector("img");
@@ -1224,6 +1251,7 @@ function openProductModalFromCard(card, { fromDivv = false } = {}) {
     portrait: card.hasAttribute("data-photo-portrait"),
     sku,
     fromDivv,
+    verifyPrice: true,
   });
 }
 
@@ -1241,7 +1269,10 @@ function initProductGallery(modal, { title, imageSrc, imageAlt, designReference,
     current = index;
     const selected = images[index];
     image.alt = selected.alt;
-    if (selected.src) image.src = selected.src;
+    if (selected.src) {
+      image.removeAttribute('srcset');
+      if(window.NbdImage)window.NbdImage(image,selected.src);else image.src = selected.src;
+    }
     else image.removeAttribute("src");
     for (const [i, button] of [...controls.children].entries()) {
       button.setAttribute("aria-pressed", String(i === current));
@@ -1311,7 +1342,7 @@ function shortProductDescription(description) {
   return description.trim().split(/(?<=[.!?])\s+/)[0];
 }
 
-function openProductModal({ title, category, imageSrc, imageAlt, description, sku, designReference, portrait, fromDivv = false }) {
+function openProductModal({ title, category, imageSrc, imageAlt, description, sku, designReference, portrait, fromDivv = false, verifyPrice = false }) {
   const modal = document.getElementById("product-modal");
   if (!modal) return;
 
@@ -1333,6 +1364,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   const measurements = [...customBox.querySelectorAll("input")];
 
   const priceView = ++productPricingView;
+  modal.dataset.activeSku=sku||"";
   const isPage = Boolean(productPageSku);
   const draft = productFitDrafts.get(sku);
   let activeShape = draft?.shape || "Almond";
@@ -1367,6 +1399,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   measurements.forEach((input, i) => { input.value = draft?.measurements[i] || ""; });
 
   const renderGallery = initProductGallery(modal, { title, imageSrc, imageAlt, designReference, portrait });
+  if(evergreenMode()&&window.NBD_PUBLICATION.product?.sku===sku)renderGallery(window.NBD_PUBLICATION.product.images);
   const sizingInfo = {
     XS: [14, 11, 12, 10, 8],
     S: [15, 12, 13, 11, 8],
@@ -1430,11 +1463,11 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   syncFit();
 
   function updatePurchaseControls() {
-    addBagBtn.disabled = checkoutBtn.disabled = adding || checkingCommercial || Boolean(sku && !effectivePrice) || !cataloguePublicationFresh();
+    addBagBtn.disabled = checkoutBtn.disabled = adding || checkingCommercial || Boolean(sku && !effectivePrice) || !cataloguePublicationFresh(sku);
   }
 
   function applyPrice(product, fallback) {
-    const verified = validCatalogProduct(product) && product.isAvailable !== false;
+    const verified = validCatalogProduct(product) && product.isAvailable !== false && (!evergreenMode() || window.NBD_Commerce?.canBuy(sku));
     effectivePrice = verified ? formatCatalogPrice(product.effectivePrice) : null;
     priceEl.hidden = !sku;
     renderCatalogPrice(priceEl, verified ? product : null, fallback);
@@ -1448,7 +1481,25 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
 
   const price = catalogPrices.get(sku);
   applyPrice(price, sku && !price && window.NailsApi ? "Loading price…" : undefined);
-  if (sku && window.NailsApi) {
+  const checkPriceButton=modal.querySelector('#product-check-price');
+  if(checkPriceButton)checkPriceButton.disabled=false;
+  async function checkEvergreenPrice(){
+    if(!sku||!window.NailsApi||checkPriceButton?.disabled)return;
+    window.NBD_SHOPPING_STARTED=true;
+    if(checkPriceButton)checkPriceButton.disabled=true;
+    priceEl.textContent="Checking current price and availability…";
+    effectivePrice=null;updatePurchaseControls();
+    try {
+      const product=await window.NBD_Commerce.verify(sku,{force:true});
+      if(priceView!==productPricingView)return;
+      catalogPrices.set(sku,product);applyPrice(product);
+      window.NBD_Analytics?.track('product_view',{sku,category,price:effectivePrice||'Unavailable'});
+      variants=(product.variants||[]).filter(v=>shapePills.some(b=>b.dataset.shape===v.shape)&&lengthPills.some(b=>b.dataset.length===v.length));syncFit();
+    } catch(error){if(priceView===productPricingView)applyPrice(null,error.status===404?"This set is currently unavailable":"Couldn’t check the current price. Try again or ask Divya.");}
+    finally {if(priceView===productPricingView&&checkPriceButton){checkPriceButton.disabled=false;checkPriceButton.textContent="Check current price";}}
+  }
+  if(evergreenMode()&&checkPriceButton){checkPriceButton.onclick=checkEvergreenPrice;if(verifyPrice)checkEvergreenPrice();}
+  if (sku && window.NailsApi && !evergreenMode()) {
     getCatalogDetail(sku).then((product) => {
       if (priceView !== productPricingView) return;
       applyPrice(product);
@@ -1480,7 +1531,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
 
   actionBtn.onclick = () => {
     const fit = `${activeSize === "Custom" ? "Custom sizing" : `Size ${activeSize}`} (${activeShape}, ${activeLength})`;
-    window.open(CHECKOUT_CONFIG.getCheckoutUrl(title, category, effectivePrice, sku, fit), "_blank", "noopener,noreferrer");
+    window.open(CHECKOUT_CONFIG.getCheckoutUrl(title, category, cataloguePublicationFresh(sku)?effectivePrice:null, sku, fit), "_blank", "noopener,noreferrer");
   };
 
   function showFeedback(message) {
@@ -1490,10 +1541,15 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   }
 
   async function addProduct(continueToCheckout) {
-    if (adding || checkingCommercial || !effectivePrice || !window.NailsApi || !cataloguePublicationFresh()) return;
+    if (adding || checkingCommercial || !effectivePrice || !window.NailsApi || !cataloguePublicationFresh(sku)) return;
     checkingCommercial=true;updatePurchaseControls();
-    const permission=await checkCommercialPermission();checkingCommercial=false;
+    const before=effectivePrice;
+    const permission=await checkCommercialPermission(sku);checkingCommercial=false;
     if(priceView!==productPricingView)return;
+    if(evergreenMode()){
+      applyPrice(window.NBD_Commerce.peek(sku));
+      if(permission&&before!==effectivePrice){showFeedback("The price has changed. Review the current price, then add the set again.");return;}
+    }
     updatePurchaseControls();if(!permission)return;
     const custom = {};
     if (activeSize === "Custom") {
@@ -2012,6 +2068,7 @@ function closeCartDrawer() {
 }
 
 async function refreshCartBadge() {
+  if(evergreenMode()&&!window.NBD_SHOPPING_STARTED)return;
   if (!window.NailsApi) return;
   try {
     const res = await window.NailsApi.getCart();
@@ -3053,7 +3110,8 @@ function initDivvStylist() {
   const refreshRecommendationPrices = () => {
     const prices = bodyEl.querySelectorAll("[data-divv-price]");
     if (!prices.length) return;
-    getCatalogPrices().then(() => {
+    const ready=evergreenMode()?Promise.allSettled([...new Set([...prices].map(n=>n.dataset.divvPrice))].map(sku=>window.NBD_Commerce.verify(sku).then(p=>catalogPrices.set(sku,p)))):getCatalogPrices();
+    ready.then(() => {
       prices.forEach((price) => {
         renderCatalogPrice(price, catalogPrices.get(price.dataset.divvPrice));
       });
@@ -3795,13 +3853,21 @@ function initMobileLookbookCarousel() {
 }
 
 
+function initPublicContentEngines(){
+  if(!evergreenMode()){initReviewsEngine();initLookbookEngine();return;}
+  let started=false;
+  document.addEventListener('click',event=>{
+    if(started||!event.target.closest('#portfolio,#reviews,a[href*="#reviews"],a[href*="#portfolio"]'))return;
+    started=true;document.getElementById('load-studio-reviews')?.setAttribute('hidden','');
+    initReviewsEngine();initLookbookEngine();
+  },{capture:true});
+}
+
 if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", () => {
-    initReviewsEngine();
-    initLookbookEngine();
+    initPublicContentEngines();
   });
 } else {
-  initReviewsEngine();
-  initLookbookEngine();
+  initPublicContentEngines();
 }
 
