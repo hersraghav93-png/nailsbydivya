@@ -2,11 +2,11 @@
 // Orders, bookings, emails, payments and AI-provider writes are blocked.
 const {chromium}=require('../node_modules/playwright'),fs=require('node:fs'),assert=require('node:assert/strict');
 const base=process.env.PHASE3_URL||'https://seo-phase3-growth.nailsbydivya-staging.pages.dev',onlyServices=process.argv.includes('--services-only');
-const api='https://nailsbydivya-staging-api.onrender.com',dir='.cleanup-verification/phase3';
+const api='https://nailsbydivya-staging-api.onrender.com',dir=process.env.NBD_EVIDENCE_DIR||'.cleanup-verification/phase3';
 const money=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
 const result={base,prices:[],journeys:[],failures:[],orderSubmissions:0,bookingSubmissions:0,emailSubmissions:0,providerSubmissions:0};
 (async()=>{
- assert.match(base,/seo-phase3-growth\.nailsbydivya-staging\.pages\.dev/);
+ assert.match(base,/^https:\/\/(?:seo-phase3-growth|release-seo-candidate)\.nailsbydivya-staging\.pages\.dev$/);
  const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
  async function context(width,bag=false){const c=await browser.newContext({viewport:{width,height:1000}});await c.route('**/*',r=>{const q=r.request(),u=new URL(q.url());const allowed=bag&&u.origin===api&&((u.pathname==='/api/cart/items'&&q.method()==='POST')||(u.pathname==='/api/cart'&&q.method()==='DELETE'));return ['GET','HEAD','OPTIONS'].includes(q.method())||allowed?r.continue():r.abort('blockedbyclient');});return c;}
  try{

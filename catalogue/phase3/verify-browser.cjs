@@ -1,5 +1,5 @@
 const {chromium}=require('../node_modules/playwright'),fs=require('node:fs'),assert=require('node:assert/strict');
-const base=process.env.PHASE3_URL||'http://127.0.0.1:8788',dir='.cleanup-verification/phase3';
+const base=process.env.PHASE3_URL||'http://127.0.0.1:8788',dir=process.env.NBD_EVIDENCE_DIR||'.cleanup-verification/phase3';
 (async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true}),rows=[];
  try {for(const width of [320,360,390,430,768,1024,1440]){
   const c=await browser.newContext({viewport:{width,height:1000}}),p=await c.newPage(),backend=[],errors=[];p.on('pageerror',e=>errors.push(e.message));

@@ -1,8 +1,9 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {load} from 'cheerio';
-const base=process.env.PHASE3_URL||'http://127.0.0.1:8788',canonical='https://seo-phase3-growth.nailsbydivya-staging.pages.dev';
-const manifest=JSON.parse(await fs.readFile(new URL('../out/phase3/publication-manifest.json',import.meta.url))),rows=[];
+import {buildContext} from '../release/context.mjs';
+const context=buildContext(process.argv.slice(2)),base=process.env.PHASE3_URL||'http://127.0.0.1:8788',canonical=context.origin;
+const manifest=JSON.parse(await fs.readFile(new URL('../out/'+context.output+'/publication-manifest.json',import.meta.url))),rows=[];
 for(const route of Object.keys(manifest.pages)){
  const r=await fetch(base+route),body=await r.text(),$=load(body);assert.equal(r.status,200,route);assert.equal($('h1').length,1,route);
  assert.equal(new URL(r.url).pathname,route,'Canonical URL must not redirect: '+route);
@@ -21,5 +22,5 @@ for(const retired of ['electric-lavender','molten-chrome-ripple'])assert.equal((
 assert.equal((await fetch(base+'/products/does-not-exist/')).status,404);assert.equal((await fetch(base+'/no-such-page/')).status,404);
 for(const p of ['/index.html','/?set=WORK-002','/products/classic-micro-french'])assert.equal((await fetch(base+p,{redirect:'manual'})).status,308,p);
 const normal=await fetch(base+'/products/classic-micro-french/').then(r=>r.text());for(const ua of ['Googlebot','bingbot','OAI-SearchBot'])assert.equal(await fetch(base+'/products/classic-micro-french/',{headers:{'User-Agent':ua}}).then(r=>r.text()),normal);
-await fs.writeFile(new URL('../../.cleanup-verification/phase3/'+(base.includes('127.0.0.1')?'local':'hosted')+'-http.json',import.meta.url),JSON.stringify({base,pages:rows,products:20,guidePages:6,noCommercialInitialData:true,retired:410,unknown:404,crawlerParity:true},null,2));
+await fs.writeFile((process.env.NBD_EVIDENCE_DIR||'.cleanup-verification/phase3')+'/'+(base.includes('127.0.0.1')?'local':'hosted')+'-http.json',JSON.stringify({base,pages:rows,products:20,guidePages:6,noCommercialInitialData:true,retired:410,unknown:404,crawlerParity:true},null,2));
 console.log(JSON.stringify({pages:rows.length,products:20,guidePages:6,noCommercialInitialData:true,retired:410,unknown:404,crawlerParity:true}));

@@ -1,6 +1,7 @@
 // Static routing only. No request-time application, database or freshness fetch.
 export default {async fetch(request,env){
  const u=new URL(request.url),live=RELEASE.indexable&&u.hostname==='nailsbydivya.store';
+ if(typeof WITHDRAWN_ASSETS!=='undefined'&&WITHDRAWN_ASSETS.includes(u.pathname))return new Response('This image has been withdrawn',{status:410,headers:{'X-Robots-Tag':'noindex, nofollow','Cache-Control':'no-store'}});
  const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
  const privatePath=/^\/(account|admin)(?:\.html|\/|$)/.test(u.pathname);
  if(!live||privatePath)headers['X-Robots-Tag']='noindex, nofollow';
