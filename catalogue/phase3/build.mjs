@@ -127,14 +127,15 @@ await fs.writeFile(path.join(dist,'_redirects'),rewrites.join('\n')+'\n');
 const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.entries(pages).map(([p,m])=>`<url><loc>${origin+p}</loc><lastmod>${m.lastmod}</lastmod></url>`).join('')+'</urlset>';
 await fs.writeFile(path.join(dist,'sitemap.xml'),sitemap);
 const productionRobots='User-agent: *\nAllow: /\nDisallow: /account.html\nDisallow: /admin.html\nDisallow: /cart/\nDisallow: /checkout/\n\nSitemap: https://nailsbydivya.store/sitemap.xml\n';
-await fs.writeFile(path.join(dist,'robots.txt'),context.indexable?productionRobots:'User-agent: *\nDisallow: /\n');
+const previewRobots='User-agent: Googlebot\nAllow: /\nUser-agent: bingbot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: *\nDisallow: /\n';
+await fs.writeFile(path.join(dist,'robots.txt'),context.indexable?productionRobots:previewRobots);
 await fs.writeFile(path.join(dist,'404.html'),reading('/404.html','Page not found','This page could not be found.','Explore the current collection or find a studio guide.','<p><a href="/press-on-nails-india.html">Browse press-ons</a> · <a href="/guides/">Read the guides</a></p>',null,{sidebar:false}));
 await fs.writeFile(path.join(dist,'catalogue-public.json'),JSON.stringify({mode:'evergreen',products}));
 const manifest={mode:'evergreen',origin,contentRevision:hash(products),contentSourceCheckedAt:snapshot.verifiedAt,routes,pages,staging:!context.indexable,target:context.target,sourceMethod:method};
 await fs.writeFile(path.join(dist,'publication-manifest.json'),JSON.stringify(manifest,null,2));
 await fs.writeFile(path.join(dist,'_headers'),'/*\n'+(!context.indexable||context.protectedPreview?'  X-Robots-Tag: noindex, nofollow\n':'')+'  X-Content-Type-Options: nosniff\n/assets/generated/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/account.html\n  X-Robots-Tag: noindex, nofollow\n/admin.html\n  X-Robots-Tag: noindex, nofollow\n');
 await fs.writeFile(path.join(dist,'_routes.json'),JSON.stringify({version:1,include:['/','/index.html','/products/*','/guides','/guides/*','/collections/*','/about','/about/*','/lookbook','/lookbook/*','/robots.txt','/sitemap.xml','/publication-manifest.json',...['press-on-nails-india','nail-extensions','nail-art','account','admin'].flatMap(n=>['/'+n,'/'+n+'.html'])],exclude:['/assets/*']}));
-await fs.writeFile(path.join(dist,'_worker.js'),'const ROUTES='+JSON.stringify(routes)+';\nconst RELEASE='+JSON.stringify({indexable:context.indexable,robots:productionRobots})+';\n'+await fs.readFile(new URL('../release/router.mjs',import.meta.url),'utf8'));
+await fs.writeFile(path.join(dist,'_worker.js'),'const ROUTES='+JSON.stringify(routes)+';\nconst RELEASE='+JSON.stringify({indexable:context.indexable,robots:productionRobots,previewRobots})+';\n'+await fs.readFile(new URL('../release/router.mjs',import.meta.url),'utf8'));
 await fs.writeFile(path.join(root,'.cleanup-verification/phase3/assets.json'),JSON.stringify({rows:assets.rows,fonts:assets.fonts},null,2));
 await fs.writeFile(path.join(root,'.cleanup-verification/phase3/snapshot.json'),JSON.stringify(snapshot,null,2));
 try{await fs.rename(published,published+'-previous-'+Date.now());}catch(e){if(e.code!=='ENOENT')throw e;}
