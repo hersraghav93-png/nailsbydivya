@@ -1,0 +1,4 @@
+*.css text eol=lf
+*.json text eol=lf
+*-OFL.txt text eol=lf whitespace=-blank-at-eol
+*.woff2 binary
