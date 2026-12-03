@@ -1,0 +1,112 @@
+[
+  {
+    "sku": "CAS-004",
+    "slug": "molten-chrome-ripple",
+    "status": "retired"
+  },
+  {
+    "sku": "CAS-005",
+    "slug": "silver-petal",
+    "status": "published"
+  },
+  {
+    "sku": "CAS-007",
+    "slug": "celestial-opal-3d",
+    "status": "published"
+  },
+  {
+    "sku": "CAS-008",
+    "slug": "glazed-aura-chrome",
+    "status": "published"
+  },
+  {
+    "sku": "PAR-0010",
+    "slug": "starlight-metallic",
+    "status": "published"
+  },
+  {
+    "sku": "PAR-0011",
+    "slug": "leopard-french",
+    "status": "published"
+  },
+  {
+    "sku": "PAR-003",
+    "slug": "bordeaux-veil",
+    "status": "published"
+  },
+  {
+    "sku": "PAR-004",
+    "slug": "midnight-chrome",
+    "status": "published"
+  },
+  {
+    "sku": "PAR-008",
+    "slug": "crimson-glaze",
+    "status": "published"
+  },
+  {
+    "sku": "PAR-009",
+    "slug": "electric-lavender",
+    "status": "retired"
+  },
+  {
+    "sku": "WED-001",
+    "slug": "pearl-blossom",
+    "status": "published"
+  },
+  {
+    "sku": "WED-002",
+    "slug": "golden-empress",
+    "status": "published"
+  },
+  {
+    "sku": "WED-005",
+    "slug": "rosewood-bloom",
+    "status": "published"
+  },
+  {
+    "sku": "WED-006",
+    "slug": "blush-lace-symphony",
+    "status": "published"
+  },
+  {
+    "sku": "WED-007",
+    "slug": "champagne-aura",
+    "status": "published"
+  },
+  {
+    "sku": "WED-008",
+    "slug": "maharaja-velvet",
+    "status": "published"
+  },
+  {
+    "sku": "WED-009",
+    "slug": "ivory-diamond-veil",
+    "status": "published"
+  },
+  {
+    "sku": "WORK-002",
+    "slug": "classic-micro-french",
+    "status": "published"
+  },
+  {
+    "sku": "WORK-003",
+    "slug": "milky-almond-cloud",
+    "status": "published"
+  },
+  {
+    "sku": "WORK-004",
+    "slug": "velvet-pearl",
+    "status": "published"
+  },
+  {
+    "sku": "WORK-006",
+    "slug": "rose-quartz-polish",
+    "status": "published"
+  },
+  {
+    "sku": "WORK-007",
+    "slug": "soft-mauve-silk",
+    "status": "published"
+  }
+]

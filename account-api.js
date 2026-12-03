@@ -63,7 +63,7 @@
 
   async function requestPublicCatalogue(url) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12000);
+    const timeout = setTimeout(() => controller.abort(), window.NBD_PUBLICATION?.mode === 'evergreen' ? 45000 : 12000);
     try {
       const response = await fetch(url, { signal: controller.signal, cache: window.NBD_PUBLICATION?.mode === 'evergreen' ? 'no-store' : 'no-cache' });
       if (!response.ok) {
@@ -115,6 +115,7 @@
      * @returns {string}
      */
     getBaseUrl(hostnameOverride) {
+      if (typeof window !== 'undefined' && window.NBD_RELEASE_PREVIEW) throw new Error('Live commerce is disabled on this release preview.');
       if (!hostnameOverride && typeof window !== "undefined" && window.NAILS_CONFIG && window.NAILS_CONFIG.apiUrl) {
         return window.NAILS_CONFIG.apiUrl.replace(/\/+$/, "");
       }

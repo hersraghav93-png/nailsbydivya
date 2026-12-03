@@ -1483,14 +1483,14 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
   applyPrice(price, sku && !price && window.NailsApi ? "Loading price…" : undefined);
   const checkPriceButton=modal.querySelector('#product-check-price');
   if(checkPriceButton)checkPriceButton.disabled=false;
-  async function checkEvergreenPrice(){
+  async function checkEvergreenPrice({force=true}={}){
     if(!sku||!window.NailsApi||checkPriceButton?.disabled)return;
     window.NBD_SHOPPING_STARTED=true;
     if(checkPriceButton)checkPriceButton.disabled=true;
     priceEl.textContent="Checking current price and availability…";
     effectivePrice=null;updatePurchaseControls();
     try {
-      const product=await window.NBD_Commerce.verify(sku,{force:true});
+      const product=await window.NBD_Commerce.verify(sku,{force});
       if(priceView!==productPricingView)return;
       catalogPrices.set(sku,product);applyPrice(product);
       window.NBD_Analytics?.track('product_view',{sku,category,price:effectivePrice||'Unavailable'});
@@ -1498,7 +1498,7 @@ function openProductModal({ title, category, imageSrc, imageAlt, description, sk
     } catch(error){if(priceView===productPricingView)applyPrice(null,error.status===404?"This set is currently unavailable":"Couldn’t check the current price. Try again or ask Divya.");}
     finally {if(priceView===productPricingView&&checkPriceButton){checkPriceButton.disabled=false;checkPriceButton.textContent="Check current price";}}
   }
-  if(evergreenMode()&&checkPriceButton){checkPriceButton.onclick=checkEvergreenPrice;if(verifyPrice)checkEvergreenPrice();}
+  if(evergreenMode()&&checkPriceButton){checkPriceButton.onclick=checkEvergreenPrice;if(verifyPrice)checkEvergreenPrice({force:false});}
   if (sku && window.NailsApi && !evergreenMode()) {
     getCatalogDetail(sku).then((product) => {
       if (priceView !== productPricingView) return;
@@ -2068,7 +2068,7 @@ function closeCartDrawer() {
 }
 
 async function refreshCartBadge() {
-  if(evergreenMode()&&!window.NBD_SHOPPING_STARTED)return;
+  if(evergreenMode()&&!window.NBD_SHOPPING_STARTED&&!window.NailsApi?.getCartSessionToken?.()&&!window.NailsApi?.getBuyerId?.())return;
   if (!window.NailsApi) return;
   try {
     const res = await window.NailsApi.getCart();

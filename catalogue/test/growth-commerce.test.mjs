@@ -26,3 +26,7 @@ test('unavailable, malformed, missing and failed product responses never enable 
  }
  const s=setup(async()=>{throw Object.assign(Error('not found'),{status:404});});await assert.rejects(()=>s.cache.verify('WORK-002'));assert.equal(s.cache.canBuy('WORK-002'),false);
 });
+test('a genuine slow connection can finish without extending the one-hour cache, but an over-limit reply cannot restore buying',async()=>{
+ let slow;const a=setup(()=>new Promise(r=>slow=r));const pending=a.cache.verify('WORK-002');await Promise.resolve();a.setTime(26000);slow(product());await pending;assert.equal(a.cache.canBuy('WORK-002'),true);a.setTime(3626000);assert.equal(a.cache.canBuy('WORK-002'),false);
+ let late;const b=setup(()=>new Promise(r=>late=r));const stale=b.cache.verify('WORK-002');await Promise.resolve();b.setTime(47000);late(product());await assert.rejects(()=>stale,/timed out/);assert.equal(b.cache.canBuy('WORK-002'),false);
+});

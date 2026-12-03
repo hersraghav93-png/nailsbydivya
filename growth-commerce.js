@@ -22,7 +22,7 @@
    const s=state(sku),cached=peek(sku);if(!force&&cached)return Promise.resolve(cached);if(s.pending)return s.pending;
    const generation=++s.generation,start=now();s.record=null;
    const pending=Promise.resolve().then(()=>fetchProduct(sku)).then(p=>{
-    if(generation!==s.generation||now()-start>15000||now()<start)throw Error('Price verification superseded or timed out');
+    if(generation!==s.generation||now()-start>45000||now()<start)throw Error('Price verification superseded or timed out');
     if(p?.sku!==sku||typeof p.isAvailable!=='boolean'||typeof p.isPromoApplied!=='boolean'||!Number.isFinite(p.basePrice)||!Number.isFinite(p.effectivePrice)||p.basePrice<=0||p.effectivePrice<=0||p.effectivePrice>p.basePrice||p.isPromoApplied!==(p.effectivePrice<p.basePrice))throw Error('Invalid catalogue response');
     const record={product:p,verifiedAt:now(),expiresAt:now()+maxAge};s.record=record;
     schedule(()=>{if(s.record===record)invalidate(sku);},maxAge);

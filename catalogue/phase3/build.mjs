@@ -6,18 +6,15 @@ import {generate} from '../render.mjs';
 import {validateSnapshot,hash} from '../model.mjs';
 import {prepareAssets} from './assets.mjs';
 import {guides,collections,guideBody} from './content.mjs';
-const root=path.resolve(fileURLToPath(new URL('../../',import.meta.url))),published=path.join(root,'catalogue/out/phase3'),dist=path.join(root,'catalogue/out/phase3-build-'+Date.now());
-const origin='https://seo-phase3-growth.nailsbydivya-staging.pages.dev';
+import {buildContext,loadBuildInputs} from '../release/context.mjs';
+const context=buildContext(process.argv.slice(2)),root=path.resolve(fileURLToPath(new URL('../../',import.meta.url))),published=path.join(root,'catalogue/out',context.output),dist=published+'-build-'+Date.now();
+const origin=context.origin;
 await fs.mkdir(dist,{recursive:true});
 let previous={};try{previous=JSON.parse(await fs.readFile(path.join(published,'publication-manifest.json'),'utf8'));}catch{}
-const response=await fetch('https://nailsbydivya-staging-api.onrender.com/api/products/publication',{cache:'no-store',signal:AbortSignal.timeout(90000)});
-if(!response.ok)throw Error('Authoritative catalogue HTTP '+response.status+': keep last valid publication');
-const snapshot=validateSnapshot(await response.json()),policy=JSON.parse(await fs.readFile(path.join(root,'catalogue/policy.json'),'utf8'));
-if(snapshot.products.length!==20)throw Error('Active identity count changed: review catalogue delta before publication');
+const {snapshot,policy,firebase,registry,method}=await loadBuildInputs(context,root,process.argv.slice(2));
+previous.routes={...Object.fromEntries(registry.map(r=>[r.sku,r])),...(previous.routes||{})};
 const files={};for(const f of await fs.readdir(root))if(/\.(html|css|js)$/.test(f)&&!f.startsWith('test-')&&!f.startsWith('firebase-config.'))files[f]=await fs.readFile(path.join(root,f),'utf8');
-// Reuse the existing canonical staging site's public SDK configuration verbatim.
-const config=await fetch('https://nailsbydivya-staging.pages.dev/firebase-config.js');if(!config.ok)throw Error('Existing staging configuration unavailable');
-files['firebase-config.js']=await config.text();if(!files['firebase-config.js'].includes('nails-by-divya-staging'))throw Error('Wrong staging SDK configuration');
+files['firebase-config.js']=firebase;
 const template=files['index.html'],base=generate(snapshot,{template,files,policy,previous,origin,staging:true});
 const $home=load(template),sizeTable='<div class="reading-table-wrap">'+$home('#sizing-guide table').toString()+'</div>';
 const safeProduct=p=>Object.fromEntries(['sku','slug','name','description','categoryId','categoryName','craftsmanshipDetails','images'].map(k=>[k,p[k]]));
@@ -79,7 +76,8 @@ for(const route of ['/press-on-nails-india.html','/nail-extensions.html','/nail-
 }
 const pages={},rewrites=[];
 function transform(html,route){
- const $=load(html);$('base').remove();$('head').prepend('<base href="/">');$('meta[name="robots"]').remove();$('head').append('<meta name="robots" content="noindex, nofollow">');
+ const $=load(html);$('base').remove();$('head').prepend('<base href="/">');$('meta[name="robots"]').remove();$('head').append('<meta name="robots" content="'+(context.indexable&&!['/account.html','/admin.html'].includes(route)?'index, follow, max-image-preview:large':'noindex, nofollow')+'">');
+ if(context.target!=='phase3')$('head').prepend('<script>window.NBD_RELEASE='+JSON.stringify({production:context.production})+';</script><script src="/release-guard.js"></script>');
  $('link[rel=stylesheet][href*="fonts.googleapis.com"],link[rel=preconnect][href*="fonts."]').remove();$('head').append('<link rel="stylesheet" href="'+assets.fontStylesheet+'"><link rel="stylesheet" href="/growth.css"><script defer src="/growth-referral.js"></script>');
   for(const f of assets.fonts.filter(f=>f.subset==='latin'&&f.style==='normal'))$('head').append($('<link>').attr({rel:'preload',as:'font',href:'/'+f.file,type:'font/woff2',crossorigin:''}));
  $('link[rel=canonical]').attr('href',origin+route);$('meta[property="og:url"]').attr('content',origin+route);
@@ -128,14 +126,15 @@ for(const[source,a]of Object.entries(assets.map))if(a.full&&('/'+source)!==a.ful
 await fs.writeFile(path.join(dist,'_redirects'),rewrites.join('\n')+'\n');
 const sitemap='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Object.entries(pages).map(([p,m])=>`<url><loc>${origin+p}</loc><lastmod>${m.lastmod}</lastmod></url>`).join('')+'</urlset>';
 await fs.writeFile(path.join(dist,'sitemap.xml'),sitemap);
-await fs.writeFile(path.join(dist,'robots.txt'),'User-agent: Googlebot\nAllow: /\nUser-agent: bingbot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: *\nDisallow: /\n');
+const productionRobots='User-agent: *\nAllow: /\nDisallow: /account.html\nDisallow: /admin.html\nDisallow: /cart/\nDisallow: /checkout/\n\nSitemap: https://nailsbydivya.store/sitemap.xml\n';
+await fs.writeFile(path.join(dist,'robots.txt'),context.indexable?productionRobots:'User-agent: *\nDisallow: /\n');
 await fs.writeFile(path.join(dist,'404.html'),reading('/404.html','Page not found','This page could not be found.','Explore the current collection or find a studio guide.','<p><a href="/press-on-nails-india.html">Browse press-ons</a> · <a href="/guides/">Read the guides</a></p>',null,{sidebar:false}));
 await fs.writeFile(path.join(dist,'catalogue-public.json'),JSON.stringify({mode:'evergreen',products}));
-const manifest={mode:'evergreen',origin,contentRevision:hash(products),contentSourceCheckedAt:snapshot.verifiedAt,routes,pages,staging:true};
+const manifest={mode:'evergreen',origin,contentRevision:hash(products),contentSourceCheckedAt:snapshot.verifiedAt,routes,pages,staging:!context.indexable,target:context.target,sourceMethod:method};
 await fs.writeFile(path.join(dist,'publication-manifest.json'),JSON.stringify(manifest,null,2));
-await fs.writeFile(path.join(dist,'_headers'),'/*\n  X-Robots-Tag: noindex, nofollow\n  X-Content-Type-Options: nosniff\n/assets/generated/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n');
-await fs.writeFile(path.join(dist,'_routes.json'),JSON.stringify({version:1,include:['/','/index.html','/products/*',...['press-on-nails-india','nail-extensions','nail-art','account','admin'].flatMap(n=>['/'+n,'/'+n+'.html'])],exclude:['/assets/*']}));
-await fs.writeFile(path.join(dist,'_worker.js'),'const ROUTES='+JSON.stringify(routes)+';\n'+await fs.readFile(new URL('./router.mjs',import.meta.url),'utf8'));
+await fs.writeFile(path.join(dist,'_headers'),'/*\n'+(!context.indexable||context.protectedPreview?'  X-Robots-Tag: noindex, nofollow\n':'')+'  X-Content-Type-Options: nosniff\n/assets/generated/*\n  Cache-Control: public, max-age=31536000, immutable\n/assets/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n/account.html\n  X-Robots-Tag: noindex, nofollow\n/admin.html\n  X-Robots-Tag: noindex, nofollow\n');
+await fs.writeFile(path.join(dist,'_routes.json'),JSON.stringify({version:1,include:['/','/index.html','/products/*','/guides','/guides/*','/collections/*','/about','/about/*','/lookbook','/lookbook/*','/robots.txt','/sitemap.xml','/publication-manifest.json',...['press-on-nails-india','nail-extensions','nail-art','account','admin'].flatMap(n=>['/'+n,'/'+n+'.html'])],exclude:['/assets/*']}));
+await fs.writeFile(path.join(dist,'_worker.js'),'const ROUTES='+JSON.stringify(routes)+';\nconst RELEASE='+JSON.stringify({indexable:context.indexable,robots:productionRobots})+';\n'+await fs.readFile(new URL('../release/router.mjs',import.meta.url),'utf8'));
 await fs.writeFile(path.join(root,'.cleanup-verification/phase3/assets.json'),JSON.stringify({rows:assets.rows,fonts:assets.fonts},null,2));
 await fs.writeFile(path.join(root,'.cleanup-verification/phase3/snapshot.json'),JSON.stringify(snapshot,null,2));
 try{await fs.rename(published,published+'-previous-'+Date.now());}catch(e){if(e.code!=='ENOENT')throw e;}

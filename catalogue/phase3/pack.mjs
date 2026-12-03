@@ -4,7 +4,8 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import {gzipSync} from 'node:zlib';
 import {createBLAKE3} from 'hash-wasm';
-const dir='catalogue/out/phase3',output='.cleanup-verification/phase3/upload';await fs.mkdir(output,{recursive:true});
+import {buildContext} from '../release/context.mjs';
+const context=buildContext(process.argv.slice(2)),dir='catalogue/out/'+context.output,output=context.target==='phase3'?'.cleanup-verification/phase3/upload':'.cleanup-verification/release/upload-'+context.target;await fs.mkdir(output,{recursive:true});
 const types={html:'text/html',css:'text/css',js:'application/javascript',json:'application/json',xml:'application/xml',txt:'text/plain',png:'image/png',webp:'image/webp',woff2:'font/woff2',svg:'image/svg+xml',ico:'image/x-icon'};
 const special=['_worker.js','_routes.json','_headers','_redirects'],manifest={},files=[],hasher=await createBLAKE3();
 async function walk(relative=''){for(const entry of await fs.readdir(path.join(dir,relative),{withFileTypes:true})){
