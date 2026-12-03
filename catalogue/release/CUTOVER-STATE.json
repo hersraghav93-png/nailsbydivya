@@ -30,31 +30,67 @@
     "billingChanges": false
   },
   "auth": {
-    "approvedAliasesDesignated": true,
-    "initialMessagesRequested": {
-      "customerA": 1,
-      "customerB": 0
+    "acceptance": "COMPLETE WITH OWNER ASSISTANCE AND DIRECT REPLACEMENT-B CHECKS",
+    "customerA": {
+      "ownerAssistedReported": [
+        "delivery and sign-in",
+        "session restoration",
+        "guest bag retained",
+        "logout",
+        "history empty",
+        "bag cleared"
+      ],
+      "databaseCorroborated": true
     },
-    "customerARequestStatus": 200,
-    "deliveryConfirmed": false,
-    "hostedSignIn": false,
-    "distinctHostedIdsConfirmed": false,
-    "sourceRetainsPlusSuffix": true,
-    "connectorTestAccountExposed": false,
-    "controlledInboxAuthenticated": false,
-    "guestBag": {
-      "passed": true,
-      "items": 1,
-      "sku": "WORK-002",
-      "reloadCountRestored": true,
-      "bagCleared": true,
-      "initialHarnessMethodMismatchCorrected": true
+    "originalCustomerB": {
+      "ownerReportedPassed": true,
+      "databaseNotCorroborated": true,
+      "replacedByOwnerAuthorization": true
     },
-    "signedInRestoration": "NOT TESTED",
-    "logout": "NOT TESTED",
-    "switching": "NOT TESTED",
-    "orderHistoryIsolation": "NOT TESTED",
-    "tokensCommitted": false
+    "replacementB": {
+      "connection": "Primary",
+      "aliasSuffix": "+nbdlaunchb20261204",
+      "freshBeforeTesting": true,
+      "deliveryVerifiedInAuthorizedMailbox": true,
+      "authenticationEmails": 2,
+      "secondEmailReason": "Browser harness reset during explicit logout-confirmation check",
+      "serverIdentityVerified": true,
+      "apiOrigin": "https://nailsbydivya-staging-api.onrender.com",
+      "firebaseProject": "nails-by-divya-staging",
+      "restorationAfterReload": true,
+      "restorationInNewTab": true,
+      "ownBagPersistence": true,
+      "noPriorAItems": true,
+      "foreignActualACart": {
+        "status": 404,
+        "code": "CART_NOT_FOUND"
+      },
+      "logoutConfirmed": true,
+      "otherTabSignedOut": true,
+      "unauthenticatedHistoryStatus": 401,
+      "guestBagAfterLogout": 0,
+      "staysSignedOutAfterReload": true,
+      "ownedBagCleared": true
+    },
+    "database": {
+      "project": "bitter-dream-68885275",
+      "branch": "br-rough-bird-bimscaq5",
+      "database": "nailsbydivya_staging",
+      "identities": 2,
+      "distinctCustomerIds": 2,
+      "distinctFirebaseIds": 2,
+      "verified": 2,
+      "testOrders": 0,
+      "ownedBagItemsRemaining": 0,
+      "checkedAt": "2026-12-03T20:20:46.230Z"
+    },
+    "evidenceLimits": [
+      "Customer A and manual switching checks are owner-assisted reports, not fully automated",
+      "No live foreign order was created; empty histories and unauthenticated denial checked; existing disposable ownership regressions retained"
+    ],
+    "secretsPrinted": false,
+    "magicLinksCommitted": false,
+    "googleSecurityBypassed": false
   },
   "divvAdditionalAuthorizedRetest": {
     "base": "https://nailsbydivya.store",
@@ -110,7 +146,9 @@
     "backup": null,
     "routineHours": 24,
     "urgentMinutes": 15,
-    "immediateServerRetirement": true
+    "immediateServerRetirement": true,
+    "divvLimitationAccepted": true,
+    "singleOperatorLimitationAccepted": true
   },
-  "verdict": "CUTOVER ON HOLD: HOSTED AUTHENTICATION ACCESS/ACCEPTANCE UNRESOLVED"
+  "verdict": "READY FOR FINAL CUTOVER AUTHORIZATION; CONTENT CONFIRMATION REQUIRED"
 }

@@ -1,5 +1,7 @@
 # One final release decision — prepared 3 December 2026
 
+**Final master prompt supersedes the old approval list:** Divv unavailability, the single-operator limitation, operating targets, evergreen architecture and intended Free hosting are accepted. Do not ask for those approvals again. Owner-assisted authentication results and independent corroboration are distinguished in CUTOVER-PACKAGE.md. Hosted authentication has since completed with the authorized replacement B and two independently corroborated identities; see CUTOVER-PACKAGE.md. Only supported-content confirmation and the consolidated final cutover authorization remain.
+
 **Current package:** [CUTOVER-PACKAGE.md](CUTOVER-PACKAGE.md) records the authorized Free zone/project preparation, actual assigned nameservers, exact DNS delta, designated test identities/access limitation and additional failed provider retest. No resource preparation approval is outstanding; live cutover approval remains withheld.
 
 **4 December update:** the owner approved the evergreen architecture, intended Pages Free hosting, 24-hour/15-minute manual targets and Raghav as primary operator. Authentication test deliveries and a bounded production Divv consultation were authorized. Namecheap was inspected read-only; production Divv returned upstream503. The current remaining actions and evidence are in [FINAL-ACCEPTANCE.md](FINAL-ACCEPTANCE.md); it supersedes the pending-approval wording below. Final content, backup operator and cutover remain unapproved.

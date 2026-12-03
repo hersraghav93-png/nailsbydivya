@@ -1,6 +1,6 @@
 # Phase 4 release and owner publication runbook
 
-Owner-gate update, 4 December: [FINAL-ACCEPTANCE.md](FINAL-ACCEPTANCE.md). Raghav is primary operator, the 24-hour routine and 15-minute urgent targets are approved, and a backup is still required. Hosted sign-in awaits designated test addresses/inbox access; the production Divv baseline failed upstream503. Runtime and deployment commands below are unchanged.
+Current owner decisions: Raghav is primary operator; no backup is designated and that limitation is accepted. The 24-hour routine and 15-minute urgent targets, immediate server retirement, evergreen commercial architecture and Pages Free hosting are approved. Existing Divv provider unavailability is explicitly accepted for release; make no further provider calls during launch. Hosted authentication is being completed through owner-assisted regular Chrome, without Google security bypasses. Preserve the distinction between owner-reported checks and independent corroboration. Final content confirmation and cutover authorization remain separate.
 
 **Preparation only. Production execution requires separate explicit approval.** The isolated branch is `release/seo-launch` in both repositories. No Phase 2 polling, coordinator lookup, new scheduler or database is used.
 
@@ -45,7 +45,7 @@ node catalogue/release/verify-artifact.mjs --target production
 node catalogue/phase3/pack.mjs --target production
 ```
 
-4. Only after project/zone permission, create the Free production Pages project with the reviewed production branch designation, bind apex and www, and publish the reviewed `release-production` artifact. CLI command after authenticated account/project checks:
+4. After explicit cutover authorization, publish the reviewed `release-production` artifact to the already prepared Free project. Keep its pages.dev hostname and immutable previews noindex. CLI command after authenticated account/project checks:
 
 ```powershell
 & .\catalogue\node_modules\.bin\wrangler.cmd pages deploy .\catalogue\out\release-production --project-name nailsbydivya-production --branch main
@@ -53,7 +53,7 @@ node catalogue/phase3/pack.mjs --target production
 
 `nailsbydivya-production` was provisioned under the owner's 4 December preparation authorization; its actual hostname is `nailsbydivya-production.pages.dev`, with no deployment yet. See CUTOVER-PACKAGE.md for the pending Free zone, assigned nameservers and exact final DNS delta. All `pages.dev` previews remain noindex; only canonical apex public documents become indexable. No auto-deploy pipeline, paid plan or five-minute polling is introduced.
 
-5. Execute only the separately reviewed [DNS/mail change set](DNS-CHANGESET.md). Do not assume the website's successful upload proves mail/TLS readiness. Verify live production (not just preview): all 36 pages/sitemap, public indexability, private noindex, old query redirects, both retired products, unknown404, imagery, genuine price verification, sizing, bag/review, authorized synthetic sign-in and Divv. Do not place real orders, bookings or payments.
+5. Separate delegation from the web switch: with GitHub web records still intact, change Namecheap delegation to the assigned Cloudflare nameservers only after authorization. Verify actual authoritative activation and unchanged Resend/staging dependencies. Then bind apex/www to Pages and apply only the reviewed web CNAME changes; confirm real TLS/routing, not merely dashboard acceptance. If certificate or domain prerequisites require a different ordering, document the smallest necessary variation. Verify all 36 live canonical pages/sitemap, public indexability, private/preview noindex, redirects/404/410, imagery, prices, sizing, bag/review and booking entry points. Do not make live Divv calls or place transactions. Production synthetic authentication requires its own narrowly scoped identity approval; staging-only identities are not implicitly authorized in production.
 
 Failure triggers: wrong API/Firebase, public noindex, broken TLS/mail, incorrect canonical/status, retired product purchasable, price inconsistency, customer isolation failure, or material application regression. Stop cutover or restore web routing to GitHub as documented. Later Pages rollback may use a verified old deployment only after checking it cannot revive withdrawn identities or private assets. Keep local last-good artifacts: provider retention is not permanent.
 
