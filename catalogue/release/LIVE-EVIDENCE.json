@@ -1,0 +1,860 @@
+{
+  "recordedAt": "2026-12-04T00:02:17.575Z",
+  "source": {
+    "at": "2026-12-03T23:40:50.164Z",
+    "authorization": "Final production cutover explicitly authorized 4 December 2026 IST",
+    "frontend": {
+      "source": "dcf3961b42c065fc985a6e88b97464fa2d8648fd",
+      "runtime": "2ccf379b6211b52351421749dbf33479c00a04ca",
+      "contentRevision": "c4698201d2a57de82dbd2e3d0095cb5e2876332f47cb97c5565424003b8eeaa4",
+      "contentMatchedApproved": true,
+      "atomicExport": true,
+      "pages": 36,
+      "manifestSHA256": "403a0875ee0ea564f31e7a515827c2714911daa696076f72ad526a547145823f",
+      "deployment": "0630d2e9-a43a-4e47-ac79-028862c8a049"
+    },
+    "backend": {
+      "source": "717e3fd395654e598b44260bf0908f1c661dabd1",
+      "deployment": "dep-dc8vjtuc6qcc73a6o190",
+      "status": "live",
+      "previousRuntime": "eafdce726dd8f252532905fb6dbeb78c68b49452",
+      "rollbackDeployment": "dep-dc4rcn6i0phs73bbc59g"
+    },
+    "githubFallback": {
+      "frontendMain": "f6bd7849a985642ed1bf136d04038aaf94248b08",
+      "sourcePreserved": true,
+      "cnameAndNojekyllPreserved": true
+    },
+    "dns": {
+      "registryNameservers": [
+        "collins.ns.cloudflare.com",
+        "randy.ns.cloudflare.com"
+      ],
+      "zone": "18ae09877ebe8bf744bce56f27d69605",
+      "status": "active",
+      "preparedRecords": 17,
+      "allMatched": true,
+      "webStillGithub": false,
+      "finalRecords": 14
+    },
+    "migrations": 0,
+    "seeds": 0,
+    "geminiCalls": 0,
+    "paidResources": 0
+  },
+  "liveUrl": "https://nailsbydivya.store/",
+  "http": {
+    "base": "https://nailsbydivya.store",
+    "pages": [
+      {
+        "route": "/products/silver-petal/",
+        "status": 200,
+        "h1": "Silver Petal",
+        "title": "Silver Petal Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/celestial-opal-3d/",
+        "status": 200,
+        "h1": "Celestial Opal 3D",
+        "title": "Celestial Opal 3D Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/glazed-aura-chrome/",
+        "status": 200,
+        "h1": "Glazed Aura Chrome",
+        "title": "Glazed Aura Chrome Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/starlight-metallic/",
+        "status": 200,
+        "h1": "Starlight Metallic",
+        "title": "Starlight Metallic Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/leopard-french/",
+        "status": 200,
+        "h1": "Leopard French",
+        "title": "Leopard French Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/bordeaux-veil/",
+        "status": 200,
+        "h1": "Bordeaux Veil",
+        "title": "Bordeaux Veil Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/midnight-chrome/",
+        "status": 200,
+        "h1": "Midnight Chrome",
+        "title": "Midnight Chrome Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/crimson-glaze/",
+        "status": 200,
+        "h1": "Crimson Glaze",
+        "title": "Crimson Glaze Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/pearl-blossom/",
+        "status": 200,
+        "h1": "Pearl Blossom",
+        "title": "Pearl Blossom Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/golden-empress/",
+        "status": 200,
+        "h1": "Golden Empress",
+        "title": "Golden Empress Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/rosewood-bloom/",
+        "status": 200,
+        "h1": "Rosewood Bloom",
+        "title": "Rosewood Bloom Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/blush-lace-symphony/",
+        "status": 200,
+        "h1": "Blush Lace Symphony",
+        "title": "Blush Lace Symphony Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/champagne-aura/",
+        "status": 200,
+        "h1": "Champagne Aura",
+        "title": "Champagne Aura Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/maharaja-velvet/",
+        "status": 200,
+        "h1": "Maharaja Velvet",
+        "title": "Maharaja Velvet Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/ivory-diamond-veil/",
+        "status": 200,
+        "h1": "Ivory Diamond Veil",
+        "title": "Ivory Diamond Veil Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/classic-micro-french/",
+        "status": 200,
+        "h1": "Classic Micro French",
+        "title": "Classic Micro French Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/milky-almond-cloud/",
+        "status": 200,
+        "h1": "Milky Almond Cloud",
+        "title": "Milky Almond Cloud Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/velvet-pearl/",
+        "status": 200,
+        "h1": "Velvet Pearl",
+        "title": "Velvet Pearl Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/rose-quartz-polish/",
+        "status": 200,
+        "h1": "Rose Quartz Polish",
+        "title": "Rose Quartz Polish Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/products/soft-mauve-silk/",
+        "status": 200,
+        "h1": "Soft Mauve Silk",
+        "title": "Soft Mauve Silk Press-On Nails | Nails by Divya",
+        "schemas": [
+          "Product",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/",
+        "status": 200,
+        "h1": "Nails by Divya",
+        "title": "Nails by Divya | At-Home Nail Artist Delhi NCR & Press-Ons",
+        "schemas": [
+          "graph"
+        ]
+      },
+      {
+        "route": "/nail-art.html",
+        "status": 200,
+        "h1": "Custom Nail Art",
+        "title": "Custom Nail Art at Home in Delhi NCR | Nails by Divya",
+        "schemas": [
+          "Service"
+        ]
+      },
+      {
+        "route": "/nail-extensions.html",
+        "status": 200,
+        "h1": "At-Home Nail Extensions",
+        "title": "At-Home Nail Extensions Delhi NCR | Nails by Divya",
+        "schemas": [
+          "Service"
+        ]
+      },
+      {
+        "route": "/press-on-nails-india.html",
+        "status": 200,
+        "h1": "Handmade Press-On Nails",
+        "title": "Handmade Press-On Nails India | Custom Sizing | Nails by Divya",
+        "schemas": [
+          "CollectionPage"
+        ]
+      },
+      {
+        "route": "/guides/measure-press-on-nails/",
+        "status": 200,
+        "h1": "How to Measure Nails for Custom Press-Ons",
+        "title": "How to Measure Nails for Custom Press-Ons | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/choose-nail-shape-length-size/",
+        "status": 200,
+        "h1": "Choose Your Nail Shape, Length and Size",
+        "title": "Choose Your Nail Shape, Length and Size | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/prepare-and-apply-press-ons/",
+        "status": 200,
+        "h1": "Prepare and Apply Your Handmade Press-Ons",
+        "title": "Prepare and Apply Your Handmade Press-Ons | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/care-and-remove-press-ons/",
+        "status": 200,
+        "h1": "Care for Your Press-Ons and Plan Their Removal",
+        "title": "Care for Your Press-Ons and Plan Their Removal | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/press-ons-versus-extensions/",
+        "status": 200,
+        "h1": "Press-On Nails or At-Home Extensions?",
+        "title": "Press-On Nails or At-Home Extensions? | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/ordering-and-appointments/",
+        "status": 200,
+        "h1": "How Press-On Orders and At-Home Appointments Work",
+        "title": "How Press-On Orders and At-Home Appointments Work | Nails by Divya",
+        "schemas": [
+          "Article",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/guides/",
+        "status": 200,
+        "h1": "A little guidance for your next set",
+        "title": "A little guidance for your next set | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/collections/everyday-press-ons/",
+        "status": 200,
+        "h1": "Everyday & Office Press-Ons",
+        "title": "Everyday & Office Press-Ons | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/collections/bridal-press-ons/",
+        "status": 200,
+        "h1": "Bridal & Wedding Press-Ons",
+        "title": "Bridal & Wedding Press-Ons | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/collections/party-press-ons/",
+        "status": 200,
+        "h1": "Party & Occasion Press-Ons",
+        "title": "Party & Occasion Press-Ons | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/about/",
+        "status": 200,
+        "h1": "Nail art with a personal touch",
+        "title": "Nail art with a personal touch | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      },
+      {
+        "route": "/lookbook/",
+        "status": 200,
+        "h1": "From Divya’s lookbook",
+        "title": "From Divya’s lookbook | Nails by Divya",
+        "schemas": [
+          "WebPage",
+          "BreadcrumbList"
+        ]
+      }
+    ],
+    "products": 20,
+    "guidePages": 6,
+    "noCommercialInitialData": true,
+    "retired": 410,
+    "unknown": 404,
+    "crawlerParity": true
+  },
+  "responsive": [
+    {
+      "width": 320,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 360,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 430,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "brokenImages": false,
+      "initialBackendRequests": 0,
+      "errors": []
+    }
+  ],
+  "shopping": {
+    "base": "https://nailsbydivya.store",
+    "prices": [
+      {
+        "sku": "CAS-005",
+        "name": "Silver Petal",
+        "basePrice": 799,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹799\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "CAS-007",
+        "name": "Celestial Opal 3D",
+        "basePrice": 1199,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,199\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "CAS-008",
+        "name": "Glazed Aura Chrome",
+        "basePrice": 1199,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,199\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "PAR-0010",
+        "name": "Starlight Metallic",
+        "basePrice": 1299,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,299\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "PAR-0011",
+        "name": "Leopard French",
+        "basePrice": 799,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹799\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "PAR-003",
+        "name": "Bordeaux Veil",
+        "basePrice": 1299,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,299\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "PAR-004",
+        "name": "Midnight Chrome",
+        "basePrice": 1299,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,299\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "PAR-008",
+        "name": "Crimson Glaze",
+        "basePrice": 999,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹999\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WED-001",
+        "name": "Pearl Blossom",
+        "basePrice": 999,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹999\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WED-002",
+        "name": "Golden Empress",
+        "basePrice": 799,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹799\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WED-005",
+        "name": "Rosewood Bloom",
+        "basePrice": 999,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹999\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WED-006",
+        "name": "Blush Lace Symphony",
+        "basePrice": 1399,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,399\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WED-007",
+        "name": "Champagne Aura",
+        "basePrice": 1299,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,299\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WED-008",
+        "name": "Maharaja Velvet",
+        "basePrice": 699,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹699\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WED-009",
+        "name": "Ivory Diamond Veil",
+        "basePrice": 1399,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,399\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WORK-002",
+        "name": "Classic Micro French",
+        "basePrice": 1099,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,099\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WORK-003",
+        "name": "Milky Almond Cloud",
+        "basePrice": 799,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹799\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WORK-004",
+        "name": "Velvet Pearl",
+        "basePrice": 999,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹999\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WORK-006",
+        "name": "Rose Quartz Polish",
+        "basePrice": 1199,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,199\n₹599\nOFFER PRICE"
+      },
+      {
+        "sku": "WORK-007",
+        "name": "Soft Mauve Silk",
+        "basePrice": 1299,
+        "effectivePrice": 599,
+        "promo": true,
+        "display": "₹1,299\n₹599\nOFFER PRICE"
+      }
+    ],
+    "journeys": [
+      {
+        "width": 390,
+        "bag": {
+          "items": [
+            {
+              "sku": "WORK-002",
+              "unitPrice": 599
+            }
+          ],
+          "totals": {
+            "subtotal": 1099,
+            "discountAmount": 500,
+            "shippingFee": 0,
+            "totalAmount": 599,
+            "currency": "INR",
+            "itemCount": 1
+          }
+        },
+        "checkout": {
+          "opacity": "1",
+          "columns": "304.812px",
+          "card": "rgb(255, 251, 246)"
+        },
+        "orderSubmitted": false
+      },
+      {
+        "width": 390,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 1440,
+        "bag": {
+          "items": [
+            {
+              "sku": "WORK-002",
+              "unitPrice": 599
+            }
+          ],
+          "totals": {
+            "subtotal": 1099,
+            "discountAmount": 500,
+            "shippingFee": 0,
+            "totalAmount": 599,
+            "currency": "INR",
+            "itemCount": 1
+          }
+        },
+        "checkout": {
+          "opacity": "1",
+          "columns": "297px 297px",
+          "card": "rgb(255, 251, 246)"
+        },
+        "orderSubmitted": false
+      },
+      {
+        "width": 1440,
+        "gallery": true,
+        "customAndPresetSizing": true,
+        "divvContext": true,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "sixServiceDialogs": true,
+        "bookingSubmitted": false
+      },
+      {
+        "width": 1440,
+        "sixServiceDialogs": true,
+        "bookingSubmitted": false
+      }
+    ],
+    "failures": [
+      {
+        "scenario": "failure",
+        "disabled": true,
+        "label": "Couldn’t check the current price. Try again or ask Divya."
+      },
+      {
+        "scenario": "malformed",
+        "disabled": true,
+        "label": "Couldn’t check the current price. Try again or ask Divya."
+      },
+      {
+        "scenario": "unavailable",
+        "disabled": true,
+        "label": "This set is currently unavailable"
+      },
+      {
+        "scenario": "retired",
+        "disabled": true,
+        "label": "This set is currently unavailable"
+      }
+    ],
+    "orderSubmissions": 0,
+    "bookingSubmissions": 0,
+    "emailSubmissions": 0,
+    "providerSubmissions": 0
+  },
+  "authentication": {
+    "emailDelivery": true,
+    "signIn": true,
+    "expectedServerIdentity": true,
+    "productionFirebase": "nails-by-divya",
+    "restoration": true,
+    "newTabRestoration": true,
+    "initialOrderHistoryCount": 0,
+    "logoutAllTabs": true,
+    "unauthenticatedOrders": {
+      "denied": true,
+      "status": 401,
+      "code": "AUTH_REQUIRED"
+    },
+    "staysSignedOutAfterReload": true,
+    "syntheticProductionIdentityCreated": true,
+    "emailRequests": 1,
+    "orders": 0,
+    "bookings": 0,
+    "payments": 0,
+    "providerCalls": 0,
+    "network": "Production hostname and valid TLS; Cloudflare IP from independent public DoH while local ISP DNS remains cached"
+  },
+  "divvFallback": {
+    "simulatedFailures": 2,
+    "realProviderRequests": 0,
+    "retryVisible": true,
+    "userMessagePreserved": true,
+    "whatsAppHandoffPresent": true,
+    "liveAIProviderAcceptance": "Accepted pre-existing failure; no new provider request made"
+  },
+  "assetIntegrity": [
+    {
+      "file": "script.js",
+      "status": 200,
+      "matchesArtifact": true
+    },
+    {
+      "file": "growth-commerce.js",
+      "status": 200,
+      "matchesArtifact": true
+    },
+    {
+      "file": "auth.js",
+      "status": 200,
+      "matchesArtifact": true
+    },
+    {
+      "file": "account-api.js",
+      "status": 200,
+      "matchesArtifact": true
+    },
+    {
+      "file": "firebase-config.js",
+      "status": 200,
+      "matchesArtifact": true
+    },
+    {
+      "file": "seo.js",
+      "status": 200,
+      "matchesArtifact": true
+    },
+    {
+      "file": "growth.css",
+      "status": 200,
+      "matchesArtifact": true
+    }
+  ],
+  "mailAuthentication": {
+    "dkimPass": true,
+    "spfPass": true,
+    "dmarcPass": true,
+    "resendDomainVerified": true,
+    "sendingEnabled": true
+  },
+  "dns": {
+    "zoneStatus": "active",
+    "records": 14,
+    "unchangedNonWebRecords": 12,
+    "nameservers": [
+      "collins.ns.cloudflare.com",
+      "randy.ns.cloudflare.com"
+    ],
+    "publicDoHApex": [
+      "104.21.93.74",
+      "172.67.206.105"
+    ],
+    "certificate": "active",
+    "apexHTTPS": 200,
+    "wwwRedirect": 308,
+    "normalTLSVerification": true
+  },
+  "stagingIndexFix": {
+    "commit": "585522225ddf3f96d77d4928ee4ca9d779737979",
+    "deployment": "d8dcb191-d1c0-441d-adf7-474dd523a1b2",
+    "changedFiles": [
+      "_headers"
+    ],
+    "response": "noindex, nofollow"
+  },
+  "search": {
+    "googleSearchConsole": "Not submitted: account/session unavailable",
+    "bingWebmasterTools": "Not submitted: account/session unavailable",
+    "indexingOrRankingChangesClaimed": false,
+    "sitemap": "https://nailsbydivya.store/sitemap.xml",
+    "canonicalPages": 36,
+    "publicCrawlerParity": true,
+    "trainingPermissionsChanged": false
+  },
+  "limitations": [
+    "Local ISP DNS still returned GitHub during acceptance. Actual production-host tests used Google/Cloudflare public DoH addresses with normal TLS. Global propagation is not claimed complete.",
+    "Existing Gemini failure accepted; zero new provider calls.",
+    "One verified synthetic production customer retained; zero orders.",
+    "Raghav is sole publication operator; backup unassigned.",
+    "Search-account baselines unavailable."
+  ],
+  "recoveryEvidence": [
+    "First proxied TLS probe failed during certificate issuance. Web-only rollback restored GitHub without changing 12 non-web records. After the certificate became active, Pages routing/TLS/domain validation passed.",
+    "Initial browser attempt used cached legacy DNS and timed out; actual production IP rerun passed. Read-only corroboration query corrected a column name to email_verified_at; one verified synthetic customer, zero orders. No app/security changes made to pass tests."
+  ],
+  "screenshots": [
+    "live-home-390.png",
+    "live-home-1440.png",
+    "live-product-390.png",
+    "live-product-1440.png",
+    "hosted-checkout-390.png",
+    "hosted-checkout-1440.png",
+    "live-divv-fallback-390.png"
+  ]
+}

@@ -1,3 +1,5 @@
+> **4 December production update:** Cutover is authorized and executed. See [LIVE-RESULTS.md](LIVE-RESULTS.md) and [LIVE-EVIDENCE.json](LIVE-EVIDENCE.json) for actual deployments, acceptance and outstanding Search Console/Bing submissions. The preparation record below is retained for history.
+
 # Phase 4 release and owner publication runbook
 
 Current owner decisions: Raghav is primary operator; no backup is designated and that limitation is accepted. The 24-hour routine and 15-minute urgent targets, immediate server retirement, evergreen commercial architecture and Pages Free hosting are approved. Existing Divv provider unavailability is explicitly accepted for release; make no further provider calls during launch. Hosted authentication is being completed through owner-assisted regular Chrome, without Google security bypasses. Preserve the distinction between owner-reported checks and independent corroboration. Final content confirmation and cutover authorization remain separate.

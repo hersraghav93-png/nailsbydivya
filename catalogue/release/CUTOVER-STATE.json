@@ -9,22 +9,32 @@
       "id": "18ae09877ebe8bf744bce56f27d69605",
       "name": "nailsbydivya.store",
       "plan": "Free Website",
-      "status": "pending",
+      "status": "active",
       "nameServers": [
         "collins.ns.cloudflare.com",
         "randy.ns.cloudflare.com"
       ],
-      "verifiedRecords": 17,
+      "verifiedRecords": 14,
       "missingRecords": 0,
-      "allDnsOnly": true,
-      "resendRecordsPreserved": true
+      "allDnsOnly": false,
+      "resendRecordsPreserved": true,
+      "activatedAt": "2026-12-03T23:42:01.246808Z",
+      "reviewedBeforeWebReplacement": 17,
+      "preservedNonWebRecords": 12
     },
     "project": {
       "id": "c783a0d7-d194-4ee7-9faa-0ffbc4db7f58",
       "name": "nailsbydivya-production",
       "hostname": "nailsbydivya-production.pages.dev",
-      "deployment": null,
-      "gitSource": null
+      "deployment": "0630d2e9-a43a-4e47-ac79-028862c8a049",
+      "gitSource": null,
+      "domains": [
+        "nailsbydivya.store",
+        "www.nailsbydivya.store"
+      ],
+      "domainStatus": "active",
+      "sourceRevision": "dcf3961b42c065fc985a6e88b97464fa2d8648fd",
+      "runtimeRevision": "2ccf379b6211b52351421749dbf33479c00a04ca"
     },
     "emailRoutingProvisioned": false,
     "billingChanges": false
@@ -130,16 +140,25 @@
       "messageRetained": true,
       "whatsAppHrefValid": true,
       "whatsAppClicked": false
-    }
+    },
+    "productionCallsDuringCutover": 0
   },
   "production": {
-    "deployed": false,
-    "nameserversChanged": false,
+    "deployed": true,
+    "nameserversChanged": true,
     "mailRoutingChanged": false,
     "ordersCreated": 0,
     "bookingsCreated": 0,
     "paymentsCreated": 0,
-    "customerAccountsCreated": 0
+    "customerAccountsCreated": 1,
+    "nameserverSave": "Owner-assisted; independently corroborated by registry and Cloudflare",
+    "syntheticCustomer": "Fresh Primary alias suffix +nbdprodlaunch20261204; pre-test count zero",
+    "backendDeployment": "dep-dc8vjtuc6qcc73a6o190",
+    "backendSource": "717e3fd395654e598b44260bf0908f1c661dabd1",
+    "migrations": 0,
+    "seeds": 0,
+    "providerCalls": 0,
+    "paidResources": 0
   },
   "owner": {
     "primary": "Raghav",
@@ -148,7 +167,33 @@
     "urgentMinutes": 15,
     "immediateServerRetirement": true,
     "divvLimitationAccepted": true,
-    "singleOperatorLimitationAccepted": true
+    "singleOperatorLimitationAccepted": true,
+    "contentConfirmed": true,
+    "cutoverAuthorized": true
   },
-  "verdict": "READY FOR FINAL CUTOVER AUTHORIZATION; CONTENT CONFIRMATION REQUIRED"
+  "verdict": "LIVE — SEO/GEO/AEO deployed; external search submissions require account access",
+  "executedAt": "2026-12-04T00:02:17.574Z",
+  "productionAuthentication": {
+    "emailDelivery": true,
+    "signIn": true,
+    "expectedServerIdentity": true,
+    "productionFirebase": "nails-by-divya",
+    "restoration": true,
+    "newTabRestoration": true,
+    "initialOrderHistoryCount": 0,
+    "logoutAllTabs": true,
+    "unauthenticatedOrders": {
+      "denied": true,
+      "status": 401,
+      "code": "AUTH_REQUIRED"
+    },
+    "staysSignedOutAfterReload": true,
+    "syntheticProductionIdentityCreated": true,
+    "emailRequests": 1,
+    "orders": 0,
+    "bookings": 0,
+    "payments": 0,
+    "providerCalls": 0,
+    "network": "Production hostname and valid TLS; Cloudflare IP from independent public DoH while local ISP DNS remains cached"
+  }
 }

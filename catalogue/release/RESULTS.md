@@ -1,3 +1,5 @@
+> **4 December production update:** Cutover is authorized and executed. See [LIVE-RESULTS.md](LIVE-RESULTS.md) and [LIVE-EVIDENCE.json](LIVE-EVIDENCE.json) for actual deployments, acceptance and outstanding Search Console/Bing submissions. The preparation record below is retained for history.
+
 # Phase 4 — release candidate prepared, cutover blocked by specific owner gates
 
 Prepared **3 December 2026**. No production merge/deploy, DNS/mail/TLS change, migration, price edit, billing change or new persistent resource was performed. Phase 3's 36 public pages, 20 active identities, six guides, three collections, About/Lookbook and premium visual system are preserved. Both retired products remain excluded. Power Polish is independently verified at ₹499 with ₹1,199 original on both production and staging service APIs.

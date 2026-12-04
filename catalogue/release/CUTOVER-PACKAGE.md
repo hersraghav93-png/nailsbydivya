@@ -1,3 +1,5 @@
+> **4 December production update:** Cutover is authorized and executed. See [LIVE-RESULTS.md](LIVE-RESULTS.md) and [LIVE-EVIDENCE.json](LIVE-EVIDENCE.json) for actual deployments, acceptance and outstanding Search Console/Bing submissions. The preparation record below is retained for history.
+
 # Prepared cutover package — 4 December 2026 IST
 
 **Final master decisions:** Divv's pre-existing provider failure and the absence of a backup operator are explicitly accepted, not pending approval. Make no further provider calls. Hosted authentication is now accepted using owner-assisted Customer A checks and direct replacement-B checks; two distinct verified staging identities were independently corroborated. The original B discrepancy and authorized replacement are documented below. Final content confirmation and production cutover authorization have not been granted.

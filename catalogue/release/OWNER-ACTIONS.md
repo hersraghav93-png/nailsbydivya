@@ -1,3 +1,5 @@
+> **4 December production update:** Cutover is authorized and executed. See [LIVE-RESULTS.md](LIVE-RESULTS.md) and [LIVE-EVIDENCE.json](LIVE-EVIDENCE.json) for actual deployments, acceptance and outstanding Search Console/Bing submissions. The preparation record below is retained for history.
+
 # One final release decision — prepared 3 December 2026
 
 **Final master prompt supersedes the old approval list:** Divv unavailability, the single-operator limitation, operating targets, evergreen architecture and intended Free hosting are accepted. Do not ask for those approvals again. Owner-assisted authentication results and independent corroboration are distinguished in CUTOVER-PACKAGE.md. Hosted authentication has since completed with the authorized replacement B and two independently corroborated identities; see CUTOVER-PACKAGE.md. Only supported-content confirmation and the consolidated final cutover authorization remain.
